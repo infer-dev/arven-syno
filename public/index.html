@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A.R.V.E.N — Powered by SYNO AI | Voice-First Business Manager</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body class="rail-expanded is-booting">
+  <div id="bootSplash" class="boot-splash" role="status" aria-label="Loading A.R.V.E.N SYNO AI">
+    <div class="boot-content">
+      <div class="boot-emblem" aria-hidden="true">
+        <span class="boot-orbit boot-orbit-one"></span>
+        <span class="boot-orbit boot-orbit-two"></span>
+        <svg class="arven-mark boot-arven-mark" width="56" height="56" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="arvenBrassBoot" x1="13" y1="8" x2="53" y2="56" gradientUnits="userSpaceOnUse">
+              <stop stop-color="#F5C16C" />
+              <stop offset=".52" stop-color="#E59A2B" />
+              <stop offset="1" stop-color="#A86414" />
+            </linearGradient>
+          </defs>
+          <path d="M8 56 24 8h9L21 56H8Z" fill="url(#arvenBrassBoot)" />
+          <path d="m56 56-16-48h-9l12 48h13Z" fill="url(#arvenBrassBoot)" />
+          <path d="m30 17 2-7 2 7-2 7-2-7Z" fill="#FFF2D8" />
+        </svg>
+      </div>
+      <p class="boot-brand">A.R.V.E.N</p>
+      <p class="boot-subbrand">POWERED BY <strong>SYNO AI</strong></p>
+      <div class="boot-progress" role="presentation"><span></span></div>
+      <span class="boot-loading-label">INITIALIZING VOICE INTELLIGENCE</span>
+    </div>
+  </div>
+
+  <!-- Mobile Drawer Backdrop -->
+  <div id="railBackdrop" class="rail-backdrop" hidden></div>
+
+  <!-- Mobile Top Floating Trigger -->
+  <div class="mobile-rail-bar">
+    <button
+      type="button"
+      id="mobileRailTrigger"
+      class="mobile-rail-trigger"
+      aria-label="Open A.R.V.E.N navigation drawer"
+      aria-controls="leftRail"
+      aria-expanded="false"
+    >
+      <span class="hamburger-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">A.R.V.E.N</span>
+    </button>
+    <span class="mobile-rail-sub">SYNO AI</span>
+  </div>
+
+  <!-- Left Vertical Pop-Up / Rail Taskbar -->
+  <aside id="leftRail" class="left-rail glass-surface" aria-label="A.R.V.E.N Left Rail Navigation">
+    <div class="rail-top">
+      <a href="/" class="rail-brand" aria-label="A.R.V.E.N Home" data-route-link>
+        <span class="rail-brand-mark" aria-hidden="true">
+          <svg class="arven-mark rail-arven-mark" width="26" height="26" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="arvenBrassRail" x1="13" y1="8" x2="53" y2="56" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#F5C16C" />
+                <stop offset=".52" stop-color="#E59A2B" />
+                <stop offset="1" stop-color="#A86414" />
+              </linearGradient>
+            </defs>
+            <path d="M8 56 24 8h9L21 56H8Z" fill="url(#arvenBrassRail)" />
+            <path d="m56 56-16-48h-9l12 48h13Z" fill="url(#arvenBrassRail)" />
+            <path d="m30 17 2-7 2 7-2 7-2-7Z" fill="#FFF2D8" />
+          </svg>
+        </span>
+        <span class="rail-brand-text">
+          <span class="brand-name">A.R.V.E.N</span>
+          <span class="brand-sub">powered by <strong>SYNO AI</strong></span>
+        </span>
+      </a>
+      <button
+        type="button"
+        id="railToggleBtn"
+        class="rail-toggle-btn"
+        aria-label="Toggle left navigation rail"
+        aria-controls="leftRail"
+        aria-expanded="true"
+        title="Collapse / Expand Taskbar"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 18 9 12 15 6" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="rail-nav" aria-label="Section links">
+      <span class="rail-section-label">WORKSPACE</span>
+      <a href="/" class="rail-link" data-route-link data-route="home" title="Home">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="m3 10 9-7 9 7" />
+          <path d="M5 9v12h14V9M9 21v-7h6v7" />
+        </svg>
+        <span class="rail-label">Home</span>
+      </a>
+      <a href="/synoai" class="rail-link" data-route-link data-route="synoai" title="SYNO AI Studio">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 2.5 14.8 9l6.7 3-6.7 3-2.8 6.5L9.2 15 2.5 12l6.7-3L12 2.5Z" />
+          <path d="m18.5 2 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
+        </svg>
+        <span class="rail-label">SYNO AI Studio</span>
+      </a>
+      <a href="/analytics" class="rail-link" data-route-link data-route="analytics" title="Analytics & Dashboard">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 3v18h18" />
+          <path d="m19 9-5 5-4-4-5 5" />
+          <path d="M19 13V9h-4" />
+        </svg>
+        <span class="rail-label">Analytics &amp; Dashboard</span>
+      </a>
+      <a href="/shop" class="rail-link" data-route-link data-route="shop" title="Pricing and Hardware Shop">
+        <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 4h2l2.2 11.2a2 2 0 0 0 2 1.6h8.9a2 2 0 0 0 1.9-1.4L22 8H6" />
+          <circle cx="10" cy="21" r="1" />
+          <circle cx="18" cy="21" r="1" />
+        </svg>
+        <span class="rail-label">Pricing &amp; Hardware</span>
+      </a>
+    </nav>
+
+    <div class="rail-controls">
+      <span class="rail-section-label">VOICE ENGINE</span>
+      <button
+        type="button"
+        id="voiceReplyToggle"
+        class="rail-pill-btn"
+        aria-pressed="true"
+        title="Toggle spoken voice replies"
+      >
+        <span class="status-indicator active" id="voiceReplyDot"></span>
+        <span class="rail-label">Voice Reply: <strong id="voiceReplyState">ON</strong></span>
+      </button>
+
+      <a href="/synoai" id="freePromptsBadge" class="rail-prompt-badge" data-route-link title="10 Free Voice Prompts">
+        <span class="rail-prompt-count" id="promptsRemainingTop">10</span>
+        <span class="rail-label">Free Prompts Left</span>
+      </a>
+    </div>
+
+    <div class="rail-footer">
+      <div class="auth-menu-wrap">
+        <button
+          type="button"
+          id="authTriggerBtn"
+          class="rail-account-btn"
+          aria-haspopup="true"
+          aria-expanded="false"
+          title="Account / Guest Access"
+        >
+          <span class="status-indicator" id="authStatusDot"></span>
+          <span class="rail-label" id="authBadgeLabel">Sign In / Guest</span>
+        </button>
+
+        <div id="accountPopover" class="account-popover" hidden>
+          <div class="account-popover-head">
+            <span class="meta-tag" id="accountModeTag">SESSION</span>
+            <strong id="accountPopoverName">Not signed in</strong>
+            <span id="accountPopoverSub" class="account-sub"></span>
+          </div>
+          <div class="account-popover-actions">
+            <button type="button" id="switchAccountBtn" class="popover-action-btn">
+              Switch Account / Login
+            </button>
+            <button type="button" id="signOutBtn" class="popover-action-btn danger-subtle">
+              Logout
+            </button>
+          </div>
+        </div>
+        <button type="button" id="railLogoutBtn" class="rail-account-btn rail-logout-btn" hidden>
+          <span class="status-indicator active" aria-hidden="true"></span>
+          <span class="rail-label">Logout</span>
+        </button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main Workspace Container Shifted Cleanly Beside Left Rail -->
+  <div class="page-shell workspace-main">
+    <!-- Subtle GPU-accelerated ambient monochrome drift -->
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="ambient-orb ambient-orb-1"></div>
+      <div class="ambient-orb ambient-orb-2"></div>
+      <div class="ambient-grid"></div>
+      <span class="ambient-particle ambient-particle-1">A</span>
+      <span class="ambient-particle ambient-particle-2">S</span>
+      <span class="ambient-particle ambient-particle-3">✦</span>
+    </div>
+
+    <main id="top">
+      <!-- Hero Landing -->
+      <section id="command-center" class="hero-section" data-page="home">
+        <div class="container hero-container">
+          <div class="hero-header reveal-item is-visible">
+            <div class="hero-logo-emblem" aria-hidden="true">
+              <span class="hero-logo-orbit"></span>
+              <svg class="arven-mark hero-arven-mark" width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="arvenBrassHero" x1="13" y1="8" x2="53" y2="56" gradientUnits="userSpaceOnUse">
+                    <stop stop-color="#F5C16C" />
+                    <stop offset=".52" stop-color="#E59A2B" />
+                    <stop offset="1" stop-color="#A86414" />
+                  </linearGradient>
+                </defs>
+                <path d="M8 56 24 8h9L21 56H8Z" fill="url(#arvenBrassHero)" />
+                <path d="m56 56-16-48h-9l12 48h13Z" fill="url(#arvenBrassHero)" />
+                <path d="m30 17 2-7 2 7-2 7-2-7Z" fill="#FFF2D8" />
+              </svg>
+            </div>
+            <div class="eyebrow-pill float-badge">
+              <span class="eyebrow-dot"></span>
+              <span>BUILT FOR INDIAN SHOPKEEPERS, KIRANA STORES &amp; BUSY FOUNDERS</span>
+            </div>
+            <h1 class="hero-title">Speak your business.<br />SYNO AI handles the rest.</h1>
+            <p class="hero-subtitle">
+              Say <strong>“Hey Syno”</strong> in English, हिंदी, or Hinglish to calculate daily hisab, automate missed-call WhatsApp replies, catch lost deals, and hear studio-grade spoken confirmations.
+            </p>
+            <div class="hero-cta-row">
+              <a href="/synoai" class="hero-route-cta is-primary" data-route-link>Open SYNO AI Studio</a>
+              <a href="/analytics" class="hero-route-cta" data-route-link>View Analytics</a>
+              <a href="/shop" class="hero-route-cta" data-route-link>Explore Plans &amp; Hardware</a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      <section id="syno-ai" class="syno-studio-section reveal-item" data-page="synoai" aria-labelledby="synoStudioTitle">
+        <div class="container syno-studio-container">
+          <div class="syno-studio-topline">
+            <span class="section-eyebrow">VOICE INTELLIGENCE STUDIO</span>
+            <span class="studio-status"><span class="studio-status-dot"></span> SYSTEM READY</span>
+          </div>
+          <label class="studio-voice-picker" for="voiceSelect">
+            <span>Active Voice</span>
+            <select id="voiceSelect" class="voice-select" aria-label="Choose SYNO AI voice">
+              <option value="pro">SYNO Pro</option>
+              <option value="tara">SYNO Tara</option>
+              <option value="kabir">SYNO Kabir</option>
+              <option value="ananya">SYNO Ananya</option>
+            </select>
+          </label>
+          <div class="syno-studio-hero">
+            <div class="studio-orb-wrap" id="studioOrbWrap">
+              <span class="studio-orb-halo"></span>
+              <span class="studio-orb-ring studio-orb-ring-outer"></span>
+              <span class="studio-orb-ring studio-orb-ring-inner"></span>
+              <div class="studio-orb-core" role="img" aria-label="SYNO AI active voice waveform">
+                <span class="studio-orb-glint"></span>
+                <svg class="syno-mark" width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="synoBrassCore" x1="10" y1="13" x2="54" y2="51" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#F5C16C" />
+                      <stop offset=".52" stop-color="#E59A2B" />
+                      <stop offset="1" stop-color="#A86414" />
+                    </linearGradient>
+                  </defs>
+                  <g class="syno-mark-orbit" stroke="url(#synoBrassCore)" stroke-width="1.5">
+                    <path d="M49 18a22 22 0 0 1 4 25" />
+                    <path d="M15 46a22 22 0 0 1 0-28" />
+                    <path d="M20 12a22 22 0 0 1 25 3" />
+                    <path d="M44 52a22 22 0 0 1-25-1" />
+                  </g>
+                  <path d="M12 32h10l4-8 7 17 6-13 4 4h9" stroke="url(#synoBrassCore)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                  <circle cx="32" cy="32" r="2" fill="#FFF2D8" />
+                </svg>
+                <span class="studio-orb-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+              </div>
+            </div>
+            <div class="syno-studio-copy">
+              <span class="studio-kicker">A.R.V.E.N · COGNITIVE VOICE LAYER</span>
+              <h2 id="synoStudioTitle">Meet <span>SYNO AI</span></h2>
+              <p>Your voice-first business copilot. Ask in English, Hindi, or Hinglish and turn counter conversations into clear next steps.</p>
+              <div class="studio-voice-readout">
+                <span class="studio-voice-indicator" aria-hidden="true"></span>
+                <span id="studioVoiceLabel">SYNO PRO</span>
+                <span class="studio-readout-divider">/</span>
+                <span id="studioActivityLabel">Ready to listen</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="studio-console glass-surface">
+            <div class="studio-console-top">
+              <span class="studio-console-label"><span class="studio-live-dot"></span> PRIVATE VOICE CHANNEL</span>
+              <span class="studio-console-hint">EN · HI · HINGLISH</span>
+            </div>
+            <form id="studioPromptForm" class="studio-prompt-form">
+              <label class="visually-hidden" for="studioPromptInput">Ask SYNO AI a question</label>
+              <textarea id="studioPromptInput" rows="2" placeholder="Ask SYNO anything about your business…" maxlength="1200"></textarea>
+              <div class="studio-composer-actions">
+                <span class="studio-input-hint">Press Enter to send · Shift + Enter for a new line</span>
+                <div class="studio-action-group">
+                  <button type="button" id="studioMicBtn" class="studio-icon-btn" aria-label="Start voice recording" title="Use microphone">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
+                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
+                      <line x1="12" x2="12" y1="19" y2="22" />
+                    </svg>
+                  </button>
+                  <button type="submit" class="studio-send-btn">
+                    <span>Run prompt</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M5 12h14M13 6l6 6-6 6" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </form>
+            <div class="studio-starter-row" aria-label="Starter prompts">
+              <span class="studio-starter-label">TRY A STARTER</span>
+              <button type="button" class="studio-starter-chip" data-studio-prompt="Aaj ka total hisaab aur pending payments batao">Aaj ka hisaab</button>
+              <button type="button" class="studio-starter-chip" data-studio-prompt="आज के ऑर्डर और बकाया भुगतान बताओ">आज के ऑर्डर</button>
+              <button type="button" class="studio-starter-chip" data-studio-prompt="Summarize today’s sales and suggest the next action">Sales summary</button>
+            </div>
+            <label class="switch-control glass-surface studio-handsfree-control" for="handsFreeToggle">
+              <input type="checkbox" id="handsFreeToggle" />
+              <span class="switch-track" aria-hidden="true">
+                <span class="switch-thumb"></span>
+              </span>
+              <span class="switch-label-group">
+                <span class="switch-title">Hands-Free Shop Mode</span>
+                <span class="switch-hint">Speak and pause to send · microphone access required</span>
+              </span>
+            </label>
+            <p class="studio-transcript" id="liveTranscriptText" role="status" aria-live="polite" hidden></p>
+            <p class="speech-support-note" id="speechSupportNote" role="status" aria-live="polite"></p>
+          </div>
+          <div class="studio-demo-lock" id="studioDemoLock" hidden>
+            <span>Guest Demo · Live prompts and voice tests are locked.</span>
+            <button type="button" class="studio-unlock-btn" data-studio-auth>Login / Sign Up to unlock</button>
+          </div>
+          <section class="automation-settings glass-surface" aria-labelledby="automationSettingsTitle">
+            <div class="automation-settings-header">
+              <div>
+                <span class="section-eyebrow">PERSONALIZE YOUR WORKFLOW</span>
+                <h3 id="automationSettingsTitle">Automation &amp; Alerts</h3>
+                <p>Choose which account events can send a WhatsApp preview or email alert.</p>
+              </div>
+              <span id="alertPrefsStorageBadge" class="automation-storage-badge">LOCAL</span>
+            </div>
+            <fieldset id="alertPrefsFields" class="automation-prefs-fields">
+              <legend class="visually-hidden">Alert channels and event preferences</legend>
+              <div class="automation-channel-grid">
+                <label class="automation-toggle" for="alertWhatsappToggle">
+                  <span class="automation-toggle-copy">
+                    <strong>WhatsApp Alerts</strong>
+                    <small>Send through /api/notify with a wa.me preview link.</small>
+                  </span>
+                  <input id="alertWhatsappToggle" type="checkbox" checked />
+                  <span class="automation-switch" aria-hidden="true"></span>
+                </label>
+                <label class="automation-toggle" for="alertEmailToggle">
+                  <span class="automation-toggle-copy">
+                    <strong>Gmail / Email Alerts</strong>
+                    <small>Deliver account and store updates to your inbox.</small>
+                  </span>
+                  <input id="alertEmailToggle" type="checkbox" />
+                  <span class="automation-switch" aria-hidden="true"></span>
+                </label>
+              </div>
+              <div class="automation-contact-grid">
+                <label class="automation-field" for="alertWhatsappPhone">
+                  <span>WhatsApp number</span>
+                  <input id="alertWhatsappPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" />
+                </label>
+                <label class="automation-field" for="alertEmailAddress">
+                  <span>Gmail / Email address</span>
+                  <input id="alertEmailAddress" type="email" inputmode="email" autocomplete="email" placeholder="you@shop.in" />
+                </label>
+              </div>
+              <div class="automation-event-list" aria-label="Alert events">
+                <span class="automation-event-heading">TRIGGER EVENTS</span>
+                <label><input id="alertEventAccount" type="checkbox" checked /><span>On Login / Sign Up</span></label>
+                <label><input id="alertEventPurchase" type="checkbox" checked /><span>On Purchase</span></label>
+                <label><input id="alertEventAbandoned" type="checkbox" checked /><span>On Abandoned Cart</span></label>
+              </div>
+              <div class="automation-settings-actions">
+                <p id="alertPrefsStatus" class="automation-settings-status" role="status" aria-live="polite">
+                  Settings are saved on this device until Supabase sync is configured.
+                </p>
+                <button id="saveAlertPrefs" class="studio-send-btn" type="button">Save Alert Settings</button>
+              </div>
+            </fieldset>
+            <div id="automationAuthPrompt" class="automation-auth-prompt" hidden>
+              <span>Sign in to manage alerts for your account.</span>
+              <button type="button" class="studio-unlock-btn" data-studio-auth>Login / Sign Up</button>
+            </div>
+          </section>
+        </div>
+      </section>
+
+      <!-- Interactive Output Views -->
+      <section class="output-section" data-page="synoai" aria-label="SYNO AI interactive output">
+        <div class="container output-container">
+          <!-- Spoken Confirmation Strip -->
+          <div class="spoken-strip glass-surface" id="spokenStrip">
+            <div class="spoken-left">
+              <div class="wave-bars" id="waveBars" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </div>
+              <div class="spoken-text-wrap">
+                <div class="spoken-meta">
+                  <span class="meta-tag">SYNO SPOKEN REPLY</span>
+                  <span class="meta-divider">·</span>
+                  <span id="metaModelBadge" class="meta-model">gemini-3.5-flash-lite</span>
+                  <span class="meta-divider">·</span>
+                  <span id="metaVoiceBadge" class="meta-lang">SYNO Pro</span>
+                  <span class="meta-divider">·</span>
+                  <span id="metaLangBadge" class="meta-lang">English</span>
+                </div>
+                <p class="spoken-confirmation" id="spokenConfirmationText">
+                  Namaste! SYNO AI is ready. Ask any business, hisab, or general question by voice or text.
+                </p>
+              </div>
+            </div>
+            <button type="button" id="replaySpeechBtn" class="ghost-sm-btn" title="Replay spoken confirmation">
+              Replay Voice
+            </button>
+          </div>
+
+          <!-- Dynamic Card Stage with 3D Depth -->
+          <div id="outputCardStage" class="output-card-stage perspective-stage" aria-live="polite">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+        </div>
+      </section>
+
+      <section id="analytics" class="analytics-section reveal-item" data-page="analytics" aria-labelledby="analyticsTitle">
+        <div class="container analytics-container">
+          <div class="analytics-header">
+            <div>
+              <span class="section-eyebrow">BUSINESS PULSE</span>
+              <h2 id="analyticsTitle" class="section-title">Analytics &amp; Dashboard</h2>
+              <p id="analyticsShopOverview" class="analytics-overview"></p>
+            </div>
+            <span id="analyticsModeBadge" class="analytics-mode-badge">SAMPLE DEMO DATA</span>
+          </div>
+
+          <div id="analyticsDemoCta" class="analytics-demo-cta" hidden>
+            <div>
+              <strong>See your store’s real activity here</strong>
+              <p>Sample data is for preview only. Sign in or create an account to track your own AI and voice metrics.</p>
+            </div>
+            <button type="button" class="tier-btn is-primary" data-analytics-auth>Login / Sign Up</button>
+          </div>
+          <p id="analyticsStorageNotice" class="analytics-storage-notice" role="status" hidden></p>
+
+          <div class="analytics-kpi-grid">
+            <article class="analytics-kpi glass-card" data-kpi-index="0">
+              <span class="analytics-kpi-label">TOTAL AI QUERIES</span>
+              <strong class="analytics-kpi-value" id="analyticsQueryCount">0</strong>
+              <span class="analytics-kpi-foot">Successful prompts</span>
+            </article>
+            <article class="analytics-kpi glass-card" data-kpi-index="1">
+              <span class="analytics-kpi-label">VOICE REPLIES PLAYED</span>
+              <strong class="analytics-kpi-value" id="analyticsVoiceCount">0</strong>
+              <span class="analytics-kpi-foot">Audio replies started</span>
+            </article>
+            <article class="analytics-kpi glass-card" data-kpi-index="2">
+              <span class="analytics-kpi-label">ACTIVE VOICE ENGINE</span>
+              <strong class="analytics-kpi-value analytics-engine-value" id="analyticsTopVoice">SYNO PRO</strong>
+              <span class="analytics-kpi-foot" id="analyticsTopVoiceFoot">Most-used voice</span>
+            </article>
+            <article class="analytics-kpi glass-card" data-kpi-index="3">
+              <span class="analytics-kpi-label">COUNTER TIME SAVED</span>
+              <strong class="analytics-kpi-value" id="analyticsTimeSaved">0 min</strong>
+              <span class="analytics-kpi-foot">Estimated · 3 min per query</span>
+            </article>
+          </div>
+
+          <div class="analytics-detail-grid">
+            <article class="analytics-panel glass-card">
+              <div class="analytics-panel-header">
+                <div>
+                  <span class="analytics-kpi-label">VOICE ENGINE MIX</span>
+                  <h3>Voice usage</h3>
+                </div>
+                <span class="analytics-chart-note">Replies played</span>
+              </div>
+              <div id="analyticsVoiceChart" class="analytics-voice-chart" aria-label="Voice usage breakdown"></div>
+            </article>
+
+            <article class="analytics-panel analytics-log-panel glass-card">
+              <div class="analytics-panel-header analytics-log-header">
+                <div>
+                  <span class="analytics-kpi-label">LIVE SESSION HISTORY</span>
+                  <h3>Recent activity</h3>
+                </div>
+                <label class="analytics-search">
+                  <span class="visually-hidden">Search activity</span>
+                  <input id="analyticsSearch" type="search" placeholder="Search activity…" autocomplete="off" />
+                </label>
+              </div>
+              <div class="analytics-toolbar" role="group" aria-label="Filter activity type">
+                <button type="button" class="analytics-filter is-active" data-activity-filter="all" aria-pressed="true">All</button>
+                <button type="button" class="analytics-filter" data-activity-filter="text" aria-pressed="false">Text</button>
+                <button type="button" class="analytics-filter" data-activity-filter="voice" aria-pressed="false">Voice</button>
+                <span id="analyticsActivityCount" class="analytics-activity-count"></span>
+              </div>
+              <div class="analytics-table-wrap">
+                <table class="analytics-table">
+                  <thead>
+                    <tr>
+                      <th scope="col" aria-sort="none"><button type="button" data-activity-sort="timestamp">Timestamp <span class="sort-indicator"></span></button></th>
+                      <th scope="col" aria-sort="none"><button type="button" data-activity-sort="query">Query Snippet <span class="sort-indicator"></span></button></th>
+                      <th scope="col" aria-sort="none"><button type="button" data-activity-sort="language">Language <span class="sort-indicator"></span></button></th>
+                      <th scope="col" aria-sort="none"><button type="button" data-activity-sort="voice">Voice Used <span class="sort-indicator"></span></button></th>
+                      <th scope="col" aria-sort="none"><button type="button" data-activity-sort="status">Status <span class="sort-indicator"></span></button></th>
+                    </tr>
+                  </thead>
+                  <tbody id="analyticsActivityRows"></tbody>
+                </table>
+                <p id="analyticsEmptyState" class="analytics-empty-state" hidden>No activity matches this filter yet.</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- How It Works (3 Steps) -->
+      <section id="how-it-works" class="steps-section reveal-item" data-page="home">
+        <div class="container">
+          <div class="section-header-centered">
+            <span class="section-eyebrow">HOW IT WORKS</span>
+            <h2 class="section-title">From counter chaos to calm clarity in 3 steps.</h2>
+            <p class="section-subtitle">
+              Zero dashboards to learn. Speak naturally while attending customers and let SYNO AI handle follow-ups, billing math, and daily hisab.
+            </p>
+          </div>
+
+          <div class="steps-grid perspective-grid">
+            <article class="step-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="step-num float-subtle">01</div>
+              <h3 class="step-title">Speak in English, Hindi, or Hinglish</h3>
+              <p class="step-desc">
+                Open the SYNO AI Studio to type a prompt, record a voice clip, or enable Hands-Free Shop Mode. Voice capture works in Brave, Chrome, and mobile browsers.
+              </p>
+            </article>
+
+            <article class="step-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="step-num float-subtle">02</div>
+              <h3 class="step-title">SYNO Reasons &amp; Automates</h3>
+              <p class="step-desc">
+                Powered by Gemini, SYNO calculates GST and udhaar totals, drafts polite customer messages, flags missed WhatsApp revenue leaks, and sets up auto-replies.
+              </p>
+            </article>
+
+            <article class="step-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="step-num float-subtle">03</div>
+              <h3 class="step-title">Hear &amp; Verify Instantly</h3>
+              <p class="step-desc">
+                Get an instant spoken confirmation in your choice of four studio voices—Pro, Tara, Kabir, or Ananya—alongside a clear monochrome ledger card.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Minimalist 3-Tier Pricing Section -->
+      <section id="pricing" class="pricing-section reveal-item" data-page="shop">
+        <div class="container">
+          <div class="pricing-header">
+            <span class="section-eyebrow">TRANSPARENT BHARAT PRICING</span>
+            <h2 class="section-title">Simple plans built for every shop counter.</h2>
+            <p class="section-subtitle">
+              Start free with 10 voice prompts. Select a plan below to complete verified onboarding &amp; checkout.
+            </p>
+
+            <!-- Billing Toggle -->
+            <div class="billing-toggle" role="tablist" aria-label="Billing cycle">
+              <button
+                type="button"
+                class="billing-tab is-active"
+                role="tab"
+                aria-selected="true"
+                data-billing="monthly"
+              >
+                Monthly
+              </button>
+              <button
+                type="button"
+                class="billing-tab"
+                role="tab"
+                aria-selected="false"
+                data-billing="yearly"
+              >
+                Yearly <span class="save-badge">Save 25%</span>
+              </button>
+              <button
+                type="button"
+                class="billing-tab"
+                role="tab"
+                aria-selected="false"
+                data-billing="lifetime"
+              >
+                Lifetime Founder Deal
+              </button>
+            </div>
+          </div>
+
+          <!-- 3 Pricing Cards with 3D Perspective Tilt -->
+          <div class="pricing-grid perspective-grid">
+            <!-- Lower Tier -->
+            <article class="pricing-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="pricing-card-top">
+                <div class="tier-header-row">
+                  <span class="tier-kicker">LOWER TIER</span>
+                </div>
+                <h3 class="tier-name">Starter / Solo</h3>
+                <p class="tier-desc">For solo kirana owners &amp; freelancers starting with voice commands.</p>
+                <div class="price-row">
+                  <span class="price-amount" data-price-tier="starter">₹99</span>
+                  <span class="price-period" data-period-tier="starter">/mo</span>
+                </div>
+              </div>
+              <ul class="tier-features">
+                <li>Basic “Hey Syno” voice &amp; text commands</li>
+                <li>English, Hindi &amp; Hinglish reply drafts</li>
+                <li>Daily morning task &amp; order summary</li>
+              </ul>
+              <button type="button" class="tier-btn" data-select-plan="Starter / Solo">
+                Choose Starter
+              </button>
+            </article>
+
+            <!-- Middle Tier (Most Popular) -->
+            <article class="pricing-card glass-card tilt-card is-popular" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="pricing-card-top">
+                <div class="tier-header-row">
+                  <span class="tier-kicker">MIDDLE TIER</span>
+                  <span class="popular-badge float-badge">Most Popular</span>
+                </div>
+                <h3 class="tier-name">Shop Pro</h3>
+                <p class="tier-desc">For busy retail counters, pharmacies, hardware &amp; kirana stores.</p>
+                <div class="price-row">
+                  <span class="price-amount" data-price-tier="pro">₹499</span>
+                  <span class="price-period" data-period-tier="pro">/mo</span>
+                </div>
+              </div>
+              <ul class="tier-features">
+                <li>Missed-call WhatsApp auto-replies (24×7)</li>
+                <li>Hinglish order-to-bill parser from voice notes</li>
+                <li>Automated 9 PM Daily Hisab &amp; udhaar log</li>
+              </ul>
+              <button type="button" class="tier-btn is-primary" data-select-plan="Shop Pro">
+                Start Shop Pro
+              </button>
+            </article>
+
+            <!-- Higher Tier -->
+            <article class="pricing-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="pricing-card-top">
+                <div class="tier-header-row">
+                  <span class="tier-kicker">HIGHER TIER</span>
+                </div>
+                <h3 class="tier-name">Business VIP</h3>
+                <p class="tier-desc">For multi-counter distributors, wholesalers &amp; growing brands.</p>
+                <div class="price-row">
+                  <span class="price-amount" data-price-tier="vip">₹1,499</span>
+                  <span class="price-period" data-period-tier="vip">/mo</span>
+                </div>
+              </div>
+              <ul class="tier-features">
+                <li>Full WhatsApp + Gmail + Call workflows</li>
+                <li>Leak Analytics &amp; 1-click deal recovery</li>
+                <li>Dedicated 1-on-1 WhatsApp onboarding setup</li>
+              </ul>
+              <button type="button" class="tier-btn" data-select-plan="Business VIP">
+                Go Business VIP
+              </button>
+            </article>
+          </div>
+
+          <!-- Try 10 Prompts Free + Verified Onboarding CTA -->
+          <div class="pricing-footer-bar">
+            <a href="/synoai" id="tryTenPromptsLink" class="text-action-link" data-route-link>
+              Try 10 Prompts Free <span aria-hidden="true">→</span>
+            </a>
+            <button type="button" id="whatsappOnboardingBtn" class="whatsapp-cta-btn">
+              <svg class="wa-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5Z" />
+              </svg>
+              <span>Shop Onboarding &amp; Checkout</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upcoming Hardware Store Section -->
+      <section id="hardware" class="hardware-section reveal-item" data-page="shop">
+        <div class="container">
+          <div class="section-header-centered">
+            <span class="section-eyebrow">HARDWARE (UPCOMING)</span>
+            <h2 class="section-title">SYNO Hardware — Coming Soon</h2>
+            <p class="section-subtitle">
+              Purpose-built monochrome counter and founder hardware designed to bring always-on “Hey Syno” intelligence to noisy shops without touching a phone.
+            </p>
+          </div>
+
+          <div class="hardware-grid perspective-grid">
+            <article class="hardware-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="hardware-card-top">
+                <span class="waitlist-badge float-badge">Coming Soon · Pre-Launch Waitlist</span>
+                <div class="hardware-visual" aria-hidden="true">
+                  <div class="hw-puck-ring float-slow">
+                    <div class="hw-puck-core"></div>
+                  </div>
+                </div>
+                <h3 class="hw-title">SYNO Counter Voice Puck</h3>
+                <p class="hw-sub">Missed-Call &amp; Hisab Desk Unit</p>
+                <div class="hw-price">Est. ₹2,499 – ₹2,999</div>
+              </div>
+              <ul class="hw-specs">
+                <li>Far-field dual-mic array tuned for busy counter chatter</li>
+                <li>Built-in eSIM + Wi-Fi bridge for instant missed-call triggers</li>
+                <li>Tactile mute ring + 48-hour battery backup during power cuts</li>
+              </ul>
+              <button
+                type="button"
+                class="tier-btn hw-waitlist-trigger"
+                data-hw-product="SYNO Counter Voice Puck"
+              >
+                Join Waitlist · Voice Puck
+              </button>
+            </article>
+
+            <article class="hardware-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="hardware-card-top">
+                <span class="waitlist-badge float-badge">Coming Soon · Pre-Launch Waitlist</span>
+                <div class="hardware-visual" aria-hidden="true">
+                  <div class="hw-hub-slab float-slow">
+                    <span>₹28,450</span>
+                  </div>
+                </div>
+                <h3 class="hw-title">SYNO Desk Pro Hub</h3>
+                <p class="hw-sub">Counter Billing &amp; UPI Voice Display</p>
+                <div class="hw-price">Est. ₹4,999 – ₹5,999</div>
+              </div>
+              <ul class="hw-specs">
+                <li>High-contrast monochrome e-ink strip for live udhaar &amp; totals</li>
+                <li>Spoken UPI confirmation + thermal bill printer USB bridge</li>
+                <li>Spill-resistant anodized matte zinc-obsidian enclosure</li>
+              </ul>
+              <button
+                type="button"
+                class="tier-btn hw-waitlist-trigger"
+                data-hw-product="SYNO Desk Pro Hub"
+              >
+                Join Waitlist · Desk Pro Hub
+              </button>
+            </article>
+
+            <article class="hardware-card glass-card tilt-card" data-tilt-card>
+              <div class="tilt-glare" aria-hidden="true"></div>
+              <div class="hardware-card-top">
+                <span class="waitlist-badge float-badge">Coming Soon · Pre-Launch Waitlist</span>
+                <div class="hardware-visual" aria-hidden="true">
+                  <div class="hw-clip-bar float-slow">
+                    <span class="hw-clip-dot"></span>
+                  </div>
+                </div>
+                <h3 class="hw-title">SYNO Pocket Founder Clip</h3>
+                <p class="hw-sub">On-the-Go Voice Memory &amp; CRM Clip</p>
+                <div class="hw-price">Est. ₹1,799 – ₹2,199</div>
+              </div>
+              <ul class="hw-specs">
+                <li>28g magnetic collar clip with 1-tap encrypted voice capture</li>
+                <li>Offline buffer auto-syncs wholesale deals to WhatsApp &amp; Gmail</li>
+                <li>7-day standby battery with USB-C fast top-up</li>
+              </ul>
+              <button
+                type="button"
+                class="tier-btn hw-waitlist-trigger"
+                data-hw-product="SYNO Pocket Founder Clip"
+              >
+                Join Waitlist · Founder Clip
+              </button>
+            </article>
+          </div>
+
+          <!-- Hardware Pre-Launch Waitlist Notify Form -->
+          <div class="waitlist-panel glass-surface" id="waitlistPanel">
+            <div class="waitlist-copy">
+              <span class="meta-tag">PRIORITY HARDWARE WAITLIST</span>
+              <h3 class="waitlist-title">Reserve early Bharat batch pricing</h3>
+              <p class="waitlist-sub">
+                Get notified first when hardware pre-orders open. Verified entries: <strong id="waitlistCountBadge">0</strong> saved on this device.
+              </p>
+            </div>
+            <form id="hardwareWaitlistForm" class="waitlist-form" novalidate>
+              <div class="waitlist-fields">
+                <label class="field-group">
+                  <span>Hardware Unit</span>
+                  <select id="hwProductSelect">
+                    <option value="SYNO Counter Voice Puck">SYNO Counter Voice Puck (Est. ₹2,499–₹2,999)</option>
+                    <option value="SYNO Desk Pro Hub">SYNO Desk Pro Hub (Est. ₹4,999–₹5,999)</option>
+                    <option value="SYNO Pocket Founder Clip">SYNO Pocket Founder Clip (Est. ₹1,799–₹2,199)</option>
+                  </select>
+                </label>
+                <label class="field-group">
+                  <span>Your Name</span>
+                  <input type="text" id="hwNameInput" placeholder="e.g. Rajesh Gupta" />
+                </label>
+                <label class="field-group">
+                  <span>10-Digit Mobile or Email</span>
+                  <input type="text" id="hwContactInput" placeholder="e.g. 9876543210 or name@shop.in" />
+                </label>
+              </div>
+              <div class="waitlist-actions">
+                <p id="hwFormError" class="field-error" role="alert" hidden></p>
+                <div id="hwFormSuccess" class="notify-status-card" hidden></div>
+                <button type="submit" id="hwSubmitBtn" class="submit-btn">Notify Me at Launch</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer with Quick Links -->
+    <footer class="footer" data-page="home">
+      <div class="container footer-inner">
+        <div class="footer-brand">
+          <span><strong>A.R.V.E.N</strong> · Powered by SYNO AI</span>
+          <span class="footer-note">Monochrome Voice Operating System for Indian Businesses</span>
+        </div>
+        <div class="footer-links" aria-label="Footer quick links">
+          <a href="/">Home</a>
+          <a href="/synoai" data-route-link>SYNO AI Studio</a>
+          <a href="/analytics" data-route-link>Analytics</a>
+          <a href="/shop" data-route-link>Shop</a>
+          <button type="button" id="footerAuthLink" class="footer-link-btn">Account / Guest Access</button>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <div id="appToastRegion" class="app-toast-region" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Auth Entry / Account Modal -->
+  <div id="authModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card auth-card glass-surface">
+      <div class="modal-header">
+        <div>
+          <span class="meta-tag">A.R.V.E.N · SYNO AI</span>
+          <h3 id="authModalTitle" class="modal-title">Welcome to your voice desk</h3>
+        </div>
+        <button type="button" id="closeAuthModalBtn" class="icon-btn" aria-label="Close account modal">
+          ✕
+        </button>
+      </div>
+      <p id="authIntro" class="modal-subtitle auth-intro">
+        Sign in or create an account to unlock live testing. You can also explore the app in demo preview.
+      </p>
+      <p id="authGateNotice" class="auth-gate-notice" role="status" hidden></p>
+
+      <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
+        <button type="button" class="auth-tab is-active" id="loginTab" data-auth-tab="login" aria-controls="loginForm" role="tab" aria-selected="true">
+          Login
+        </button>
+        <button type="button" class="auth-tab" id="signupTab" data-auth-tab="signup" aria-controls="signupForm" role="tab" aria-selected="false">
+          Sign Up
+        </button>
+      </div>
+
+      <!-- Login Form (Only rendered when Login tab is active) -->
+      <form id="loginForm" class="modal-form" data-auth-panel="login" role="tabpanel" aria-labelledby="loginTab" novalidate>
+        <label class="field-group">
+          <span>10-Digit Mobile or Email</span>
+          <input type="text" id="loginIdentifierInput" placeholder="e.g. 9876543210 or owner@store.in" />
+        </label>
+        <label class="field-group">
+          <span>Password</span>
+          <input type="password" id="loginPasswordInput" placeholder="Minimum 6 characters" />
+        </label>
+        <p id="loginErrorMsg" class="field-error" role="alert" hidden></p>
+        <button type="submit" class="submit-btn full-width">Sign In to ARVEN</button>
+      </form>
+
+      <!-- Signup Form (Only rendered when Sign Up tab is active) -->
+      <form id="signupForm" class="modal-form" data-auth-panel="signup" role="tabpanel" aria-labelledby="signupTab" hidden novalidate>
+        <label class="field-group">
+          <span>Owner / Full Name</span>
+          <input type="text" id="signupNameInput" placeholder="e.g. Suresh Sharma" />
+        </label>
+        <label class="field-group">
+          <span>Shop / Business Name</span>
+          <input type="text" id="signupShopInput" placeholder="e.g. Sharma Super Mart" />
+        </label>
+        <label class="field-group">
+          <span>10-Digit Indian Mobile</span>
+          <input type="tel" id="signupPhoneInput" placeholder="e.g. 9876543210" />
+        </label>
+        <label class="field-group">
+          <span>Password</span>
+          <input type="password" id="signupPasswordInput" placeholder="Minimum 6 characters" />
+        </label>
+        <p id="signupErrorMsg" class="field-error" role="alert" hidden></p>
+        <button type="submit" class="submit-btn full-width">Create Shop Account</button>
+      </form>
+
+      <div class="auth-divider"><span>OR INSTANT DEMO ACCESS</span></div>
+      <button type="button" id="continueGuestBtn" class="tier-btn">
+        Continue as Guest (Demo Preview)
+      </button>
+    </div>
+  </div>
+
+  <!-- Complete Multi-Step Onboarding & Checkout Modal -->
+  <div id="onboardingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card modal-card-wide glass-surface">
+      <div class="modal-header">
+        <div>
+          <span class="meta-tag" id="checkoutStepKicker">STEP 1 OF 3 · BUSINESS ONBOARDING</span>
+          <h3 id="modalTitle" class="modal-title">Shop Onboarding &amp; Plan Checkout</h3>
+        </div>
+        <button type="button" id="closeModalBtn" class="icon-btn" aria-label="Close onboarding modal">
+          ✕
+        </button>
+      </div>
+
+      <!-- Step Progress Pills -->
+      <div class="step-pills" aria-label="Checkout progress">
+        <span class="step-pill is-active" data-step-pill="1">1. Shop Details</span>
+        <span class="step-pill" data-step-pill="2">2. Order Summary</span>
+        <span class="step-pill" data-step-pill="3">3. WhatsApp Setup</span>
+      </div>
+
+      <!-- Account Status Banner inside Checkout -->
+      <div class="checkout-auth-bar" id="checkoutAuthBar">
+        <span id="checkoutAuthStatusText">Session: Guest / Not signed in</span>
+        <div class="checkout-auth-actions">
+          <button type="button" id="checkoutGuestQuickBtn" class="ghost-sm-btn">Use Guest</button>
+          <button type="button" id="checkoutLoginQuickBtn" class="ghost-sm-btn">Login / Signup</button>
+        </div>
+      </div>
+
+      <!-- STEP 1: Structured Onboarding Form with Strict Validation -->
+      <form id="onboardingForm" class="modal-form" novalidate>
+        <div class="form-grid-2">
+          <label class="field-group">
+            <span>Owner / Contact Name *</span>
+            <input type="text" id="ownerNameInput" placeholder="e.g. Ramesh Gupta" />
+          </label>
+          <label class="field-group">
+            <span>Shop / Business Name *</span>
+            <input type="text" id="shopNameInput" placeholder="e.g. Gupta Kirana Store" />
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-group">
+            <span class="label-with-badge">
+              <span>10-Digit Mobile / WhatsApp *</span>
+              <em id="phoneNormalizedBadge" class="norm-badge" hidden></em>
+            </span>
+            <input type="tel" id="shopPhoneInput" placeholder="e.g. 9876543210 or +91 98765 43210" />
+          </label>
+          <label class="field-group">
+            <span>Business Category *</span>
+            <select id="shopCategorySelect">
+              <option value="Kirana / Retail">Kirana / Retail</option>
+              <option value="Salon / Clinic">Salon / Clinic</option>
+              <option value="Coaching / Tuition">Coaching / Tuition</option>
+              <option value="Agency / Founder">Agency / Founder</option>
+              <option value="Other">Other</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-group">
+            <span>City &amp; State / Pincode *</span>
+            <input type="text" id="shopLocationInput" placeholder="e.g. Indore, MP · 452001" />
+          </label>
+          <label class="field-group">
+            <span>Selected Plan</span>
+            <select id="shopPlanSelect">
+              <option value="Starter / Solo">Starter / Solo</option>
+              <option value="Shop Pro" selected>Shop Pro (Most Popular)</option>
+              <option value="Business VIP">Business VIP</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field-group">
+            <span>Preferred SYNO Voice</span>
+            <select id="onboardingVoiceSelect">
+              <option value="pro">SYNO Pro</option>
+              <option value="tara">SYNO Tara</option>
+              <option value="kabir">SYNO Kabir</option>
+              <option value="ananya">SYNO Ananya</option>
+            </select>
+          </label>
+          <label class="field-group">
+            <span>Primary Language</span>
+            <select id="onboardingLangSelect">
+              <option value="Hinglish">Hinglish</option>
+              <option value="Hindi">Hindi</option>
+              <option value="English">English</option>
+            </select>
+          </label>
+        </div>
+
+        <p id="onboardingErrorMsg" class="field-error" role="alert" hidden></p>
+
+        <div class="modal-actions">
+          <button type="submit" id="proceedCheckoutBtn" class="submit-btn full-width">
+            Continue to Order Summary →
+          </button>
+        </div>
+      </form>
+
+      <!-- STEP 2: Checkout & Order Summary -->
+      <div id="checkoutStepView" class="checkout-step-view" hidden>
+        <div class="summary-card">
+          <div class="summary-row">
+            <span>Plan &amp; Billing</span>
+            <div class="summary-plan-controls">
+              <strong id="summaryPlanLabel">Shop Pro</strong>
+              <select id="checkoutBillingSelect" class="mini-select" aria-label="Checkout billing cycle">
+                <option value="monthly">Monthly</option>
+                <option value="yearly">Yearly (Save 25%)</option>
+                <option value="lifetime">Lifetime Founder Deal</option>
+              </select>
+            </div>
+          </div>
+          <div class="summary-row">
+            <span>Owner &amp; Shop</span>
+            <strong id="summaryOwnerShop">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Verified WhatsApp</span>
+            <strong id="summaryPhone" class="mono-text">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>Category &amp; Location</span>
+            <strong id="summaryCatLoc">—</strong>
+          </div>
+          <div class="summary-row">
+            <span>SYNO Voice &amp; Language</span>
+            <strong id="summaryVoiceLang">—</strong>
+          </div>
+        </div>
+
+        <div id="onboardingNotifyStatus" class="notify-status-card" hidden></div>
+
+        <label class="addon-toggle-card" for="hardwareAddonToggle">
+          <input type="checkbox" id="hardwareAddonToggle" />
+          <div class="addon-info">
+            <strong>Optional: Reserve SYNO Counter Voice Puck</strong>
+            <span>Priority pre-launch hardware deposit (applied toward ₹2,499 unit)</span>
+          </div>
+          <span class="addon-price">+₹499</span>
+        </label>
+
+        <div class="total-bar">
+          <span>Test Checkout Total</span>
+          <strong id="checkoutTotalAmount">₹499</strong>
+        </div>
+
+        <div class="modal-actions-split">
+          <button type="button" id="backToStep1Btn" class="tier-btn">← Edit Details</button>
+          <button type="button" id="confirmCheckoutBtn" class="submit-btn">
+            Confirm &amp; Complete Order
+          </button>
+        </div>
+      </div>
+
+      <!-- STEP 3: Verified Order Confirmation & Unlocked WhatsApp Setup -->
+      <div id="checkoutSuccessView" class="checkout-step-view" hidden>
+        <div class="order-confirmed-box">
+          <span class="popular-badge">ORDER VERIFIED · TEST CHECKOUT COMPLETE</span>
+          <div class="order-ref-row">
+            <span>Order Reference ID</span>
+            <strong id="confirmedOrderId" class="mono-text">ARV-SYNO-000000</strong>
+          </div>
+          <p id="confirmedOrderSummary" class="order-summary-copy"></p>
+        </div>
+
+        <div id="checkoutNotifyStatus" class="notify-status-card" hidden></div>
+
+        <div class="unlocked-wa-box">
+          <span class="meta-tag">WHATSAPP ONBOARDING UNLOCKED</span>
+          <p class="modal-subtitle" style="margin: 6px 0 14px;">
+            Your verified shop profile, preferred voice, and language are ready. Launch WhatsApp onboarding with your order ID pre-attached.
+          </p>
+          <a
+            id="unlockedWhatsappLink"
+            href="#"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="submit-btn full-width"
+            style="text-align:center;"
+          >
+            Open Verified WhatsApp Setup →
+          </a>
+        </div>
+
+        <button type="button" id="finishModalBtn" class="tier-btn" style="margin-top: 12px;">
+          Done · Back to Voice Desk
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/validators.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
