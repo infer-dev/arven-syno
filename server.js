@@ -159,9 +159,11 @@ function createRequestHandler(options = {}) {
         engine: 'SYNO AI',
         model: GEMINI_MODEL,
         ttsModel: ELEVENLABS_MODEL_ID,
-        geminiConfigured: Boolean(process.env.GEMINI_API_KEY && process.env.GEMINI_API_KEY.trim()),
+        geminiConfigured: Boolean(
+          (process.env.GEMINI_API_KEY || process.env.GEMINI || '').trim()
+        ),
         elevenLabsConfigured: Boolean(
-          process.env.ELEVENLABS_API_KEY && process.env.ELEVENLABS_API_KEY.trim()
+          (process.env.ELEVENLABS_API_KEY || process.env.ELEVENLAB || '').trim()
         ),
         voices: Object.values(voices).map((v) => ({
           key: v.key,
