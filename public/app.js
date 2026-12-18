@@ -1,4 +1,5 @@
 (() => {
+  if (typeof window !== 'undefined') {
   const VOICE_STORAGE_KEY = 'arven_syno_voice_key';
   const SESSION_STORAGE_KEY = 'arven_syno_session';
   const ACCOUNTS_STORAGE_KEY = 'arven_syno_accounts';
@@ -2796,4 +2797,5 @@
       );
     }
   }, BOOT_SPLASH_DURATION_MS);
+  }
 })();
