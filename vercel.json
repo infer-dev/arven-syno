@@ -1,9 +1,12 @@
 {
   "version": 2,
-  "outputDirectory": "public",
   "rewrites": [
-    { "source": "/synoai", "destination": "/index.html" },
-    { "source": "/analytics", "destination": "/index.html" },
-    { "source": "/shop", "destination": "/index.html" }
+    { "source": "/", "destination": "/public/index.html" },
+    { "source": "/synoai", "destination": "/public/index.html" },
+    { "source": "/analytics", "destination": "/public/index.html" },
+    { "source": "/shop", "destination": "/public/index.html" },
+    { "source": "/app.js", "destination": "/public/app.js" },
+    { "source": "/validators.js", "destination": "/public/validators.js" },
+    { "source": "/styles.css", "destination": "/public/styles.css" }
   ]
 }
