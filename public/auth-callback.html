@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Completing ARVEN sign-in...</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #0c0e12;
+      color: #f4f4f5;
+      font-family: Inter, system-ui, sans-serif;
+    }
+    .callback-card {
+      width: min(440px, calc(100% - 32px));
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 18px;
+      background: rgba(21,24,30,.88);
+      box-shadow: 0 24px 70px rgba(0,0,0,.45);
+      text-align: center;
+    }
+    .spinner {
+      width: 30px;
+      height: 30px;
+      margin: 0 auto 16px;
+      border: 3px solid rgba(255,255,255,.16);
+      border-top-color: #e9a85a;
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+    }
+    .error { color: #ffaaaa; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+  <main class="callback-card">
+    <div id="spinner" class="spinner" aria-hidden="true"></div>
+    <h1 id="callbackTitle">Completing sign-in...</h1>
+    <p id="callbackStatus" role="status">Securing your ARVEN session.</p>
+  </main>
+  <script src="/supabase-auth.js?v=20261225d"></script>
+  <script>
+    (() => {
+      const title = document.getElementById('callbackTitle');
+      const status = document.getElementById('callbackStatus');
+      const spinner = document.getElementById('spinner');
+
+      function fail(message) {
+        spinner.hidden = true;
+        title.textContent = 'Sign-in could not be completed';
+        status.textContent = message;
+        status.className = 'error';
+      }
+
+      async function complete(signal) {
+        try {
+          const configResponse = await fetch('/api/auth-config', { cache: 'no-store', signal });
+          const config = await configResponse.json();
+          if (!configResponse.ok || !config.ok) {
+            throw new Error(config.error || 'Auth configuration unavailable.');
+          }
+
+          const client = window.SupabaseAuth.createClient(
+            config.url,
+            config.anonKey,
+            {
+              auth: {
+                flowType: 'pkce',
+                detectSessionInUrl: false,
+                persistSession: true,
+              },
+            }
+          );
+          const { data, error } = await client.auth.exchangeCodeForSession(window.location.href);
+          if (signal.aborted) return;
+          if (error) throw error;
+          const session = data && data.session;
+          const user = session && session.user;
+          if (!user) throw new Error('No authenticated user was returned.');
+
+          const metadata = user.user_metadata || {};
+          const email = user.email || metadata.email || '';
+          const phone = metadata.phone || '';
+          const userId = user.id;
+          const loginResponse = await fetch('/api/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal,
+            body: JSON.stringify({
+              user_id: userId,
+              email,
+              phone,
+              customer_name:
+                metadata.full_name || metadata.name || metadata.display_name || email || 'ARVEN User',
+                authProvider: user.app_metadata?.provider || '',
+            }),
+          });
+          const loginResult = await loginResponse.json();
+          if (signal.aborted) return;
+          if (!loginResponse.ok || !loginResult.ok) {
+            throw new Error(loginResult.error || 'Unable to log the login event.');
+          }
+
+          const planResponse = await fetch('/api/user-plan', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            signal,
+            body: JSON.stringify({ user_id: userId, email }),
+          });
+          const planResult = await planResponse.json();
+          if (signal.aborted) return;
+          if (!planResponse.ok || !planResult.ok) {
+            throw new Error(planResult.error || 'Unable to create the default plan.');
+          }
+
+          localStorage.setItem('arven_syno_session', JSON.stringify({
+            mode: 'user',
+            userId,
+            name:
+              metadata.full_name || metadata.name || metadata.display_name || email || 'ARVEN User',
+            shopName: metadata.shop_name || metadata.shopName || '',
+            phone,
+            email,
+          }));
+          status.textContent = 'Signed in. Opening your ARVEN workspace...';
+          window.location.replace('/shop');
+        } catch (error) {
+          if (signal.aborted) return;
+          fail(error.message || 'Authentication failed.');
+        } finally {
+          window.clearTimeout(timeout);
+        }
+      }
+
+      const controller = new AbortController();
+      const timeout = window.setTimeout(() => {
+        controller.abort();
+        fail('Authentication took longer than 12 seconds. Check your connection and try again.');
+      }, 12000);
+      complete(controller.signal);
+      window.addEventListener('pagehide', () => {
+        window.clearTimeout(timeout);
+        controller.abort();
+      }, { once: true });
+    })();
+  </script>
+</body>
+</html>

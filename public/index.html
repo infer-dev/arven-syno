@@ -10,9 +10,22 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css" />
+  <link rel="stylesheet" href="/styles.css?v=20261225d" />
 </head>
 <body class="rail-expanded is-booting">
+  <script>
+    (() => {
+      const routeByPath = {
+        '/': 'home',
+        '/synoai': 'synoai',
+        '/studio': 'synoai',
+        '/analytics': 'analytics',
+        '/shop': 'shop',
+        '/cart': 'shop',
+      };
+      document.body.dataset.route = routeByPath[window.location.pathname] || 'home';
+    })();
+  </script>
   <div id="bootSplash" class="boot-splash" role="status" aria-label="Loading A.R.V.E.N SYNO AI">
     <div class="boot-content">
       <div class="boot-emblem" aria-hidden="true">
@@ -104,7 +117,7 @@
         </svg>
         <span class="rail-label">Home</span>
       </a>
-      <a href="/synoai" class="rail-link" data-route-link data-route="synoai" title="SYNO AI Studio">
+      <a href="/studio" class="rail-link" data-route-link data-route="synoai" title="SYNO AI Studio">
         <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2.5 14.8 9l6.7 3-6.7 3-2.8 6.5L9.2 15 2.5 12l6.7-3L12 2.5Z" />
           <path d="m18.5 2 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
@@ -142,7 +155,7 @@
         <span class="rail-label">Voice Reply: <strong id="voiceReplyState">ON</strong></span>
       </button>
 
-      <a href="/synoai" id="freePromptsBadge" class="rail-prompt-badge" data-route-link title="10 Free Voice Prompts">
+      <a href="/studio" id="freePromptsBadge" class="rail-prompt-badge" data-route-link title="10 Free Voice Prompts">
         <span class="rail-prompt-count" id="promptsRemainingTop">10</span>
         <span class="rail-label">Free Prompts Left</span>
       </a>
@@ -197,41 +210,79 @@
       <span class="ambient-particle ambient-particle-3">✦</span>
     </div>
 
+    <!-- Shared clean header for all public app views -->
+    <header id="landingNavbar" class="landing-navbar" data-page="shared">
+      <div class="landing-nav-inner">
+        <a href="/" class="landing-brand" data-route-link aria-label="A.R.V.E.N. Home">
+          <svg class="landing-brand-mark" width="22" height="22" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <path d="M8 56 24 8h9L21 56H8Z" fill="#1d1d1f" />
+            <path d="m56 56-16-48h-9l12 48h13Z" fill="#1d1d1f" />
+            <path d="m30 17 2-7 2 7-2 7-2-7Z" fill="#0071e3" />
+          </svg>
+          <span>A.R.V.E.N.</span>
+        </a>
+
+        <nav class="landing-nav-links" aria-label="Landing navigation">
+          <a href="/" data-route-link>Home</a>
+          <a href="/studio" data-route-link>Studio</a>
+          <a href="/analytics" data-route-link>Analytics</a>
+          <a href="/shop" data-route-link>Shop</a>
+        </nav>
+
+        <div class="landing-nav-actions">
+          <button
+            type="button"
+            id="landingCartBtn"
+            class="landing-nav-pill"
+            aria-label="Open plan cart"
+          >
+            <span>Cart</span>
+            <span id="landingCartBadge" class="landing-cart-badge" hidden>0</span>
+          </button>
+          <button
+            type="button"
+            id="landingAuthBtn"
+            class="landing-nav-pill is-solid"
+          >
+            Sign in
+          </button>
+          <button
+            type="button"
+            id="landingMenuToggle"
+            class="landing-menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-controls="landingMobileMenu"
+            aria-expanded="false"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="8" x2="20" y2="8" />
+              <line x1="4" y1="16" x2="20" y2="16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav id="landingMobileMenu" class="landing-mobile-menu" aria-label="Mobile landing navigation" hidden>
+        <a href="/" data-route-link data-landing-menu-link>Home</a>
+        <a href="/studio" data-route-link data-landing-menu-link>SYNO AI Studio</a>
+        <a href="/analytics" data-route-link data-landing-menu-link>Analytics</a>
+        <a href="/shop" data-route-link data-landing-menu-link>Plan Store &amp; Shop</a>
+      </nav>
+    </header>
+
     <main id="top">
       <!-- Hero Landing -->
-      <section id="command-center" class="hero-section" data-page="home">
-        <div class="container hero-container">
+      <section id="command-center" class="hero-section landing-hero" data-page="home">
+        <div class="landing-container hero-container">
           <div class="hero-header reveal-item is-visible">
-            <div class="hero-logo-emblem" aria-hidden="true">
-              <span class="hero-logo-orbit"></span>
-              <svg class="arven-mark hero-arven-mark" width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                <defs>
-                  <linearGradient id="arvenBrassHero" x1="13" y1="8" x2="53" y2="56" gradientUnits="userSpaceOnUse">
-                    <stop stop-color="#F5C16C" />
-                    <stop offset=".52" stop-color="#E59A2B" />
-                    <stop offset="1" stop-color="#A86414" />
-                  </linearGradient>
-                </defs>
-                <path d="M8 56 24 8h9L21 56H8Z" fill="url(#arvenBrassHero)" />
-                <path d="m56 56-16-48h-9l12 48h13Z" fill="url(#arvenBrassHero)" />
-                <path d="m30 17 2-7 2 7-2 7-2-7Z" fill="#FFF2D8" />
-              </svg>
-            </div>
-            <div class="eyebrow-pill float-badge">
-              <span class="eyebrow-dot"></span>
-              <span>BUILT FOR INDIAN SHOPKEEPERS, KIRANA STORES &amp; BUSY FOUNDERS</span>
-            </div>
-            <h1 class="hero-title">Speak your business.<br />SYNO AI handles the rest.</h1>
+            <p class="landing-eyebrow">A.R.V.E.N. · Powered by SYNO AI</p>
+            <h1 class="hero-title">Automation, made transparent.</h1>
             <p class="hero-subtitle">
-              Say <strong>“Hey Syno”</strong> in English, हिंदी, or Hinglish to calculate daily hisab, automate missed-call WhatsApp replies, catch lost deals, and hear studio-grade spoken confirmations.
+              Single-keyword triggers for WhatsApp, Gmail, and call workflows—built for founders, operators, and busy business owners. One keyword reveals the intent, prepares the action, and shows exact status with zero black-box surprises.
             </p>
-            <div class="hero-cta-row">
-              <a href="/synoai" class="hero-route-cta is-primary" data-route-link>Open SYNO AI Studio</a>
-              <a href="/analytics" class="hero-route-cta" data-route-link>View Analytics</a>
-              <a href="/shop" class="hero-route-cta" data-route-link>Explore Plans &amp; Hardware</a>
-            </div>
+            <div id="motionHeroCtaRoot"></div>
+            <div id="motionHeroPreviewRoot"></div>
           </div>
-
         </div>
       </section>
 
@@ -529,43 +580,334 @@
       </section>
 
       <!-- How It Works (3 Steps) -->
-      <section id="how-it-works" class="steps-section reveal-item" data-page="home">
-        <div class="container">
-          <div class="section-header-centered">
-            <span class="section-eyebrow">HOW IT WORKS</span>
-            <h2 class="section-title">From counter chaos to calm clarity in 3 steps.</h2>
-            <p class="section-subtitle">
-              Zero dashboards to learn. Speak naturally while attending customers and let SYNO AI handle follow-ups, billing math, and daily hisab.
+      <section id="how-it-works" class="steps-section landing-section landing-section-alt reveal-item" data-page="home">
+        <div class="landing-container">
+          <div class="landing-section-head">
+            <span class="landing-kicker">HOW IT WORKS</span>
+            <h2 class="landing-title">From one keyword to clear status.</h2>
+            <p class="landing-lead">
+              No complex flow builders to maintain. SYNO AI translates a single spoken or typed keyword into an inspectable step.
             </p>
           </div>
 
-          <div class="steps-grid perspective-grid">
-            <article class="step-card glass-card tilt-card" data-tilt-card>
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="step-num float-subtle">01</div>
-              <h3 class="step-title">Speak in English, Hindi, or Hinglish</h3>
-              <p class="step-desc">
-                Open the SYNO AI Studio to type a prompt, record a voice clip, or enable Hands-Free Shop Mode. Voice capture works in Brave, Chrome, and mobile browsers.
+          <div class="landing-steps-grid">
+            <article class="landing-step-card">
+              <span class="landing-step-num">01</span>
+              <h3>Say or type one keyword</h3>
+              <p>
+                Open the SYNO AI Studio and speak in English, Hindi, or Hinglish—or type a brief keyword like a customer name, order check, or follow-up.
               </p>
             </article>
 
-            <article class="step-card glass-card tilt-card" data-tilt-card>
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="step-num float-subtle">02</div>
-              <h3 class="step-title">SYNO Reasons &amp; Automates</h3>
-              <p class="step-desc">
-                Powered by Gemini, SYNO calculates GST and udhaar totals, drafts polite customer messages, flags missed WhatsApp revenue leaks, and sets up auto-replies.
+            <article class="landing-step-card">
+              <span class="landing-step-num">02</span>
+              <h3>SYNO prepares the action</h3>
+              <p>
+                Gemini interprets your intent and prepares a clear draft, calculation, or notification payload so you see what will happen before anything is sent.
               </p>
             </article>
 
-            <article class="step-card glass-card tilt-card" data-tilt-card>
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="step-num float-subtle">03</div>
-              <h3 class="step-title">Hear &amp; Verify Instantly</h3>
-              <p class="step-desc">
-                Get an instant spoken confirmation in your choice of four studio voices—Pro, Tara, Kabir, or Ananya—alongside a clear monochrome ledger card.
+            <article class="landing-step-card">
+              <span class="landing-step-num">03</span>
+              <h3>Track exact status in real time</h3>
+              <p>
+                Every action reports whether it executed live, saved locally, awaits admin approval, or belongs to a planned integration.
               </p>
             </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Core Capabilities -->
+      <section id="capabilities" class="landing-section landing-section-white reveal-item" data-page="home" aria-labelledby="capabilitiesTitle">
+        <div class="landing-container">
+          <div class="landing-section-head">
+            <span class="landing-kicker">CORE CAPABILITIES</span>
+            <h2 id="capabilitiesTitle" class="landing-title">Every channel, labeled honestly.</h2>
+            <p class="landing-lead">
+              See exactly what works today and what is still on the roadmap across WhatsApp, Gmail, Calling, and audit transparency.
+            </p>
+          </div>
+
+          <div class="landing-cap-grid">
+            <article class="landing-cap-card">
+              <div class="landing-cap-top">
+                <span class="landing-cap-channel">WhatsApp</span>
+                <span class="status-chip is-partial">Live alerts · Cloud API optional</span>
+              </div>
+              <h3>Ready message links and account alerts</h3>
+              <p>
+                Generates pre-filled <code>wa.me</code> previews today and sends automated template alerts via the WhatsApp Cloud API when your credentials are configured. Full two-way inbox bots are planned.
+              </p>
+            </article>
+
+            <article class="landing-cap-card">
+              <div class="landing-cap-top">
+                <span class="landing-cap-channel">Gmail</span>
+                <span class="status-chip is-partial">Alert emails live · Inbox sync planned</span>
+              </div>
+              <h3>Summary alerts today, inbox workflows next</h3>
+              <p>
+                Sends onboarding, checkout, and account alert emails via <code>nodemailer</code> when Gmail SMTP credentials are set. Automated inbox reading, labeling, and thread replies are planned / beta.
+              </p>
+            </article>
+
+            <article class="landing-cap-card">
+              <div class="landing-cap-top">
+                <span class="landing-cap-channel">Calling</span>
+                <span class="status-chip is-planned">Planned / Roadmap</span>
+              </div>
+              <h3>Browser voice now, telephony calling upcoming</h3>
+              <p>
+                Today you can speak to SYNO through your browser mic (Brave, Chrome, and mobile) and hear replies in four studio voices. Missed-call interception and automated phone calling are not active yet.
+              </p>
+            </article>
+
+            <article class="landing-cap-card">
+              <div class="landing-cap-top">
+                <span class="landing-cap-channel">Transparency First</span>
+                <span class="status-chip is-live">Live today</span>
+              </div>
+              <h3>Clear confirmations, zero silent actions</h3>
+              <p>
+                Every prompt count, alert preference, simulated preview, and manual UPI payment displays its real state—<code>local</code>, <code>pending approval</code>, or <code>confirmed</code>—so you stay in control.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Landing Pricing / Plan Store Presentation -->
+      <section id="landing-pricing" class="landing-section landing-section-alt reveal-item" data-page="home" aria-labelledby="landingPricingTitle">
+        <div class="landing-container">
+          <div class="landing-section-head is-centered">
+            <span class="landing-kicker">PLANS &amp; PRICING</span>
+            <h2 id="landingPricingTitle" class="landing-title">Simple tiers. Clear limits.</h2>
+            <p class="landing-lead">
+              Start with 10 free prompts. Choose a tier below to add it to your cart and review before payment.
+            </p>
+            <div class="landing-billing-switch" role="tablist" aria-label="Landing billing cycle">
+              <button type="button" class="landing-billing-btn is-active" data-landing-billing="monthly" role="tab" aria-selected="true">Monthly</button>
+              <button type="button" class="landing-billing-btn" data-landing-billing="yearly" role="tab" aria-selected="false">Yearly <small>Save 25%</small></button>
+              <button type="button" class="landing-billing-btn" data-landing-billing="lifetime" role="tab" aria-selected="false">Lifetime</button>
+            </div>
+          </div>
+
+          <div class="landing-plan-grid">
+            <article class="landing-plan-card">
+              <div class="landing-plan-head">
+                <span class="landing-plan-tier">Starter / Solo</span>
+                <p class="landing-plan-price">
+                  <strong data-landing-price="starter">₹99</strong>
+                  <span data-landing-period="starter">/mo</span>
+                </p>
+                <p class="landing-plan-desc">For solo shop owners and freelancers beginning with voice prompts.</p>
+              </div>
+              <ul class="landing-plan-list">
+                <li>100 prompts included</li>
+                <li>English, Hindi &amp; Hinglish voice/text</li>
+                <li>4 ElevenLabs studio voices</li>
+              </ul>
+              <button type="button" class="landing-plan-btn" data-landing-select-plan="Starter / Solo">Choose Starter</button>
+            </article>
+
+            <article class="landing-plan-card is-featured">
+              <div class="landing-plan-head">
+                <div class="landing-plan-title-row">
+                  <span class="landing-plan-tier">Shop Pro</span>
+                  <span class="landing-popular-pill">Most Popular</span>
+                </div>
+                <p class="landing-plan-price">
+                  <strong data-landing-price="pro">₹499</strong>
+                  <span data-landing-period="pro">/mo</span>
+                </p>
+                <p class="landing-plan-desc">For busy retail counters, clinics, coaching desks, and operators.</p>
+              </div>
+              <ul class="landing-plan-list">
+                <li>500 prompts included</li>
+                <li>Voice alerts &amp; preference controls</li>
+                <li>Priority WhatsApp onboarding review</li>
+              </ul>
+              <button type="button" class="landing-plan-btn is-primary" data-landing-select-plan="Shop Pro">Start Shop Pro</button>
+            </article>
+
+            <article class="landing-plan-card">
+              <div class="landing-plan-head">
+                <span class="landing-plan-tier">Business VIP</span>
+                <p class="landing-plan-price">
+                  <strong data-landing-price="vip">₹1,499</strong>
+                  <span data-landing-period="vip">/mo</span>
+                </p>
+                <p class="landing-plan-desc">For multi-counter teams, wholesalers, and active founders.</p>
+              </div>
+              <ul class="landing-plan-list">
+                <li>Unlimited prompts</li>
+                <li>Full alert channel routing</li>
+                <li>1-on-1 onboarding setup support</li>
+              </ul>
+              <button type="button" class="landing-plan-btn" data-landing-select-plan="Business VIP">Go Business VIP</button>
+            </article>
+          </div>
+
+          <div class="landing-compare-wrap">
+            <table class="landing-compare-table">
+              <caption class="visually-hidden">Comparison of A.R.V.E.N. plan tiers, prices, and prompt limits</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Plan</th>
+                  <th scope="col">Monthly</th>
+                  <th scope="col">Yearly</th>
+                  <th scope="col">Lifetime</th>
+                  <th scope="col">Prompt Limit</th>
+                  <th scope="col">Renewal</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Free Trial</th>
+                  <td>₹0</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>10 prompts</td>
+                  <td>No renewal</td>
+                </tr>
+                <tr>
+                  <th scope="row">Starter / Solo</th>
+                  <td>₹99/mo</td>
+                  <td>₹899/yr</td>
+                  <td>₹1,499</td>
+                  <td>100 prompts</td>
+                  <td>Cycle or Lifetime</td>
+                </tr>
+                <tr>
+                  <th scope="row">Shop Pro</th>
+                  <td>₹499/mo</td>
+                  <td>₹4,499/yr</td>
+                  <td>₹7,999</td>
+                  <td>500 prompts</td>
+                  <td>Cycle or Lifetime</td>
+                </tr>
+                <tr>
+                  <th scope="row">Business VIP</th>
+                  <td>₹1,499/mo</td>
+                  <td>₹13,499/yr</td>
+                  <td>₹24,999</td>
+                  <td>Unlimited</td>
+                  <td>Cycle or Lifetime</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="landing-pricing-note">
+            Payments are submitted manually via UPI and verified by an admin before plan activation.
+            <a href="/shop" data-route-link>Open full Plan Store &amp; upcoming hardware →</a>
+          </p>
+        </div>
+      </section>
+
+      <!-- Trust & Transparency Section -->
+      <section id="trust" class="landing-section landing-section-white reveal-item" data-page="home" aria-labelledby="trustTitle">
+        <div class="landing-container">
+          <div class="landing-section-head">
+            <span class="landing-kicker">TRUST &amp; TRANSPARENCY</span>
+            <h2 id="trustTitle" class="landing-title">Know what runs live. Know what doesn’t.</h2>
+            <p class="landing-lead">
+              No inflated user counts, no synthetic testimonials, and no hidden background automation. Here is the exact status of A.R.V.E.N. today.
+            </p>
+          </div>
+
+          <div class="landing-trust-grid">
+            <article class="landing-trust-card">
+              <span class="status-chip is-live">Live today</span>
+              <h3>Active capabilities</h3>
+              <ul>
+                <li>Real AI replies via Gemini (<code>gemini-3.5-flash-lite</code>)</li>
+                <li>Browser mic recording (<code>MediaRecorder</code>) in Brave &amp; Chrome</li>
+                <li>Four ElevenLabs voices (<code>eleven_flash_v2_5</code>)</li>
+                <li>Supabase Auth, plan tracking &amp; atomic prompt counting when configured</li>
+                <li>Gmail SMTP &amp; <code>wa.me</code> / optional Cloud API alerts via <code>/api/notify</code></li>
+                <li>Manual UPI checkout submission with admin UTR approval</li>
+              </ul>
+            </article>
+
+            <article class="landing-trust-card">
+              <span class="status-chip is-planned">Simulated or planned</span>
+              <h3>Not yet automated</h3>
+              <ul>
+                <li>Hero keyword preview runs locally with sample responses</li>
+                <li>Guest Analytics displays clearly labeled sample demo data</li>
+                <li>Two-way Gmail inbox reading &amp; automated thread sending</li>
+                <li>Live telephony routing &amp; missed-call auto-interception</li>
+                <li>Physical SYNO hardware units (pre-launch waitlist only)</li>
+              </ul>
+            </article>
+
+            <article class="landing-trust-card">
+              <span class="status-chip is-neutral">Data &amp; approvals</span>
+              <h3>How your data is handled</h3>
+              <ul>
+                <li>Guest previews never consume paid prompt quotas</li>
+                <li>Alert preferences are opt-in and stored per hashed preference ID</li>
+                <li>Without Supabase, preferences stay locally in your browser</li>
+                <li>Server-side keys stay in environment variables, never in client JS</li>
+                <li>Plans activate only after manual UTR check—no silent auto-debit</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- FAQ Section -->
+      <section id="faq" class="landing-section landing-section-alt reveal-item" data-page="home" aria-labelledby="faqTitle">
+        <div class="landing-container landing-faq-container">
+          <div class="landing-section-head is-centered">
+            <span class="landing-kicker">FAQ</span>
+            <h2 id="faqTitle" class="landing-title">Questions, answered plainly.</h2>
+          </div>
+
+          <div class="landing-faq-list">
+            <details class="landing-faq-item">
+              <summary>How do pricing and payments work?</summary>
+              <p>
+                You can choose Monthly, Yearly (saving roughly 25%), or a one-time Lifetime Founder Deal. Paid orders are currently submitted via manual UPI with your UTR / Transaction ID, then reviewed and approved by an admin before the upgraded plan activates.
+              </p>
+            </details>
+
+            <details class="landing-faq-item">
+              <summary>How do renewals and cancellations work?</summary>
+              <p>
+                Monthly and Yearly plans track a renewal date on your active plan card inside <code>/shop</code>, while Lifetime Founder Deals have no renewal date. There is no automatic bank debit; clicking <strong>Cancel Plan</strong> resets your account to the Free 10-prompt tier.
+              </p>
+            </details>
+
+            <details class="landing-faq-item">
+              <summary>What happens when I reach my prompt limit?</summary>
+              <p>
+                Free accounts include 10 live prompts, Starter / Solo includes 100, Shop Pro includes 500, and Business VIP is unlimited. When Supabase is configured, prompt counts are enforced atomically on the server. Once you hit your limit, live <code>/api/chat</code> queries pause until you upgrade—while the landing preview remains usable.
+              </p>
+            </details>
+
+            <details class="landing-faq-item">
+              <summary>How is my privacy and account data handled?</summary>
+              <p>
+                API keys for Gemini, ElevenLabs, Gmail, and Supabase remain strictly server-side. Alert preferences (WhatsApp and Email) are opt-in and synced via hashed account keys when Supabase is configured, or kept in your browser's local storage otherwise.
+              </p>
+            </details>
+
+            <details class="landing-faq-item">
+              <summary>Which automations are live today vs. upcoming?</summary>
+              <p>
+                Live today: English, Hindi, and Hinglish voice/text AI chat, four ElevenLabs voices, account preference controls, Gmail summary emails, and WhatsApp <code>wa.me</code> / optional Cloud API notifications. Upcoming / planned: two-way Gmail inbox automation, live telephony missed-call interception, and physical counter hardware.
+              </p>
+            </details>
+
+            <details class="landing-faq-item">
+              <summary>Does voice recording work in Brave and mobile browsers?</summary>
+              <p>
+                Yes. SYNO AI Studio records audio via the standard browser <code>MediaRecorder</code> API instead of relying on Google's cloud speech service, so English, Hindi, and Hinglish voice clips work in Brave, Chrome, and modern mobile browsers once microphone permission is granted.
+              </p>
+            </details>
           </div>
         </div>
       </section>
@@ -581,116 +923,49 @@
             </p>
 
             <!-- Billing Toggle -->
-            <div class="billing-toggle" role="tablist" aria-label="Billing cycle">
-              <button
-                type="button"
-                class="billing-tab is-active"
-                role="tab"
-                aria-selected="true"
-                data-billing="monthly"
+            <div id="motionBillingTabsRoot"></div>
+          </div>
+
+          <section id="activePlanStatusCard" class="active-plan-card glass-surface" hidden aria-label="Active plan status">
+            <div>
+              <span class="meta-tag">CURRENT PLAN</span>
+              <div class="active-plan-name-row">
+                <strong id="activePlanName">Shop Pro</strong>
+                <span class="active-plan-badge">Active</span>
+              </div>
+            </div>
+            <div class="active-plan-meter">
+              <div class="active-plan-meter-head">
+                <span>Limit Left</span>
+                <strong id="activePlanLimitLeft">500 prompts</strong>
+              </div>
+              <div
+                id="activePlanProgress"
+                class="active-plan-progress"
+                role="progressbar"
+                aria-label="Prompt limit remaining"
+                aria-valuemin="0"
+                aria-valuemax="100"
+                aria-valuenow="100"
               >
-                Monthly
-              </button>
-              <button
-                type="button"
-                class="billing-tab"
-                role="tab"
-                aria-selected="false"
-                data-billing="yearly"
-              >
-                Yearly <span class="save-badge">Save 25%</span>
-              </button>
-              <button
-                type="button"
-                class="billing-tab"
-                role="tab"
-                aria-selected="false"
-                data-billing="lifetime"
-              >
-                Lifetime Founder Deal
+                <span id="activePlanProgressFill"></span>
+              </div>
+            </div>
+            <div class="active-plan-renewal">
+              <span>Renewal Date</span>
+              <strong id="activePlanRenewal">Renewal date pending</strong>
+              <button type="button" id="cancelPlanBtn" class="cancel-plan-btn">
+                Cancel Plan
               </button>
             </div>
-          </div>
+          </section>
 
           <!-- 3 Pricing Cards with 3D Perspective Tilt -->
-          <div class="pricing-grid perspective-grid">
-            <!-- Lower Tier -->
-            <article class="pricing-card glass-card tilt-card" data-tilt-card>
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="pricing-card-top">
-                <div class="tier-header-row">
-                  <span class="tier-kicker">LOWER TIER</span>
-                </div>
-                <h3 class="tier-name">Starter / Solo</h3>
-                <p class="tier-desc">For solo kirana owners &amp; freelancers starting with voice commands.</p>
-                <div class="price-row">
-                  <span class="price-amount" data-price-tier="starter">₹99</span>
-                  <span class="price-period" data-period-tier="starter">/mo</span>
-                </div>
-              </div>
-              <ul class="tier-features">
-                <li>Basic “Hey Syno” voice &amp; text commands</li>
-                <li>English, Hindi &amp; Hinglish reply drafts</li>
-                <li>Daily morning task &amp; order summary</li>
-              </ul>
-              <button type="button" class="tier-btn" data-select-plan="Starter / Solo">
-                Choose Starter
-              </button>
-            </article>
-
-            <!-- Middle Tier (Most Popular) -->
-            <article class="pricing-card glass-card tilt-card is-popular" data-tilt-card>
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="pricing-card-top">
-                <div class="tier-header-row">
-                  <span class="tier-kicker">MIDDLE TIER</span>
-                  <span class="popular-badge float-badge">Most Popular</span>
-                </div>
-                <h3 class="tier-name">Shop Pro</h3>
-                <p class="tier-desc">For busy retail counters, pharmacies, hardware &amp; kirana stores.</p>
-                <div class="price-row">
-                  <span class="price-amount" data-price-tier="pro">₹499</span>
-                  <span class="price-period" data-period-tier="pro">/mo</span>
-                </div>
-              </div>
-              <ul class="tier-features">
-                <li>Missed-call WhatsApp auto-replies (24×7)</li>
-                <li>Hinglish order-to-bill parser from voice notes</li>
-                <li>Automated 9 PM Daily Hisab &amp; udhaar log</li>
-              </ul>
-              <button type="button" class="tier-btn is-primary" data-select-plan="Shop Pro">
-                Start Shop Pro
-              </button>
-            </article>
-
-            <!-- Higher Tier -->
-            <article class="pricing-card glass-card tilt-card" data-tilt-card>
-              <div class="tilt-glare" aria-hidden="true"></div>
-              <div class="pricing-card-top">
-                <div class="tier-header-row">
-                  <span class="tier-kicker">HIGHER TIER</span>
-                </div>
-                <h3 class="tier-name">Business VIP</h3>
-                <p class="tier-desc">For multi-counter distributors, wholesalers &amp; growing brands.</p>
-                <div class="price-row">
-                  <span class="price-amount" data-price-tier="vip">₹1,499</span>
-                  <span class="price-period" data-period-tier="vip">/mo</span>
-                </div>
-              </div>
-              <ul class="tier-features">
-                <li>Full WhatsApp + Gmail + Call workflows</li>
-                <li>Leak Analytics &amp; 1-click deal recovery</li>
-                <li>Dedicated 1-on-1 WhatsApp onboarding setup</li>
-              </ul>
-              <button type="button" class="tier-btn" data-select-plan="Business VIP">
-                Go Business VIP
-              </button>
-            </article>
-          </div>
+          <div id="motionPricingGridRoot"></div>
 
           <!-- Try 10 Prompts Free + Verified Onboarding CTA -->
           <div class="pricing-footer-bar">
-            <a href="/synoai" id="tryTenPromptsLink" class="text-action-link" data-route-link>
+            <a href="/studio" id="tryTenPromptsLink" class="text-action-link" data-route-link>
               Try 10 Prompts Free <span aria-hidden="true">→</span>
             </a>
             <button type="button" id="whatsappOnboardingBtn" class="whatsapp-cta-btn">
@@ -836,19 +1111,21 @@
       </section>
     </main>
 
-    <!-- Footer with Quick Links -->
-    <footer class="footer" data-page="home">
-      <div class="container footer-inner">
-        <div class="footer-brand">
-          <span><strong>A.R.V.E.N</strong> · Powered by SYNO AI</span>
-          <span class="footer-note">Monochrome Voice Operating System for Indian Businesses</span>
+    <!-- Minimal Footer -->
+    <footer class="footer landing-footer" data-page="shared">
+      <div class="landing-container landing-footer-inner">
+        <div class="landing-footer-brand">
+          <strong>A.R.V.E.N.</strong>
+          <span>Powered by SYNO AI · Transparency-first automation</span>
         </div>
-        <div class="footer-links" aria-label="Footer quick links">
-          <a href="/">Home</a>
-          <a href="/synoai" data-route-link>SYNO AI Studio</a>
+        <div class="landing-footer-links" aria-label="Footer quick links">
+          <a href="/studio" data-route-link>SYNO AI Studio</a>
+          <a href="/shop" data-route-link>Plan Store</a>
           <a href="/analytics" data-route-link>Analytics</a>
-          <a href="/shop" data-route-link>Shop</a>
-          <button type="button" id="footerAuthLink" class="footer-link-btn">Account / Guest Access</button>
+          <a href="/#faq" data-route-link>Service terms overview</a>
+          <a href="/#trust" data-route-link>Privacy overview</a>
+          <a href="/shop" data-route-link>Shop onboarding</a>
+          <button type="button" id="footerAuthLink" class="landing-footer-btn">Account</button>
         </div>
       </div>
     </footer>
@@ -881,6 +1158,9 @@
           Sign Up
         </button>
       </div>
+
+      <div id="motionSocialAuthRoot"></div>
+      <p id="socialAuthError" class="field-error" role="alert" hidden></p>
 
       <!-- Login Form (Only rendered when Login tab is active) -->
       <form id="loginForm" class="modal-form" data-auth-panel="login" role="tabpanel" aria-labelledby="loginTab" novalidate>
@@ -924,6 +1204,10 @@
       </button>
     </div>
   </div>
+
+  <div id="motionMobileNavRoot"></div>
+  <div id="motionCartRoot"></div>
+  <div id="motionUpsellRoot"></div>
 
   <!-- Complete Multi-Step Onboarding & Checkout Modal -->
   <div id="onboardingModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
@@ -1061,6 +1345,10 @@
             <span>SYNO Voice &amp; Language</span>
             <strong id="summaryVoiceLang">—</strong>
           </div>
+          <div class="summary-row">
+            <span>Prompt Limit</span>
+            <strong id="summaryPromptLimit">—</strong>
+          </div>
         </div>
 
         <div id="onboardingNotifyStatus" class="notify-status-card" hidden></div>
@@ -1079,10 +1367,31 @@
           <strong id="checkoutTotalAmount">₹499</strong>
         </div>
 
+        <div class="payment-box">
+          <span class="meta-tag">PAYMENT INSTRUCTIONS</span>
+          <p>Pay to the UPI ID below, then enter your UTR / Transaction ID and WhatsApp number.</p>
+          <strong class="upi-id">agarwal27@fam</strong>
+          <img
+            class="payment-qr"
+            src="/payment-qr.jpeg"
+            alt="UPI payment QR code"
+          />
+          <div class="form-grid-2">
+            <label class="field-group">
+              <span>UPI Transaction ID / UTR</span>
+              <input id="paymentUtrInput" type="text" maxlength="80" autocomplete="off" />
+            </label>
+            <label class="field-group">
+              <span>Phone / WhatsApp Number</span>
+              <input id="paymentPhoneInput" type="tel" inputmode="tel" maxlength="18" />
+            </label>
+          </div>
+        </div>
+
         <div class="modal-actions-split">
           <button type="button" id="backToStep1Btn" class="tier-btn">← Edit Details</button>
           <button type="button" id="confirmCheckoutBtn" class="submit-btn">
-            Confirm &amp; Complete Order
+            Confirm Payment
           </button>
         </div>
       </div>
@@ -1090,7 +1399,7 @@
       <!-- STEP 3: Verified Order Confirmation & Unlocked WhatsApp Setup -->
       <div id="checkoutSuccessView" class="checkout-step-view" hidden>
         <div class="order-confirmed-box">
-          <span class="popular-badge">ORDER VERIFIED · TEST CHECKOUT COMPLETE</span>
+          <span class="popular-badge">PAYMENT SUBMITTED · PENDING APPROVAL</span>
           <div class="order-ref-row">
             <span>Order Reference ID</span>
             <strong id="confirmedOrderId" class="mono-text">ARV-SYNO-000000</strong>
@@ -1101,20 +1410,19 @@
         <div id="checkoutNotifyStatus" class="notify-status-card" hidden></div>
 
         <div class="unlocked-wa-box">
-          <span class="meta-tag">WHATSAPP ONBOARDING UNLOCKED</span>
+          <span class="meta-tag">PAYMENT STATUS</span>
           <p class="modal-subtitle" style="margin: 6px 0 14px;">
-            Your verified shop profile, preferred voice, and language are ready. Launch WhatsApp onboarding with your order ID pre-attached.
+            Your payment details have been saved. An admin will verify the UTR and approve the plan.
           </p>
-          <a
+          <button
             id="unlockedWhatsappLink"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
+            type="button"
             class="submit-btn full-width"
             style="text-align:center;"
+            disabled
           >
-            Open Verified WhatsApp Setup →
-          </a>
+            WhatsApp order alert will be sent
+          </button>
         </div>
 
         <button type="button" id="finishModalBtn" class="tier-btn" style="margin-top: 12px;">
@@ -1124,7 +1432,10 @@
     </div>
   </div>
 
+  <div id="motionRoot"></div>
   <script src="/validators.js"></script>
-  <script src="/app.js"></script>
+  <script src="/supabase-auth.js?v=20261225d"></script>
+  <script src="/motion-react.js?v=20261225d"></script>
+  <script src="/app.js?v=20261225d"></script>
 </body>
 </html>

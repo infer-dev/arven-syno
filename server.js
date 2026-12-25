@@ -14,6 +14,9 @@ const {
   getNotificationPreferences,
   saveNotificationPreferences,
 } = require('./lib/notificationPreferences');
+const { recordUserLogin, recordPurchase, recordEvent } = require('./lib/backendEvents');
+const { getAdminLogs, approvePurchase } = require('./lib/adminLogs');
+const { ensureUserPlan, consumePrompt, upsertUserPlan } = require('./lib/userPlans');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
@@ -91,6 +94,7 @@ async function parseChatPayload(req) {
 
     return {
       message: typeof messageField === 'string' ? messageField : '',
+      userId: typeof form.get('user_id') === 'string' ? form.get('user_id') : '',
       history,
       audioBase64,
       mimeType,
@@ -111,13 +115,14 @@ async function parseChatPayload(req) {
 
   return {
     message: typeof body.message === 'string' ? body.message : typeof body.command === 'string' ? body.command : '',
+    userId: typeof body.user_id === 'string' ? body.user_id : '',
     history: Array.isArray(body.history) ? body.history : [],
     audioBase64,
     mimeType,
   };
 }
 
-function serveStaticFile(reqPath, res) {
+function serveStaticFile(reqPath, res, options = {}) {
   const cleanUrlPath = reqPath === '/' ? '/index.html' : reqPath;
   const resolvedPath = path.normalize(path.join(PUBLIC_DIR, cleanUrlPath));
 
@@ -141,7 +146,13 @@ function serveStaticFile(reqPath, res) {
 
     const ext = path.extname(resolvedPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
-    res.writeHead(200, { 'Content-Type': contentType });
+    const headers = { 'Content-Type': contentType };
+    if (options.noStore) {
+      headers['Cache-Control'] = 'no-store, private, max-age=0, must-revalidate';
+      headers.Pragma = 'no-cache';
+      headers.Expires = '0';
+    }
+    res.writeHead(200, headers);
     res.end(content);
   });
 }
@@ -177,17 +188,144 @@ function createRequestHandler(options = {}) {
     if (req.method === 'POST' && pathname === '/api/chat') {
       try {
         const input = await parseChatPayload(req);
+        let promptUsage = null;
+        if (input.userId) {
+          promptUsage = await consumePrompt(input.userId, {
+            env: options.env || process.env,
+            fetchImpl: options.fetchImpl,
+          });
+        }
         const result = await processChatTurn(input, options);
         sendJson(res, 200, {
           ok: true,
           model: GEMINI_MODEL,
           ...result,
+          ...(promptUsage ? { promptUsage } : {}),
         });
       } catch (err) {
         const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
         sendJson(res, status, {
           ok: false,
           error: err && err.message ? err.message : 'Unable to process chat request.',
+        });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/user-plan') {
+      try {
+        const rawBuffer = await readRawBody(req, 16 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const plan = await ensureUserPlan(body, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        sendJson(res, 200, {
+          ok: true,
+          plan: plan.plan,
+          promptLimit: plan.prompt_limit,
+          promptsUsed: plan.prompts_used,
+          renewsAt: plan.renews_at,
+          billingCycle: plan.billing_cycle,
+          promptsRemaining:
+            plan.prompt_limit < 0 ? -1 : Math.max(0, plan.prompt_limit - plan.prompts_used),
+        });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to load user plan.',
+        });
+      }
+      return;
+    }
+
+    if (req.method === 'GET' && pathname === '/api/auth-config') {
+      const env = options.env || process.env;
+      const url = String(env.SUPABASE_URL || '').trim().replace(/\/+$/, '');
+      const anonKey = String(env.SUPABASE_ANON_KEY || '').trim();
+      if (!url || !anonKey) {
+        sendJson(res, 503, {
+          ok: false,
+          error: 'SUPABASE_URL and SUPABASE_ANON_KEY are required.',
+        });
+      } else {
+        sendJson(res, 200, { ok: true, url, anonKey });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/cancel-plan') {
+      try {
+        const rawBuffer = await readRawBody(req, 16 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const userId = String(body.user_id || '').trim();
+        if (!userId) {
+          sendJson(res, 400, { ok: false, error: 'user_id is required.' });
+          return;
+        }
+
+        const plan = await upsertUserPlan(
+          {
+            user_id: userId,
+            email: String(body.email || '').trim(),
+            plan: 'free',
+            prompt_limit: 10,
+            prompts_used: 0,
+            billing_cycle: null,
+            renews_at: null,
+          },
+          {
+            env: options.env || process.env,
+            fetchImpl: options.fetchImpl,
+          }
+        );
+
+        let eventStorage = { ok: true };
+        try {
+          await recordEvent(
+            {
+              event_type: 'plan_cancelled',
+              user_id: userId,
+              customer_name: String(body.customer_name || '').trim(),
+              customer_phone: String(body.customer_phone || '').trim(),
+              item_name: String(body.plan || 'Active plan').trim(),
+              status: 'cancelled',
+              metadata: {
+                previousPlan: String(body.plan || '').trim(),
+                cancelledAt: new Date().toISOString(),
+              },
+            },
+            {
+              env: options.env || process.env,
+              fetchImpl: options.fetchImpl,
+            }
+          );
+        } catch (eventError) {
+          eventStorage = {
+            ok: false,
+            error: eventError && eventError.message
+              ? eventError.message
+              : 'Unable to log plan cancellation.',
+          };
+        }
+
+        sendJson(res, 200, {
+          ok: true,
+          plan: {
+            plan: plan.plan,
+            promptLimit: plan.prompt_limit,
+            promptsUsed: plan.prompts_used,
+            renewsAt: plan.renews_at,
+            billingCycle: plan.billing_cycle,
+          },
+          eventStorage,
+        });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to cancel plan.',
         });
       }
       return;
@@ -222,12 +360,158 @@ function createRequestHandler(options = {}) {
       return;
     }
 
+    if (req.method === 'POST' && pathname === '/api/login') {
+      try {
+        const rawBuffer = await readRawBody(req, 32 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const result = await recordUserLogin(body, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        let eventStorage = { ok: true };
+        try {
+          await recordEvent(
+            {
+              event_type: 'login',
+              user_id: body.user_id,
+              customer_name: body.customer_name || body.name || body.email || body.phone,
+              customer_phone: body.phone || '',
+              item_name: 'ARVEN Login',
+              status: 'login',
+              metadata: {
+                email: body.email || '',
+                authProvider: body.authProvider || '',
+              },
+            },
+            {
+              env: options.env || process.env,
+              fetchImpl: options.fetchImpl,
+            }
+          );
+        } catch (eventError) {
+          eventStorage = {
+            ok: false,
+            error: eventError && eventError.message
+              ? eventError.message
+              : 'Unable to log login event.',
+          };
+        }
+        sendJson(res, 201, { ok: true, ...result, eventStorage });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to record login.',
+        });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/purchase') {
+      try {
+        const rawBuffer = await readRawBody(req, 32 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const result = await recordPurchase(body, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        sendJson(res, 201, { ok: true, ...result });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to record purchase.',
+        });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/cart') {
+      try {
+        const rawBuffer = await readRawBody(req, 16 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const result = await recordEvent(
+          {
+            ...body,
+            event_type:
+              body.event_type === 'hardware_prebook' ? 'hardware_prebook' : 'cart_active',
+            status:
+              body.event_type === 'hardware_prebook' ? 'prebook' : 'active',
+          },
+          {
+            env: options.env || process.env,
+            fetchImpl: options.fetchImpl,
+          }
+        );
+        sendJson(res, 201, { ok: true, ...result });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to save cart.',
+        });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/admin/logs') {
+      try {
+        const rawBuffer = await readRawBody(req, 16 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const result = await getAdminLogs(body.password, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        sendJson(res, 200, { ok: true, ...result });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to load admin logs.',
+        });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/admin/approve') {
+      try {
+        const rawBuffer = await readRawBody(req, 16 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const result = await approvePurchase(body.password, body.purchase_id, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        sendJson(res, 200, { ok: true, ...result });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to approve purchase.',
+        });
+      }
+      return;
+    }
+
     if (req.method === 'POST' && pathname === '/api/notify') {
       try {
         const rawBuffer = await readRawBody(req, 128 * 1024);
         const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
         const result = await sendNotifications(body, options);
-        sendJson(res, 200, result);
+        let eventStorage = null;
+        if (String(body.eventType || '').toLowerCase() === 'abandoned_cart') {
+          try {
+            eventStorage = await recordEvent(body, {
+              env: options.env || process.env,
+              fetchImpl: options.fetchImpl,
+            });
+          } catch (eventError) {
+            eventStorage = {
+              ok: false,
+              error: eventError.message || 'Unable to save abandoned-cart event.',
+            };
+          }
+        }
+        sendJson(res, 200, { ...result, eventStorage });
       } catch (err) {
         sendJson(res, 400, {
           ok: false,
@@ -279,10 +563,16 @@ function createRequestHandler(options = {}) {
     }
 
     if (req.method === 'GET') {
-      if (['/', '/synoai', '/analytics', '/shop'].includes(pathname)) {
-        serveStaticFile('/index.html', res);
+      if (pathname === '/admin') {
+        serveStaticFile('/admin.html', res, { noStore: true });
+      } else if (pathname === '/auth/callback') {
+        serveStaticFile('/auth-callback.html', res, { noStore: true });
+      } else if (['/', '/synoai', '/studio', '/analytics', '/shop', '/cart'].includes(pathname)) {
+        serveStaticFile('/index.html', res, { noStore: true });
       } else {
-        serveStaticFile(pathname, res);
+        serveStaticFile(pathname, res, {
+          noStore: ['.html', '.js', '.css'].includes(path.extname(pathname).toLowerCase()),
+        });
       }
       return;
     }

@@ -6,6 +6,8 @@
   const ORDERS_STORAGE_KEY = 'arven_syno_orders';
   const WAITLIST_STORAGE_KEY = 'arven_syno_hardware_waitlist';
   const ALERT_PREFS_STORAGE_KEY = 'arven_syno_alert_preferences';
+  const CART_STORAGE_KEY = 'arven_syno_cart';
+  const PLAN_UPDATE_STORAGE_KEY = 'arven_syno_plan_updated';
 
   const {
     validateIndianMobile,
@@ -46,6 +48,223 @@
     'Business VIP': 'vip',
   };
 
+  const PLAN_RANK_BY_KEY = {
+    starter: 1,
+    pro: 2,
+    vip: 3,
+  };
+
+  const PLAN_PROMPT_LIMITS = {
+    starter: 100,
+    pro: 500,
+    vip: -1,
+  };
+
+  function getPlanDetails(planName, cycle = currentBilling) {
+    const planKey = PLAN_KEY_BY_NAME[planName] || 'pro';
+    const pricing = (PRICING_TABLE[cycle] || PRICING_TABLE.monthly)[planKey];
+    return {
+      planKey,
+      planName,
+      pricing,
+      promptLimit: PLAN_PROMPT_LIMITS[planKey],
+    };
+  }
+
+  async function initializeSupabaseAuth(signal) {
+    if (supabaseAuthClient) return supabaseAuthClient;
+    if (!window.SupabaseAuth || typeof window.SupabaseAuth.createClient !== 'function') {
+      throw new Error('Supabase Auth could not be loaded. Refresh the page and try again.');
+    }
+    let response;
+    try {
+      response = await fetch('/api/auth-config', { cache: 'no-store', signal });
+    } catch {
+      throw new Error('Unable to reach the authentication service. Check your connection and try again.');
+    }
+    let config;
+    try {
+      config = await response.json();
+    } catch {
+      throw new Error('Authentication configuration returned an invalid response.');
+    }
+    if (!response.ok || !config.ok) {
+      throw new Error(config.error || 'Authentication is not configured on this server.');
+    }
+    if (!config.url || !config.anonKey) {
+      throw new Error('Authentication configuration is incomplete on this server.');
+    }
+    supabaseAuthClient = window.SupabaseAuth.createClient(
+      config.url,
+      config.anonKey,
+      {
+        auth: {
+          flowType: 'pkce',
+          detectSessionInUrl: false,
+          persistSession: true,
+        },
+      }
+    );
+    return supabaseAuthClient;
+  }
+
+  const AUTH_ACTION_TIMEOUT_MS = 12000;
+  let authActionInFlight = false;
+  let authActionTimer = null;
+  let authActionController = null;
+  let authActionGeneration = 0;
+
+  function setAuthActionLoading(value) {
+    if (window.motionApp) window.motionApp.setAuthLoading(value);
+  }
+
+  function setAuthActionError(message) {
+    const errorEl = document.getElementById('socialAuthError');
+    if (!errorEl) return;
+    errorEl.textContent = message;
+    errorEl.hidden = !message;
+  }
+
+  function authErrorMessage(error) {
+    if (error && error.name === 'AuthActionTimeoutError') {
+      return 'Authentication took longer than 12 seconds. Check your connection and try again.';
+    }
+    const message = String(error && error.message || '').trim();
+    if (/provider.*(disabled|not enabled)|unsupported provider/i.test(message)) {
+      return `${message} Enable this provider in the Supabase Dashboard under Authentication → Providers.`;
+    }
+    return message || 'Authentication could not be completed. Please try again.';
+  }
+
+  async function runAuthAction(action, operation) {
+    if (authActionInFlight) return false;
+    authActionInFlight = true;
+    const generation = ++authActionGeneration;
+    const controller = new AbortController();
+    authActionController = controller;
+    setAuthActionError('');
+    setAuthActionLoading(action);
+    try {
+      const result = await Promise.race([
+        Promise.resolve().then(() => operation(controller.signal)),
+        new Promise((_, reject) => {
+          authActionTimer = window.setTimeout(() => {
+            controller.abort();
+            const error = new Error('Authentication request timed out.');
+            error.name = 'AuthActionTimeoutError';
+            reject(error);
+          }, AUTH_ACTION_TIMEOUT_MS);
+        }),
+      ]);
+      return result;
+    } catch (error) {
+      if (generation === authActionGeneration) setAuthActionError(authErrorMessage(error));
+      return false;
+    } finally {
+      if (generation === authActionGeneration) {
+        if (authActionTimer) window.clearTimeout(authActionTimer);
+        authActionTimer = null;
+        authActionController = null;
+        authActionInFlight = false;
+        setAuthActionLoading('');
+      }
+    }
+  }
+
+  async function startSocialAuth(provider) {
+    return runAuthAction(provider, async (signal) => {
+      const client = await initializeSupabaseAuth(signal);
+      const { error } = await client.auth.signInWithOAuth({
+        provider,
+        options: {
+          redirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+      if (error) throw error;
+    });
+  }
+
+  async function sendMagicLink(email) {
+    const sent = await runAuthAction('magic-link', async (signal) => {
+      const client = await initializeSupabaseAuth(signal);
+      const { error } = await client.auth.signInWithOtp({
+        email,
+        options: {
+          emailRedirectTo: `${window.location.origin}/auth/callback`,
+        },
+      });
+      if (error) throw error;
+      return true;
+    });
+    if (sent) {
+      showAppToast(
+        `Magic link sent to ${email}. Check your inbox to finish signing in.`,
+        '',
+        'success'
+      );
+    }
+  }
+
+  window.addEventListener('motion:social-auth', (event) => {
+    const provider = String(event.detail && event.detail.provider || '').toLowerCase();
+    if (['google', 'apple', 'github'].includes(provider)) startSocialAuth(provider);
+  });
+  window.addEventListener('motion:magic-link', (event) => {
+    const email = String(event.detail && event.detail.email || '').trim();
+    if (email) sendMagicLink(email);
+  });
+  window.addEventListener('pageshow', () => {
+    authActionGeneration += 1;
+    if (authActionController) authActionController.abort();
+    if (authActionTimer) window.clearTimeout(authActionTimer);
+    authActionTimer = null;
+    authActionController = null;
+    authActionInFlight = false;
+    setAuthActionLoading('');
+  });
+
+  function runHeroPreview(prompt) {
+    const cleanPrompt = String(prompt || '').trim();
+    if (!cleanPrompt) {
+      heroPreviewInput.focus();
+      return;
+    }
+
+    if (heroPreviewTimer) window.clearTimeout(heroPreviewTimer);
+    heroPreviewOutput.classList.remove('is-ready');
+    heroPreviewOutput.classList.add('is-processing');
+    heroPreviewStatus.textContent = 'Understanding...';
+    heroPreviewOutput.querySelector('p').textContent =
+      `Reading "${cleanPrompt}" and choosing the clearest action...`;
+
+    heroPreviewTimer = window.setTimeout(() => {
+      const lowerPrompt = cleanPrompt.toLowerCase();
+      let preview;
+      if (lowerPrompt.includes('rahul')) {
+        preview =
+          'WhatsApp draft ready: “Rahul, just a quick reminder about your pending payment. Please let me know when you can settle it.”';
+      } else if (lowerPrompt.includes('cart')) {
+        preview =
+          'Cart follow-up ready: a polite reminder is prepared with the item, amount, and a direct checkout link.';
+      } else if (lowerPrompt.includes('gmail')) {
+        preview =
+          'Gmail draft ready: a concise follow-up with a clear subject line and one next action.';
+      } else {
+        preview =
+          `SYNO understood: "${cleanPrompt}". It can prepare a WhatsApp reply, hisab summary, or Gmail draft in one tap.`;
+      }
+
+      heroPreviewOutput.classList.remove('is-processing');
+      heroPreviewOutput.classList.add('is-ready');
+      heroPreviewStatus.textContent = 'Preview ready';
+      heroPreviewOutput.querySelector('p').textContent = preview;
+    }, 550);
+  }
+
+  function formatPromptLimit(limit) {
+    return limit < 0 ? 'Unlimited prompts' : `${limit.toLocaleString('en-IN')} prompts`;
+  }
+
   const BOOT_SPLASH_DURATION_MS = 2000;
 
   const INITIAL_PREVIEW = {
@@ -80,6 +299,11 @@
   const studioPromptInput = document.getElementById('studioPromptInput');
   const studioMicBtn = document.getElementById('studioMicBtn');
   const studioStarterChips = Array.from(document.querySelectorAll('.studio-starter-chip'));
+  const heroPreviewChips = Array.from(document.querySelectorAll('[data-hero-preview]'));
+  const heroPreviewForm = document.getElementById('heroPreviewForm');
+  const heroPreviewInput = document.getElementById('heroPreviewInput');
+  const heroPreviewOutput = document.getElementById('heroPreviewOutput');
+  const heroPreviewStatus = document.getElementById('heroPreviewStatus');
   const appToastRegion = document.getElementById('appToastRegion');
   const handsFreeToggle = document.getElementById('handsFreeToggle');
   const liveTranscriptText = document.getElementById('liveTranscriptText');
@@ -108,6 +332,14 @@
   const freePromptsBadge = document.getElementById('freePromptsBadge');
   const whatsappOnboardingBtn = document.getElementById('whatsappOnboardingBtn');
   const tierSelectButtons = Array.from(document.querySelectorAll('[data-select-plan]'));
+  const planCardArticles = Array.from(document.querySelectorAll('[data-plan-card]'));
+  const activePlanStatusCard = document.getElementById('activePlanStatusCard');
+  const activePlanName = document.getElementById('activePlanName');
+  const activePlanLimitLeft = document.getElementById('activePlanLimitLeft');
+  const activePlanProgress = document.getElementById('activePlanProgress');
+  const activePlanProgressFill = document.getElementById('activePlanProgressFill');
+  const activePlanRenewal = document.getElementById('activePlanRenewal');
+  const cancelPlanBtn = document.getElementById('cancelPlanBtn');
 
   // Auth DOM References
   const authTriggerBtn = document.getElementById('authTriggerBtn');
@@ -186,6 +418,9 @@
   const summaryVoiceLang = document.getElementById('summaryVoiceLang');
   const hardwareAddonToggle = document.getElementById('hardwareAddonToggle');
   const checkoutTotalAmount = document.getElementById('checkoutTotalAmount');
+  const summaryPromptLimit = document.getElementById('summaryPromptLimit');
+  const paymentUtrInput = document.getElementById('paymentUtrInput');
+  const paymentPhoneInput = document.getElementById('paymentPhoneInput');
   const backToStep1Btn = document.getElementById('backToStep1Btn');
   const confirmCheckoutBtn = document.getElementById('confirmCheckoutBtn');
 
@@ -196,6 +431,15 @@
   const confirmedOrderSummary = document.getElementById('confirmedOrderSummary');
   const unlockedWhatsappLink = document.getElementById('unlockedWhatsappLink');
   const finishModalBtn = document.getElementById('finishModalBtn');
+  const mobileCartBtn = document.getElementById('mobileCartBtn');
+  const landingCartBtn = document.getElementById('landingCartBtn');
+  const landingCartBadge = document.getElementById('landingCartBadge');
+  const landingAuthBtn = document.getElementById('landingAuthBtn');
+  const landingMenuToggle = document.getElementById('landingMenuToggle');
+  const landingMobileMenu = document.getElementById('landingMobileMenu');
+  const landingMenuLinks = Array.from(document.querySelectorAll('[data-landing-menu-link]'));
+  const landingBillingBtns = Array.from(document.querySelectorAll('[data-landing-billing]'));
+  const landingPlanBtns = Array.from(document.querySelectorAll('[data-landing-select-plan]'));
 
   // Hardware Waitlist DOM References
   const hwWaitlistTriggers = Array.from(document.querySelectorAll('.hw-waitlist-trigger'));
@@ -233,6 +477,10 @@
   let analyticsSort = { key: 'timestamp', direction: -1 };
   let pendingCheckoutOpen = false;
   let pendingCheckoutPlan = 'Shop Pro';
+  let cartPlan = null;
+  let cartHardwarePrebook = false;
+  let pendingUpsellPlan = 'Shop Pro';
+  let planUpsellOpen = false;
   let verifiedOnboardingDraft = null;
   const ABANDONED_CART_DELAY_MS = Math.max(
     1000,
@@ -244,6 +492,8 @@
   let abandonedCartAttempt = null;
   const abandonedCartCooldowns = new Map();
   let toastSequence = 0;
+  let heroPreviewTimer = null;
+  let supabaseAuthClient = null;
 
   // Audio playback state
   let currentAudioEl = null;
@@ -307,11 +557,14 @@
     return paragraphs.map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br />')}</p>`).join('');
   }
 
-  function decrementFreePrompt() {
-    if (freePromptsRemaining > 0) {
+  function decrementFreePrompt(promptUsage = null) {
+    if (promptUsage && Number.isFinite(Number(promptUsage.promptsRemaining))) {
+      freePromptsRemaining = Number(promptUsage.promptsRemaining);
+    } else if (freePromptsRemaining > 0) {
       freePromptsRemaining -= 1;
-      promptsRemainingTop.textContent = String(freePromptsRemaining);
     }
+    promptsRemainingTop.textContent =
+      freePromptsRemaining < 0 ? '∞' : String(freePromptsRemaining);
   }
 
   function stopAudioPlayback() {
@@ -761,6 +1014,184 @@
     return Boolean(currentSession && currentSession.mode === 'user');
   }
 
+  function getCurrentUserId() {
+    if (!hasLiveAccess()) return '';
+    return String(
+      currentSession.userId || currentSession.phone || currentSession.email || ''
+    ).trim();
+  }
+
+  async function loadUserPlan(sessionObj = currentSession, syncBillingCycle = true) {
+    const userId = sessionObj?.mode === 'user'
+      ? String(sessionObj.userId || sessionObj.phone || sessionObj.email || '').trim()
+      : '';
+    if (!userId) return null;
+
+    try {
+      const response = await fetch('/api/user-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({
+          user_id: userId,
+          email: sessionObj.email || '',
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to load plan');
+      freePromptsRemaining = Number(result.promptsRemaining);
+      promptsRemainingTop.textContent =
+        freePromptsRemaining < 0 ? '∞' : String(freePromptsRemaining);
+      freePromptsBadge.title =
+        result.plan === 'free'
+          ? `${freePromptsRemaining} free prompts left`
+          : `${result.plan} · ${formatPromptLimit(result.promptLimit)}`;
+      renderActivePlan(result, syncBillingCycle);
+      return result;
+    } catch (error) {
+      speechSupportNote.textContent =
+        `Plan sync note: ${error.message || 'Unable to load plan limit.'}`;
+      return null;
+    }
+
+    window.addEventListener('storage', (event) => {
+      if (event.key !== PLAN_UPDATE_STORAGE_KEY || !hasLiveAccess()) return;
+      try {
+        const update = JSON.parse(event.newValue || 'null');
+        const currentUserId = getCurrentUserId();
+        if (!update || (update.userId && update.userId !== currentUserId)) return;
+        loadUserPlan();
+      } catch {
+        loadUserPlan();
+      }
+    });
+
+    window.setInterval(() => {
+      if (hasLiveAccess()) loadUserPlan(currentSession, false);
+    }, 15_000);
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden && hasLiveAccess()) loadUserPlan(currentSession, false);
+    });
+
+  }
+
+  async function cancelActivePlan() {
+    if (!hasLiveAccess()) return;
+    const planName = activePlanName.textContent.trim();
+    if (!window.confirm(
+      `Cancel ${planName}? Your account will return to the free 10-prompt plan.`
+    )) return;
+
+    cancelPlanBtn.disabled = true;
+    try {
+      const userId = getCurrentUserId();
+      const response = await fetch('/api/cancel-plan', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({
+          user_id: userId,
+          email: currentSession.email || '',
+          customer_name: currentSession.name || '',
+          customer_phone: currentSession.phone || '',
+          plan: planName,
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || `Plan cancellation failed (${response.status})`);
+      }
+
+      renderActivePlan({ plan: 'free' });
+      freePromptsRemaining = 10;
+      promptsRemainingTop.textContent = '10';
+      freePromptsBadge.title = '10 free prompts left';
+      showAppToast(
+        result.eventStorage?.ok === false
+          ? 'Plan cancelled, but cancellation event sync failed.'
+          : `${planName} cancelled. Your account is now on the free plan.`,
+        '',
+        result.eventStorage?.ok === false ? 'warning' : 'success'
+      );
+      loadUserPlan(currentSession, false);
+    } catch (error) {
+      showAppToast(
+        `Plan could not be cancelled: ${error.message || 'Backend unavailable.'}`,
+        '',
+        'warning'
+      );
+    } finally {
+      cancelPlanBtn.disabled = false;
+    }
+  }
+
+  cancelPlanBtn.addEventListener('click', cancelActivePlan);
+
+  function renderActivePlan(planResult, syncBillingCycle = true) {
+    const planKey = PLAN_KEY_BY_NAME[planResult.plan] || '';
+    const paidPlan = planKey && planResult.plan !== 'free';
+    activePlanStatusCard.hidden = !paidPlan;
+
+    planCardArticles.forEach((card) => {
+      const cardPlanKey = card.dataset.planCard;
+      const button = card.querySelector('[data-select-plan]');
+      if (!button.dataset.originalLabel) {
+        button.dataset.originalLabel = button.textContent;
+      }
+      const current = paidPlan && cardPlanKey === planKey;
+      const higher = paidPlan && PLAN_RANK_BY_KEY[cardPlanKey] > PLAN_RANK_BY_KEY[planKey];
+      card.classList.toggle('is-current-plan', current);
+      button.disabled = Boolean(paidPlan && (current || !higher));
+      button.classList.toggle('is-active-plan', current);
+      button.textContent = current
+        ? 'Active'
+        : higher
+          ? 'Upgrade'
+          : paidPlan
+            ? 'Lower tier'
+            : button.dataset.originalLabel;
+    });
+
+    if (!paidPlan) return;
+    if (syncBillingCycle) {
+      const billingCycle = ['monthly', 'yearly', 'lifetime'].includes(planResult.billingCycle)
+        ? planResult.billingCycle
+        : planResult.renewsAt
+          ? 'monthly'
+          : 'lifetime';
+      applyBillingCycle(billingCycle);
+    }
+    const limit = Number(planResult.promptLimit);
+    const used = Number(planResult.promptsUsed) || 0;
+    const remaining = limit < 0 ? -1 : Math.max(0, limit - used);
+    const percentRemaining = limit < 0
+      ? 100
+      : limit > 0
+        ? Math.max(0, Math.min(100, (remaining / limit) * 100))
+        : 0;
+
+    activePlanName.textContent = planResult.plan;
+    activePlanLimitLeft.textContent =
+      remaining < 0 ? 'Unlimited prompts' : `${remaining.toLocaleString('en-IN')} prompts`;
+    activePlanProgress.setAttribute('aria-valuenow', String(Math.round(percentRemaining)));
+    activePlanProgressFill.style.width = `${percentRemaining}%`;
+    activePlanRenewal.textContent =
+      planResult.billingCycle === 'lifetime' || !planResult.renewsAt
+        ? 'Lifetime access · No renewal'
+        : formatRenewalDate(planResult.renewsAt);
+  }
+
+  function formatRenewalDate(renewsAt) {
+    const date = new Date(renewsAt || '');
+    if (!renewsAt || Number.isNaN(date.getTime())) return 'Renewal date pending';
+    return `Renews ${date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: 'numeric',
+    })}`;
+  }
+
   function getAnalyticsOwnerKey() {
     if (!hasLiveAccess()) return '';
     const identity = currentSession.phone || currentSession.email || currentSession.name;
@@ -1100,6 +1531,8 @@
             : 'webm';
         formData.append('audio', audioBlob, `syno-voice.${ext}`);
         formData.append('history', JSON.stringify(chatHistory.slice(-12)));
+        const userId = getCurrentUserId();
+        if (userId) formData.append('user_id', userId);
         if (cleanText) formData.append('message', cleanText);
         fetchOptions = {
           method: 'POST',
@@ -1112,6 +1545,7 @@
           body: JSON.stringify({
             message: cleanText,
             history: chatHistory.slice(-12),
+            user_id: getCurrentUserId(),
           }),
         };
       }
@@ -1139,7 +1573,7 @@
           status: 'Success',
         }
       );
-      decrementFreePrompt(      );
+      decrementFreePrompt(body.promptUsage);
 
       if (audioBlob && body.transcript) {
         liveTranscriptText.hidden = false;
@@ -1457,10 +1891,13 @@
   const ROUTE_PATHS = {
     home: '/',
     synoai: '/synoai',
+    studio: '/studio',
     analytics: '/analytics',
     shop: '/shop',
+    cart: '/cart',
   };
   const routeLinks = Array.from(document.querySelectorAll('a[data-route-link]'));
+  let routeTransitionTimer = null;
 
   function getRouteForPath(pathname) {
     return Object.keys(ROUTE_PATHS).find((route) => ROUTE_PATHS[route] === pathname) || 'home';
@@ -1468,9 +1905,12 @@
 
   function renderRoute(pathname) {
     const route = getRouteForPath(pathname);
-    document.body.dataset.route = route;
+    const viewRoute = route === 'studio' ? 'synoai' : route === 'cart' ? 'shop' : route;
+    const previousViewRoute = document.body.dataset.route;
+    document.body.dataset.route = viewRoute;
     document.querySelectorAll('[data-page]').forEach((page) => {
-      if (page.dataset.page === route) page.classList.add('is-visible');
+      if (page.dataset.page === viewRoute || page.dataset.page === 'shared') page.classList.add('is-visible');
+      else page.classList.remove('is-visible');
     });
     document.querySelectorAll('.rail-link[data-route]').forEach((link) => {
       const active = link.dataset.route === route;
@@ -1484,7 +1924,20 @@
       analytics: 'Analytics & Dashboard — A.R.V.E.N SYNO AI',
       shop: 'Pricing & Hardware Shop — A.R.V.E.N SYNO AI',
     };
-    document.title = titles[route];
+    document.title = titles[route] || titles[viewRoute];
+    if (previousViewRoute && previousViewRoute !== viewRoute) {
+      const shell = document.querySelector('.workspace-main');
+      if (shell) {
+        if (routeTransitionTimer) window.clearTimeout(routeTransitionTimer);
+        shell.classList.remove('is-route-transitioning');
+        void shell.offsetWidth;
+        shell.classList.add('is-route-transitioning');
+        routeTransitionTimer = window.setTimeout(() => {
+          shell.classList.remove('is-route-transitioning');
+          routeTransitionTimer = null;
+        }, 460);
+      }
+    }
   }
 
   function navigateToPath(pathname, { push = true } = {}) {
@@ -1528,6 +1981,12 @@
       if (destination.origin !== window.location.origin) return;
       event.preventDefault();
       navigateToPath(destination.pathname);
+      if (destination.hash) {
+        window.requestAnimationFrame(() => {
+          const target = document.getElementById(decodeURIComponent(destination.hash.slice(1)));
+          if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
     });
   });
   window.addEventListener('popstate', () => {
@@ -1581,6 +2040,19 @@
     });
   });
 
+  heroPreviewChips.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const prompt = chip.dataset.heroPreview || '';
+      heroPreviewInput.value = prompt;
+      runHeroPreview(prompt);
+    });
+  });
+
+  heroPreviewForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    runHeroPreview(heroPreviewInput.value);
+  });
+
   studioMicBtn.addEventListener('click', () => {
     if (isHandsFreeActive) {
       handsFreeToggle.checked = false;
@@ -1631,6 +2103,7 @@
   // Pricing Billing Toggle
   function applyBillingCycle(cycle) {
     currentBilling = cycle;
+    if (window.motionApp) window.motionApp.setBillingCycle(cycle);
     const data = PRICING_TABLE[cycle] || PRICING_TABLE.monthly;
     ['starter', 'pro', 'vip'].forEach((tier) => {
       const priceEl = document.querySelector(`[data-price-tier="${tier}"]`);
@@ -1644,11 +2117,30 @@
       tab.classList.toggle('is-active', active);
       tab.setAttribute('aria-selected', String(active));
     });
+
+    ['starter', 'pro', 'vip'].forEach((tier) => {
+      const lPriceEl = document.querySelector(`[data-landing-price="${tier}"]`);
+      const lPeriodEl = document.querySelector(`[data-landing-period="${tier}"]`);
+      if (lPriceEl) lPriceEl.textContent = data[tier].amount;
+      if (lPeriodEl) lPeriodEl.textContent = data[tier].period === 'Lifetime' ? ' one-time' : data[tier].period;
+    });
+
+    landingBillingBtns.forEach((btn) => {
+      const active = btn.dataset.landingBilling === cycle;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', String(active));
+    });
   }
 
   billingTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
       applyBillingCycle(tab.dataset.billing);
+    });
+  });
+
+  landingBillingBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      applyBillingCycle(btn.dataset.landingBilling);
     });
   });
 
@@ -1716,6 +2208,7 @@
     if (!currentSession) {
       authStatusDot.classList.remove('active');
       authBadgeLabel.textContent = 'Sign In / Guest';
+      if (landingAuthBtn) landingAuthBtn.textContent = 'Sign in';
       accountModeTag.textContent = 'SIGNED OUT';
       accountPopoverName.textContent = 'Not signed in';
       accountPopoverSub.textContent = 'Sign in or continue as guest';
@@ -1730,6 +2223,7 @@
     authStatusDot.classList.add('active');
     if (currentSession.mode === 'guest') {
       authBadgeLabel.textContent = 'Guest Mode';
+      if (landingAuthBtn) landingAuthBtn.textContent = 'Guest';
       accountModeTag.textContent = 'GUEST SESSION';
       accountPopoverName.textContent = 'Guest Shopkeeper';
       accountPopoverSub.textContent = 'Local demo session active';
@@ -1740,6 +2234,10 @@
         : currentSession.name;
       authBadgeLabel.textContent =
         shortBadge.length > 24 ? `${shortBadge.slice(0, 22)}…` : shortBadge;
+      if (landingAuthBtn) {
+        const firstName = currentSession.name.split(' ')[0];
+        landingAuthBtn.textContent = firstName.length > 14 ? `${firstName.slice(0, 12)}…` : firstName;
+      }
       accountModeTag.textContent = 'SIGNED IN';
       accountPopoverName.textContent = currentSession.name;
       accountPopoverSub.textContent = `${currentSession.shopName || 'ARVEN Account'} · ${currentSession.phone || ''}`;
@@ -2134,6 +2632,103 @@
     }
   }
 
+  async function recordUserLogin(sessionObj) {
+    const userId =
+      sessionObj.userId || sessionObj.phone || sessionObj.email || '';
+    if (!userId) return null;
+
+    try {
+      const response = await fetch('/api/login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: userId,
+          email: sessionObj.email || '',
+          phone: sessionObj.phone || '',
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || `Login save failed (${response.status})`);
+      }
+      return result;
+    } catch (error) {
+      showAppToast(
+        `Login could not be synced: ${error.message || 'Backend unavailable.'}`,
+        '',
+        'warning'
+      );
+      return null;
+    }
+  }
+
+  async function recordPurchase(orderRecord) {
+    const userId =
+      currentSession?.userId || currentSession?.phone || currentSession?.email || '';
+    if (!userId) throw new Error('A signed-in user ID is required to save the purchase.');
+
+    const response = await fetch('/api/purchase', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        user_id: userId,
+        customer_name: orderRecord.ownerName,
+        customer_phone: orderRecord.phone,
+        item_name: orderRecord.hardwareAddon
+          ? `${orderRecord.plan} + SYNO Counter Voice Puck Deposit`
+          : orderRecord.plan,
+        amount: orderRecord.totalInr,
+        status: 'pending',
+        utr: paymentUtrInput.value.trim(),
+        email: currentSession?.email || '',
+        billingCycle: orderRecord.billingCycle,
+      }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.ok) {
+      throw new Error(result.error || `Purchase save failed (${response.status})`);
+    }
+    return result;
+  }
+
+  async function recordCartEvent(planName, eventType = 'cart_active') {
+    const userId = getCurrentUserId();
+    if (!userId) return null;
+    const details = getPlanDetails(planName);
+    const hardwarePrebook = eventType === 'hardware_prebook';
+    try {
+      const response = await fetch('/api/cart', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({
+          event_type: eventType,
+          user_id: userId,
+          customer_name: currentSession.name,
+          customer_phone: currentSession.phone || '',
+          item_name: hardwarePrebook ? 'ARVEN Hardware Prebook' : planName,
+          amount: hardwarePrebook ? 499 : details.pricing.numeric,
+          status: hardwarePrebook ? 'prebook' : 'active',
+          metadata: {
+            billingCycle: details.pricing.label,
+            promptLimit: details.promptLimit,
+            hardwarePrebook,
+          },
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Cart save failed');
+      return result;
+    } catch (error) {
+      showAppToast(
+        `Cart saved on this device, but cloud sync failed: ${error.message || 'Unknown error'}`,
+        '',
+        'warning'
+      );
+      return null;
+    }
+  }
+
   function completeAuthSuccess(sessionObj, eventType = '') {
     if (!saveSession(sessionObj)) return false;
     closeAuthModal();
@@ -2147,6 +2742,8 @@
       openOnboardingModal(planToOpen);
     }
     if (eventType && sessionObj.mode === 'user') {
+      recordUserLogin(sessionObj);
+      loadUserPlan(sessionObj);
       loadAlertPreferences().then(() => {
         triggerWhatsAppAlert({
           eventType,
@@ -2185,6 +2782,7 @@
     accountPopover.hidden = true;
     authTriggerBtn.setAttribute('aria-expanded', 'false');
     pendingCheckoutOpen = false;
+    renderActivePlan({ plan: 'free' });
     closeOnboardingModal();
     openAuthModal('login', 'You are signed out. Sign in, create an account, or continue as a guest to preview the app.');
   }
@@ -2255,6 +2853,7 @@
 
     completeAuthSuccess({
       mode: 'user',
+      userId: matched.userId || matched.phone || matched.email,
       name: matched.name,
       shopName: matched.shopName,
       phone: matched.phone,
@@ -2303,6 +2902,9 @@
       return;
     }
     const newAccount = {
+      userId: window.crypto && typeof window.crypto.randomUUID === 'function'
+        ? window.crypto.randomUUID()
+        : `local-${phoneRes.normalized}`,
       name: nameRes.value,
       shopName: shopRes.value,
       phone: phoneRes.normalized,
@@ -2318,6 +2920,7 @@
 
     completeAuthSuccess({
       mode: 'user',
+      userId: newAccount.userId,
       name: newAccount.name,
       shopName: newAccount.shopName,
       phone: newAccount.phone,
@@ -2343,7 +2946,7 @@
     } else if (stepNum === 2) {
       checkoutStepKicker.textContent = 'STEP 2 OF 3 · CHECKOUT & ORDER SUMMARY';
     } else {
-      checkoutStepKicker.textContent = 'STEP 3 OF 3 · VERIFIED WHATSAPP SETUP';
+      checkoutStepKicker.textContent = 'STEP 3 OF 3 · PAYMENT SUBMITTED';
     }
   }
 
@@ -2377,7 +2980,76 @@
     summaryPlanLabel.textContent = `${planName} (${pricing.amount}${
       pricing.period === 'Lifetime' ? ' Lifetime' : pricing.period
     })`;
+    summaryPromptLimit.textContent = formatPromptLimit(PLAN_PROMPT_LIMITS[planKey]);
     checkoutTotalAmount.textContent = `₹${total.toLocaleString('en-IN')}`;
+  }
+
+  function addPlanToCart(planName) {
+    if (!requireLiveAccess('plan checkout')) return;
+    pendingUpsellPlan = planName;
+    planUpsellOpen = true;
+    window.motionApp.setUpsellPlan(planName);
+    window.motionApp.openUpsell();
+  }
+
+  function setCartPlan(planName, hardwarePrebook = false) {
+    const details = getPlanDetails(planName);
+    cartPlan = planName;
+    cartHardwarePrebook = hardwarePrebook;
+    window.motionApp.setCart({
+      planName,
+      price:
+        `${details.pricing.amount}${details.pricing.period === 'Lifetime' ? ' Lifetime' : details.pricing.period}`,
+      promptLimit: formatPromptLimit(details.promptLimit),
+      hardwarePrebook,
+    });
+    window.motionApp.addCartItem();
+    window.motionApp.openCart();
+    if (landingCartBadge) {
+      const nextCount = (Number(landingCartBadge.textContent) || 0) + 1;
+      landingCartBadge.textContent = String(nextCount);
+      landingCartBadge.hidden = false;
+    }
+    try {
+      localStorage.setItem(
+        CART_STORAGE_KEY,
+        JSON.stringify({ plan: planName, hardwarePrebook })
+      );
+    } catch {
+      // Cart still remains available in memory.
+    }
+    recordCartEvent(
+      planName,
+      hardwarePrebook ? 'hardware_prebook' : 'cart_active'
+    );
+  }
+
+  function getNextHigherPlan(planName) {
+    const planKey = PLAN_KEY_BY_NAME[planName] || 'pro';
+    const rank = PLAN_RANK_BY_KEY[planKey] || 2;
+    if (rank >= PLAN_RANK_BY_KEY.vip) return planName;
+    return rank === 1 ? 'Shop Pro' : 'Business VIP';
+  }
+
+  function closePlanUpsell() {
+    planUpsellOpen = false;
+    window.motionApp.closeUpsell();
+  }
+
+  function continueFromPlanUpsell(planName) {
+    closePlanUpsell();
+    setCartPlan(planName);
+    closeCartDrawer();
+    openOnboardingModal(planName);
+  }
+
+  function prebookHardwareFromUpsell() {
+    closePlanUpsell();
+    setCartPlan(pendingUpsellPlan, true);
+  }
+
+  function closeCartDrawer() {
+    window.motionApp.closeCart();
   }
 
   function getAbandonmentPayload() {
@@ -2480,7 +3152,9 @@
     }
     onboardingVoiceSelect.value = selectedVoiceKey;
     checkoutBillingSelect.value = currentBilling;
-    hardwareAddonToggle.checked = false;
+    hardwareAddonToggle.checked = cartHardwarePrebook;
+    paymentUtrInput.value = '';
+    paymentPhoneInput.value = currentSession?.phone || '';
 
     if (currentSession.mode === 'user') {
       if (!ownerNameInput.value.trim() && currentSession.name) {
@@ -2522,10 +3196,80 @@
     onboardingModal.hidden = true;
   }
 
-  whatsappOnboardingBtn.addEventListener('click', () => openOnboardingModal('Shop Pro'));
+  whatsappOnboardingBtn.addEventListener('click', () => addPlanToCart('Shop Pro'));
   tierSelectButtons.forEach((btn) => {
-    btn.addEventListener('click', () => openOnboardingModal(btn.dataset.selectPlan));
+    btn.addEventListener('click', () => addPlanToCart(btn.dataset.selectPlan));
   });
+  mobileCartBtn.addEventListener('click', () => {
+    if (cartPlan) {
+      window.motionApp.openCart();
+      return;
+    }
+    if (document.body.dataset.route !== 'shop') {
+      navigateToPath('/cart');
+      return;
+    }
+    const pricingSection = document.getElementById('pricing');
+    if (pricingSection) {
+      pricingSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    } else {
+      navigateToPath('/cart');
+    }
+  });
+
+  function setLandingMenuOpen(open) {
+    if (!landingMobileMenu || !landingMenuToggle) return;
+    landingMobileMenu.hidden = !open;
+    landingMenuToggle.setAttribute('aria-expanded', String(open));
+  }
+
+  if (landingMenuToggle) {
+    landingMenuToggle.addEventListener('click', () => {
+      setLandingMenuOpen(landingMobileMenu.hidden);
+    });
+  }
+  landingMenuLinks.forEach((link) => {
+    link.addEventListener('click', () => setLandingMenuOpen(false));
+  });
+  if (landingAuthBtn) {
+    landingAuthBtn.addEventListener('click', () => {
+      setLandingMenuOpen(false);
+      openAuthModal('login');
+    });
+  }
+  if (landingCartBtn) {
+    landingCartBtn.addEventListener('click', () => {
+      setLandingMenuOpen(false);
+      if (cartPlan && window.motionApp) {
+        window.motionApp.openCart();
+      } else {
+        navigateToPath('/cart');
+      }
+    });
+  }
+  landingPlanBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      addPlanToCart(btn.dataset.landingSelectPlan);
+    });
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && landingMobileMenu && !landingMobileMenu.hidden) {
+      setLandingMenuOpen(false);
+    }
+  });
+  window.addEventListener('motion:cart-checkout', () => {
+    const planName = cartPlan || shopPlanSelect.value;
+    closeCartDrawer();
+    openOnboardingModal(planName);
+  });
+  window.addEventListener('motion:upsell-upgrade', () => {
+    continueFromPlanUpsell(getNextHigherPlan(pendingUpsellPlan));
+  });
+  window.addEventListener('motion:upsell-hardware', prebookHardwareFromUpsell);
+  window.addEventListener('motion:upsell-continue', () => {
+    continueFromPlanUpsell(pendingUpsellPlan);
+  });
+  window.addEventListener('motion:upsell-close', closePlanUpsell);
   closeModalBtn.addEventListener('click', closeOnboardingModal);
   finishModalBtn.addEventListener('click', closeOnboardingModal);
   onboardingModal.addEventListener('click', (e) => {
@@ -2545,7 +3289,9 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (!authModal.hidden && currentSession) {
+      if (planUpsellOpen) {
+        closePlanUpsell();
+      } else if (!authModal.hidden && currentSession) {
         pendingCheckoutOpen = false;
         closeAuthModal();
       } else if (!onboardingModal.hidden) {
@@ -2626,9 +3372,21 @@
     setOnboardingStep(1);
   });
 
-  confirmCheckoutBtn.addEventListener('click', () => {
+  confirmCheckoutBtn.addEventListener('click', async () => {
     if (!requireLiveAccess('checkout and live actions')) return;
     if (!verifiedOnboardingDraft) return;
+    const utr = paymentUtrInput.value.trim();
+    const paymentPhone = validateIndianMobile(paymentPhoneInput.value);
+    if (!utr) {
+      renderNotifyStatus(checkoutNotifyStatus, 'Enter your UPI Transaction ID / UTR.');
+      paymentUtrInput.focus();
+      return;
+    }
+    if (!paymentPhone.valid) {
+      renderNotifyStatus(checkoutNotifyStatus, paymentPhone.error);
+      paymentPhoneInput.focus();
+      return;
+    }
     finishAbandonedCheckout();
     const planKey = PLAN_KEY_BY_NAME[verifiedOnboardingDraft.plan] || 'pro';
     const cycle = checkoutBillingSelect.value || currentBilling;
@@ -2640,6 +3398,8 @@
     const orderRecord = {
       orderId,
       ...verifiedOnboardingDraft,
+      phone: paymentPhone.normalized,
+      utr,
       billingCycle: pricing.label,
       hardwareAddon: hasAddon,
       totalInr: totalAmount,
@@ -2660,22 +3420,36 @@
       hasAddon ? ' + SYNO Counter Voice Puck Deposit' : ''
     } · Total ₹${totalAmount.toLocaleString('en-IN')}.`;
 
-    const waText = encodeURIComponent(
-      `Namaste A.R.V.E.N SYNO AI Team!\nOrder ID: ${orderId}\nOwner: ${orderRecord.ownerName}\nShop: ${orderRecord.shopName}\nCategory: ${orderRecord.category}\nLocation: ${orderRecord.location}\nWhatsApp: ${orderRecord.phone}\nPlan: ${orderRecord.plan} (${orderRecord.billingCycle})\nVoice: ${orderRecord.voiceLabel} | Language: ${orderRecord.language}${
-        hasAddon ? '\nHardware Add-on: SYNO Counter Voice Puck Deposit (₹499)' : ''
-      }`
-    );
-    unlockedWhatsappLink.href = `https://wa.me/?text=${waText}`;
-    setOnboardingStep(3);
-    triggerWhatsAppAlert({
-      eventType: 'checkout',
-      ...orderRecord,
-      name: orderRecord.ownerName,
-      ownerName: orderRecord.ownerName,
-      phone: orderRecord.phone,
-      voiceLabel: orderRecord.voiceLabel,
-      language: orderRecord.language,
-    }, checkoutNotifyStatus);
+    confirmCheckoutBtn.disabled = true;
+    try {
+      const purchaseResult = await recordPurchase(orderRecord);
+      const whatsapp = purchaseResult.whatsapp || {};
+      if (purchaseResult.eventStorage?.ok === false) {
+        unlockedWhatsappLink.textContent = 'Payment saved · event sync warning';
+        renderNotifyStatus(
+          checkoutNotifyStatus,
+          `Payment saved, but checkout event sync failed: ${purchaseResult.eventStorage.error}`
+        );
+      } else if (whatsapp.sent) {
+        unlockedWhatsappLink.textContent = 'Payment saved · WhatsApp alert sent';
+        renderNotifyStatus(checkoutNotifyStatus, 'Payment saved pending approval. WhatsApp alert sent.');
+      } else {
+        unlockedWhatsappLink.textContent = 'Payment saved · awaiting approval';
+        renderNotifyStatus(
+          checkoutNotifyStatus,
+          `Payment saved pending approval. WhatsApp alert was not sent: ${whatsapp.reason || 'Configuration unavailable.'}`
+        );
+      }
+    } catch (error) {
+      unlockedWhatsappLink.textContent = 'Purchase sync failed';
+      renderNotifyStatus(
+        checkoutNotifyStatus,
+        `Purchase could not be saved: ${error.message || 'Backend unavailable.'}`
+      );
+    } finally {
+      confirmCheckoutBtn.disabled = false;
+      setOnboardingStep(3);
+    }
   });
 
   // =========================================================
@@ -2782,20 +3556,26 @@
   renderAuthHeader();
   renderAlertPreferences();
   if (currentSession?.mode === 'user') loadAlertPreferences();
+  if (currentSession?.mode === 'user') loadUserPlan();
   refreshWaitlistBadge();
   renderResponseView(INITIAL_PREVIEW);
   applyBillingCycle('monthly');
   updateMicVisuals();
   initScrollReveals();
-  window.setTimeout(() => {
+  if (document.body.dataset.route === 'home') {
     bootSplash.hidden = true;
     document.body.classList.remove('is-booting');
-    if (!currentSession) {
-      openAuthModal(
-        'login',
-        'Sign in or create an account to unlock live testing. Continue as a guest to explore the app in demo preview.'
-      );
-    }
-  }, BOOT_SPLASH_DURATION_MS);
+  } else {
+    window.setTimeout(() => {
+      bootSplash.hidden = true;
+      document.body.classList.remove('is-booting');
+      if (!currentSession) {
+        openAuthModal(
+          'login',
+          'Sign in or create an account to unlock live testing. Continue as a guest to explore the app in demo preview.'
+        );
+      }
+    }, BOOT_SPLASH_DURATION_MS);
+  }
   }
 })();

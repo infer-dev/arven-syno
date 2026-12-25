@@ -77,6 +77,468 @@ test('GEMINI_MODEL is gemini-3.5-flash-lite and ELEVENLABS_MODEL_ID is eleven_fl
   assert.equal(vercelHandler, handler);
 });
 
+test('GET /admin serves a no-store protected terminal page', async () => {
+  const server = createServer();
+  const response = await invokeServer(server, { method: 'GET', url: '/admin' });
+
+  assert.equal(response.status, 200);
+  assert.match(response.headers['Cache-Control'], /no-store/);
+  assert.match(response.text(), /ARVEN Admin Terminal/);
+  assert.match(response.text(), /\/api\/admin\/logs/);
+});
+
+test('POST /api/admin/logs rejects before reading Supabase', async () => {
+  let fetchCalls = 0;
+  const server = createServer({
+    env: {
+      ADMIN_PASSWORD: 'correct-password',
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async () => {
+      fetchCalls += 1;
+      throw new Error('Supabase should not be queried');
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/admin/logs',
+    body: { password: 'wrong-password' },
+  });
+
+  assert.equal(response.status, 401);
+  assert.equal(response.json().ok, false);
+  assert.equal(fetchCalls, 0);
+});
+
+test('POST /api/admin/logs reads logins, purchases, and events after auth', async () => {
+  const calls = [];
+  const server = createServer({
+    env: {
+      ADMIN_PASSWORD: 'correct-password',
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async (url) => {
+      calls.push(String(url));
+      const table = String(url).includes('/user_logins')
+        ? 'user_logins'
+        : String(url).includes('/purchases')
+          ? 'purchases'
+          : 'events';
+      const rows =
+        table === 'user_logins'
+          ? [{ id: 'login-1', user_id: 'user-1', email: 'owner@example.com', created_at: '2026-12-18T10:00:00Z' }]
+          : table === 'purchases'
+            ? [{
+                id: 'purchase-1',
+                customer_name: 'Asha',
+                customer_phone: '+919876543210',
+                item_name: 'Shop Pro',
+                amount: 499,
+                status: 'completed',
+                created_at: '2026-12-18T11:00:00Z',
+              }]
+            : [{
+                id: 'event-1',
+                event_type: 'abandoned_cart',
+                customer_name: 'Ravi',
+                customer_phone: '+919999999999',
+                item_name: 'Starter',
+                amount: 99,
+                status: 'abandoned_cart',
+                created_at: '2026-12-18T12:00:00Z',
+              }];
+      return new Response(JSON.stringify(rows), {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/admin/logs',
+    body: { password: 'correct-password' },
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.json().ok, true);
+  assert.equal(calls.length, 3);
+  assert.deepEqual(
+    response.json().logs.map((row) => row.kind),
+    ['abandoned_cart', 'checkout', 'login']
+  );
+});
+
+test('POST /api/admin/approve marks a purchase approved and upgrades the user plan', async () => {
+  const calls = [];
+  const server = createServer({
+    env: {
+      ADMIN_PASSWORD: 'correct-password',
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async (url, init) => {
+      calls.push({ url: String(url), init });
+      if (init && init.method === 'PATCH') {
+        return new Response(
+          JSON.stringify([{
+            id: 'purchase-1',
+            user_id: 'user-123',
+            item_name: 'Shop Pro',
+            status: 'approved',
+          }]),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response(
+        JSON.stringify([{
+          user_id: 'user-123',
+          plan: 'Shop Pro',
+          prompt_limit: 500,
+          prompts_used: 0,
+        }]),
+        { status: 201, headers: { 'Content-Type': 'application/json' } }
+      );
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/admin/approve',
+    body: { password: 'correct-password', purchase_id: 'purchase-1' },
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.json().ok, true);
+  assert.equal(response.json().purchase.status, 'approved');
+  assert.equal(response.json().userPlan.prompt_limit, 500);
+  assert.equal(calls.length, 2);
+  assert.equal(calls[0].init.method, 'PATCH');
+  assert.match(calls[1].init.body, /"prompt_limit":500/);
+  assert.match(calls[1].init.body, /"renews_at":"[^"]+"/);
+});
+
+test('POST /api/admin/approve sets lifetime VIP renewal to null', async () => {
+  const calls = [];
+  const server = createServer({
+    env: {
+      ADMIN_PASSWORD: 'correct-password',
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async (url, init) => {
+      calls.push({ url: String(url), init });
+      if (init && init.method === 'PATCH') {
+        return new Response(
+          JSON.stringify([{
+            id: 'purchase-lifetime',
+            user_id: 'user-lifetime',
+            item_name: 'Business VIP',
+            amount: 24999,
+            status: 'approved',
+            metadata: { billingCycle: 'Lifetime Founder Deal' },
+          }]),
+          { status: 200, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response(
+        JSON.stringify([{
+          user_id: 'user-lifetime',
+          plan: 'Business VIP',
+          prompt_limit: -1,
+          prompts_used: 0,
+          billing_cycle: 'lifetime',
+          renews_at: null,
+        }]),
+        { status: 201, headers: { 'Content-Type': 'application/json' } }
+      );
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/admin/approve',
+    body: { password: 'correct-password', purchase_id: 'purchase-lifetime' },
+  });
+
+  assert.equal(response.status, 200);
+  assert.match(calls[1].init.body, /"billing_cycle":"lifetime"/);
+  assert.match(calls[1].init.body, /"renews_at":null/);
+});
+
+test('POST /api/login saves a user login to Supabase', async () => {
+  const calls = [];
+  const mockFetch = async (url, init) => {
+    calls.push({ url: String(url), init });
+    return new Response(
+      JSON.stringify([{ user_id: 'user-123', email: 'owner@example.com', phone: '+919876543210' }]),
+      { status: 201, headers: { 'Content-Type': 'application/json' } }
+    );
+  };
+  const server = createServer({
+    env: {
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: mockFetch,
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/login',
+    body: {
+      user_id: 'user-123',
+      email: 'owner@example.com',
+      phone: '+919876543210',
+    },
+  });
+
+  assert.equal(response.status, 201);
+  assert.equal(response.json().ok, true);
+  assert.equal(calls.length, 2);
+  assert.match(calls[0].url, /\/rest\/v1\/user_logins$/);
+  assert.match(calls[0].init.body, /"user_id":"user-123"/);
+  assert.match(calls[1].url, /\/rest\/v1\/events$/);
+  assert.match(calls[1].init.body, /"event_type":"login"/);
+});
+
+test('GET /api/auth-config exposes only the public Supabase key', async () => {
+  const server = createServer({
+    env: {
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_ANON_KEY: 'public-anon-key',
+      SUPABASE_SERVICE_ROLE_KEY: 'secret-service-role-key',
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'GET',
+    url: '/api/auth-config',
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.json().url, 'https://example.supabase.co');
+  assert.equal(response.json().anonKey, 'public-anon-key');
+  assert.doesNotMatch(response.text(), /secret-service-role-key/);
+});
+
+test('POST /api/purchase saves a purchase and sends the admin WhatsApp', async () => {
+  const calls = [];
+  const mockFetch = async (url, init) => {
+    calls.push({ url: String(url), init });
+    if (String(url).includes('/rest/v1/purchases')) {
+      return new Response(
+        JSON.stringify([
+          {
+            user_id: 'user-123',
+            customer_name: 'Asha',
+            customer_phone: '+919876543210',
+            item_name: 'Shop Pro',
+            amount: 499,
+            status: 'completed',
+          },
+        ]),
+        { status: 201, headers: { 'Content-Type': 'application/json' } }
+      );
+    } else if (String(url).includes('/rest/v1/events')) {
+      return new Response(JSON.stringify([{ event_type: 'checkout' }]), {
+        status: 201,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    }
+    return new Response(JSON.stringify({ messages: [{ id: 'wa-123' }] }), {
+      status: 200,
+      headers: { 'Content-Type': 'application/json' },
+    });
+  };
+  const server = createServer({
+    env: {
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+      WHATSAPP_PHONE_NUMBER_ID: 'phone-number-id',
+      WHATSAPP_ACCESS_TOKEN: 'access-token',
+      WHATSAPP_ADMIN_NUMBER: '+919999999999',
+    },
+    fetchImpl: mockFetch,
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/purchase',
+    body: {
+      user_id: 'user-123',
+      customer_name: 'Asha',
+      customer_phone: '+919876543210',
+      item_name: 'Shop Pro',
+      amount: 499,
+      status: 'completed',
+      billingCycle: 'Monthly',
+    },
+  });
+
+  assert.equal(response.status, 201);
+  assert.equal(response.json().ok, true);
+  assert.equal(response.json().whatsapp.sent, true);
+  assert.equal(calls.length, 3);
+  assert.match(calls[0].url, /\/rest\/v1\/purchases$/);
+  assert.match(calls[0].init.body, /"billingCycle":"Monthly"/);
+  assert.match(calls[1].url, /phone-number-id\/messages$/);
+  assert.match(calls[1].init.body, /"to":"919999999999"/);
+  assert.match(calls[2].url, /\/rest\/v1\/events$/);
+});
+
+test('POST /api/user-plan creates or reads a Supabase plan', async () => {
+  const calls = [];
+  const server = createServer({
+    env: {
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async (url, init) => {
+      calls.push({ url: String(url), init });
+      if (init && init.method === 'POST') {
+        return new Response(
+          JSON.stringify([{ user_id: 'user-123', plan: 'free', prompt_limit: 10, prompts_used: 0 }]),
+          { status: 201, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response('[]', {
+        status: 200,
+        headers: { 'Content-Type': 'application/json' },
+      });
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/user-plan',
+    body: { user_id: 'user-123', email: 'owner@example.com' },
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.json().promptLimit, 10);
+  assert.equal(response.json().renewsAt, null);
+  assert.equal(calls.length, 2);
+});
+
+test('POST /api/cancel-plan resets the user to free and logs cancellation', async () => {
+  const calls = [];
+  const server = createServer({
+    env: {
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async (url, init) => {
+      calls.push({ url: String(url), init });
+      if (String(url).includes('/rest/v1/user_plans')) {
+        return new Response(
+          JSON.stringify([{
+            user_id: 'user-123',
+            plan: 'free',
+            prompt_limit: 10,
+            prompts_used: 0,
+            billing_cycle: null,
+            renews_at: null,
+          }]),
+          { status: 201, headers: { 'Content-Type': 'application/json' } }
+        );
+      }
+      return new Response(
+        JSON.stringify([{ event_type: 'plan_cancelled' }]),
+        { status: 201, headers: { 'Content-Type': 'application/json' } }
+      );
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/cancel-plan',
+    body: {
+      user_id: 'user-123',
+      email: 'owner@example.com',
+      customer_name: 'Asha',
+      customer_phone: '+919876543210',
+      plan: 'Business VIP',
+    },
+  });
+
+  assert.equal(response.status, 200);
+  assert.equal(response.json().plan.plan, 'free');
+  assert.equal(response.json().eventStorage.ok, true);
+  assert.equal(calls.length, 2);
+  assert.match(calls[0].init.body, /"plan":"free"/);
+  assert.match(calls[0].init.body, /"renews_at":null/);
+  assert.match(calls[1].init.body, /"event_type":"plan_cancelled"/);
+});
+
+test('POST /api/cart preserves hardware prebook event type', async () => {
+  let requestedBody;
+  const server = createServer({
+    env: {
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async (url, init) => {
+      requestedBody = JSON.parse(init.body)[0];
+      return new Response(
+        JSON.stringify([{ id: 'event-1', event_type: 'hardware_prebook' }]),
+        { status: 201, headers: { 'Content-Type': 'application/json' } }
+      );
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/cart',
+    body: {
+      event_type: 'hardware_prebook',
+      user_id: 'user-123',
+      item_name: 'ARVEN Hardware Prebook',
+      amount: 499,
+    },
+  });
+
+  assert.equal(response.status, 201);
+  assert.equal(requestedBody.event_type, 'hardware_prebook');
+  assert.equal(requestedBody.status, 'prebook');
+});
+
+test('POST /api/chat rejects a user who reached their Supabase prompt limit', async () => {
+  const calls = [];
+  const server = createServer({
+    env: {
+      SUPABASE_URL: 'https://example.supabase.co',
+      SUPABASE_SERVICE_ROLE_KEY: 'service-role-key',
+    },
+    fetchImpl: async (url, init) => {
+      calls.push({ url: String(url), init });
+      return new Response(
+        JSON.stringify({
+          ok: false,
+          error: 'Prompt limit reached (10). Upgrade your plan to continue.',
+          promptsRemaining: 0,
+        }),
+        { status: 200, headers: { 'Content-Type': 'application/json' } }
+      );
+    },
+  });
+
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/chat',
+    body: { user_id: 'user-123', message: 'Aaj ka hisaab' },
+  });
+
+  assert.equal(response.status, 429);
+  assert.match(response.json().error, /Prompt limit reached/);
+  assert.equal(calls.length, 1);
+  assert.match(calls[0].url, /\/rest\/v1\/rpc\/consume_user_prompt$/);
+  assert.match(calls[0].init.body, /"p_user_id":"user-123"/);
+});
+
 test('notification summaries include account and abandoned-checkout details', () => {
   const signup = buildNotificationSummary({
     eventType: 'signup',
@@ -196,12 +658,26 @@ test('notification preferences fall back locally and validate contacts when Supa
 
 test('direct SPA refresh paths serve the app document', async () => {
   const server = createServer();
-  for (const route of ['/', '/synoai', '/analytics', '/shop']) {
+  for (const route of ['/', '/synoai', '/studio', '/analytics', '/shop', '/cart']) {
     const response = await invokeServer(server, { method: 'GET', url: route });
     assert.equal(response.status, 200, `${route} should serve index.html`);
     assert.match(response.headers['Content-Type'], /^text\/html/);
     assert.match(response.text(), /data-page="synoai"/);
+    assert.match(response.text(), /data-page="shared"/);
+    assert.match(response.text(), /routeByPath/);
   }
+});
+
+test('auth callback route serves the PKCE exchange page', async () => {
+  const server = createServer();
+  const response = await invokeServer(server, {
+    method: 'GET',
+    url: '/auth/callback',
+  });
+
+  assert.equal(response.status, 200);
+  assert.match(response.text(), /exchangeCodeForSession/);
+  assert.match(response.text(), /\/api\/user-plan/);
 });
 
 test('notification preferences upsert through Supabase without storing account contact as the key', async () => {
@@ -434,12 +910,12 @@ test('HTTP /api/chat supports JSON text & FormData audio/webm and /api/speak ret
     const htmlRes = await invokeServer(server, { method: 'GET', url: '/' });
     assert.equal(htmlRes.status, 200);
     const html = htmlRes.text();
-    for (const route of ['/synoai', '/analytics', '/shop']) {
+    for (const route of ['/synoai', '/studio', '/analytics', '/shop', '/cart']) {
       const routeRes = await invokeServer(server, { method: 'GET', url: route });
       assert.equal(routeRes.status, 200, `${route} should serve the SPA shell`);
       assert.match(routeRes.text(), /data-page="synoai"/);
     }
-    assert.match(html, /href="\/synoai"/);
+    assert.match(html, /href="\/studio"/);
     assert.match(html, /href="\/analytics"/);
     assert.match(html, /href="\/shop"/);
     const homePageMarkup = html.slice(0, html.indexOf('<section id="syno-ai"'));
