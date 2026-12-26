@@ -567,8 +567,12 @@ function createRequestHandler(options = {}) {
         serveStaticFile('/admin.html', res, { noStore: true });
       } else if (pathname === '/auth/callback') {
         serveStaticFile('/auth-callback.html', res, { noStore: true });
-      } else if (['/terms', '/privacy', '/plans-policy'].includes(pathname)) {
-        serveStaticFile('/legal.html', res, { noStore: true });
+      } else if (pathname === '/terms') {
+        serveStaticFile('/terms.html', res, { noStore: true });
+      } else if (pathname === '/privacy') {
+        serveStaticFile('/privacy.html', res, { noStore: true });
+      } else if (pathname === '/plans-policy') {
+        serveStaticFile('/plans-policy.html', res, { noStore: true });
       } else if (['/', '/synoai', '/studio', '/analytics', '/shop', '/cart'].includes(pathname)) {
         serveStaticFile('/index.html', res, { noStore: true });
       } else {
