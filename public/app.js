@@ -448,34 +448,9 @@
     });
   }
 
-  async function sendMagicLink(email) {
-    const sent = await runAuthAction('magic-link', async (signal) => {
-      const client = await initializeSupabaseAuth(signal);
-      const { error } = await client.auth.signInWithOtp({
-        email,
-        options: {
-          emailRedirectTo: `${window.location.origin}/auth/callback`,
-        },
-      });
-      if (error) throw error;
-      return true;
-    });
-    if (sent) {
-      showAppToast(
-        `Magic link sent to ${email}. Check your inbox to finish signing in.`,
-        '',
-        'success'
-      );
-    }
-  }
-
   window.addEventListener('motion:social-auth', (event) => {
     const provider = String(event.detail && event.detail.provider || '').toLowerCase();
     if (['google', 'apple', 'github'].includes(provider)) startSocialAuth(provider);
-  });
-  window.addEventListener('motion:magic-link', (event) => {
-    const email = String(event.detail && event.detail.email || '').trim();
-    if (email) sendMagicLink(email);
   });
   window.addEventListener('pageshow', () => {
     authActionGeneration += 1;

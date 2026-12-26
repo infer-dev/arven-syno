@@ -4331,53 +4331,8 @@ body.rail-expanded .rail-link:nth-of-type(5) {
   animation: authSpinner 0.7s linear infinite;
 }
 
-.magic-link-form {
-  display: grid;
-  gap: 8px;
-}
-
-.magic-link-form label {
-  color: var(--text-secondary);
-  font-size: 0.78rem;
-}
-
-.magic-link-row {
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 8px;
-}
-
-.magic-link-row input {
-  min-height: 44px;
-  padding: 10px 12px;
-  border: 1px solid var(--border-zinc);
-  border-radius: 9px;
-  background: var(--bg-obsidian);
-  color: var(--text-primary);
-}
-
-.magic-link-row .tier-btn {
-  min-height: 44px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  width: auto;
-  white-space: nowrap;
-}
-
 @keyframes authSpinner {
   to { transform: rotate(360deg); }
-}
-
-@media (max-width: 560px) {
-  .magic-link-row {
-    grid-template-columns: 1fr;
-  }
-
-  .magic-link-row .tier-btn {
-    width: 100%;
-  }
 }
 
 @keyframes authPanelEnter {
@@ -8135,20 +8090,9 @@ body[data-route="shop"] .landing-footer {
 
   #authModal input,
   #authModal button,
-  #authModal .social-auth-btn,
-  #authModal .magic-link-row .tier-btn {
+  #authModal .social-auth-btn {
     min-height: 44px;
     max-width: 100%;
-  }
-
-  #authModal .magic-link-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  #authModal .magic-link-row input,
-  #authModal .magic-link-row .tier-btn {
-    width: 100%;
-    min-width: 0;
   }
 
   body[data-route="synoai"] .syno-studio-container,

@@ -38209,7 +38209,7 @@ var ArvenMotion = (() => {
           filter2
         )) });
       }
-      function SocialAuthButtons({ loading, onProvider, onMagicLink }) {
+      function SocialAuthButtons({ loading, onProvider }) {
         const providers = [
           ["google", "Continue with Google", "G"],
           ["apple", "Continue with Apple", "A"],
@@ -38233,49 +38233,6 @@ var ArvenMotion = (() => {
             },
             provider
           )) }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "auth-divider", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: "OR CONTINUE WITH EMAIL" }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
-            "form",
-            {
-              className: "magic-link-form",
-              onSubmit: (event) => {
-                event.preventDefault();
-                const email = new FormData(event.currentTarget).get("email");
-                onMagicLink(String(email || "").trim());
-              },
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("label", { htmlFor: "magicLinkEmail", children: "Magic Link (passwordless email OTP)" }),
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "magic-link-row", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
-                    "input",
-                    {
-                      id: "magicLinkEmail",
-                      name: "email",
-                      type: "email",
-                      inputMode: "email",
-                      autoComplete: "email",
-                      placeholder: "you@shop.in",
-                      required: true
-                    }
-                  ),
-                  /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
-                    motion.button,
-                    {
-                      type: "submit",
-                      className: "tier-btn",
-                      disabled: Boolean(loading),
-                      whileTap: { scale: 0.97 },
-                      transition: spring2,
-                      children: [
-                        loading === "magic-link" ? "Sending..." : "Send Magic Link",
-                        loading === "magic-link" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "auth-spinner", "aria-hidden": "true" })
-                      ]
-                    }
-                  )
-                ] })
-              ]
-            }
-          )
         ] });
       }
       function ScrollProgress() {
@@ -38409,12 +38366,6 @@ var ArvenMotion = (() => {
                   setAuthLoading(provider);
                   window.dispatchEvent(new CustomEvent("motion:social-auth", {
                     detail: { provider }
-                  }));
-                },
-                onMagicLink: (email) => {
-                  setAuthLoading("magic-link");
-                  window.dispatchEvent(new CustomEvent("motion:magic-link", {
-                    detail: { email }
                   }));
                 }
               }

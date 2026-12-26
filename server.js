@@ -698,6 +698,8 @@ function createRequestHandler(options = {}) {
         serveStaticFile('/privacy.html', res, { noStore: true });
       } else if (pathname === '/plans-policy') {
         serveStaticFile('/plans-policy.html', res, { noStore: true });
+      } else if (pathname === '/roadmap') {
+        serveStaticFile('/roadmap.html', res, { noStore: true });
       } else if (['/', '/synoai', '/studio', '/analytics', '/shop', '/cart', '/checkout'].includes(pathname)) {
         serveStaticFile('/index.html', res, { noStore: true });
       } else if (pathname === '/admin.html') {

@@ -6,6 +6,7 @@
     { "source": "/analytics", "destination": "/index.html" },
     { "source": "/shop", "destination": "/index.html" },
     { "source": "/cart", "destination": "/index.html" },
+    { "source": "/roadmap", "destination": "/roadmap.html" },
     { "source": "/admin", "destination": "/api/admin" },
     { "source": "/auth/callback", "destination": "/auth-callback.html" },
     { "source": "/api/admin/logs", "destination": "/api/admin-logs" },
@@ -19,7 +20,7 @@
       ]
     },
     {
-      "source": "/(synoai|studio|analytics|shop|cart|auth/callback|index.html|app.js|motion-react.js|supabase-auth.js|styles.css|validators.js)",
+      "source": "/(synoai|studio|analytics|shop|cart|roadmap|auth/callback|index.html|app.js|motion-react.js|supabase-auth.js|styles.css|validators.js)",
       "headers": [
         { "key": "Cache-Control", "value": "no-store, private, max-age=0, must-revalidate" }
       ]
