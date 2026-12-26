@@ -1,22 +1,15 @@
 {
   "version": 2,
   "rewrites": [
-    { "source": "/", "destination": "/public/index.html" },
-    { "source": "/synoai", "destination": "/public/index.html" },
-    { "source": "/studio", "destination": "/public/index.html" },
-    { "source": "/analytics", "destination": "/public/index.html" },
-    { "source": "/shop", "destination": "/public/index.html" },
-    { "source": "/cart", "destination": "/public/index.html" },
+    { "source": "/synoai", "destination": "/index.html" },
+    { "source": "/studio", "destination": "/index.html" },
+    { "source": "/analytics", "destination": "/index.html" },
+    { "source": "/shop", "destination": "/index.html" },
+    { "source": "/cart", "destination": "/index.html" },
     { "source": "/admin", "destination": "/api/admin" },
-    { "source": "/auth/callback", "destination": "/public/auth-callback.html" },
+    { "source": "/auth/callback", "destination": "/auth-callback.html" },
     { "source": "/api/admin/logs", "destination": "/api/admin-logs" },
-    { "source": "/api/admin/approve", "destination": "/api/admin-approve" },
-    { "source": "/app.js", "destination": "/public/app.js" },
-    { "source": "/supabase-auth.js", "destination": "/public/supabase-auth.js" },
-    { "source": "/motion-react.js", "destination": "/public/motion-react.js" },
-    { "source": "/validators.js", "destination": "/public/validators.js" },
-    { "source": "/styles.css", "destination": "/public/styles.css" },
-    { "source": "/payment-qr.jpeg", "destination": "/public/payment-qr.jpeg" }
+    { "source": "/api/admin/approve", "destination": "/api/admin-approve" }
   ],
   "headers": [
     {

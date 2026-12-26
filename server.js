@@ -596,7 +596,10 @@ if (require.main === module) {
   });
 }
 
-module.exports = {
-  createServer,
-  handler: createRequestHandler(),
-};
+const handler = createRequestHandler();
+
+// Export the request handler itself so Vercel can invoke this module as a
+// serverless function. Keep the helpers attached for the local server and tests.
+module.exports = handler;
+module.exports.createServer = createServer;
+module.exports.handler = handler;
