@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#05070c">
+  <title>SYNO Voice Desk · A.R.V.E.N.</title>
+  <link rel="stylesheet" href="/styles.css?v=20261226a">
+  <link rel="stylesheet" href="/syno.css">
+  <script>
+    try {
+      document.documentElement.dataset.arvenTheme = localStorage.getItem('arven_theme') || 'dark';
+      document.documentElement.dataset.arvenContrast = localStorage.getItem('arven_contrast') || 'standard';
+    } catch (_) {}
+  </script>
+</head>
+<body class="syno-2070-body">
+  <header class="syno-2070-nav">
+    <a class="syno-2070-brand" href="/" aria-label="A.R.V.E.N. home"><span class="syno-brand-core">A</span><span>A.R.V.E.N. <small>SYNO SYSTEMS</small></span></a>
+    <div class="syno-nav-status"><i></i> SYNO CORE · ONLINE</div>
+    <div class="syno-nav-actions">
+      <button id="synoThemeOpen" type="button" class="syno-nav-button">Theme</button>
+      <a class="syno-nav-button syno-nav-home" href="/">A.R.V.E.N.</a>
+    </div>
+  </header>
+
+  <main class="syno-2070-shell">
+    <section class="syno-hero-panel" aria-labelledby="synoDeskTitle">
+      <div class="syno-hero-copy">
+        <span class="syno-overline">VOICE INTELLIGENCE · FIELD DESK 2070</span>
+        <h1 id="synoDeskTitle">Think out loud.<br><em>Move with clarity.</em></h1>
+        <p>SYNO listens, reasons through your business context, and turns the conversation into clear next steps.</p>
+        <div class="syno-hero-meta"><span>PRIVATE SESSION</span><span>EN · HI · HINGLISH</span><span id="synoVoiceMeta">SYNO PRO</span></div>
+      </div>
+      <div class="syno-visualizer" id="synoVisualizer" aria-label="SYNO voice visualizer">
+        <div class="syno-visualizer-halo"></div><div class="syno-visualizer-ring syno-ring-one"></div><div class="syno-visualizer-ring syno-ring-two"></div><div class="syno-visualizer-ring syno-ring-three"></div>
+        <div class="syno-visualizer-core"><span>SYNO</span><i></i><i></i><i></i><i></i><i></i></div>
+        <span class="syno-orbit-label syno-orbit-label-a">LISTEN</span><span class="syno-orbit-label syno-orbit-label-b">UNDERSTAND</span>
+      </div>
+    </section>
+
+    <section id="synoGate" class="syno-gate" hidden>
+      <span class="syno-overline">SECURE VOICE WORKSPACE</span>
+      <h2>Sign in to launch SYNO</h2>
+      <p>Your voice desk is ready when you are.</p>
+      <a href="/?auth=login" class="syno-primary-button">Sign in to continue</a>
+    </section>
+
+    <section id="synoDesk" class="syno-desk-grid" aria-label="SYNO chat and voice desk" hidden>
+      <div class="syno-chat-panel">
+        <div class="syno-panel-heading"><div><span class="syno-overline">LIVE CONVERSATION</span><h2>Business desk</h2></div><span class="syno-live-pill"><i></i> READY</span></div>
+        <div id="synoMessages" class="syno-messages" role="log" aria-live="polite" aria-relevant="additions">
+          <article class="syno-message syno-message-assistant"><span>SYNO · READY</span><p>Tell me what’s happening at your business. I can help you organize the details and decide what to do next.</p></article>
+        </div>
+        <form id="synoChatForm" class="syno-composer">
+          <label class="visually-hidden" for="synoMessageInput">Message SYNO</label>
+          <textarea id="synoMessageInput" rows="2" maxlength="1200" placeholder="Ask SYNO about your business…"></textarea>
+          <div class="syno-composer-footer"><span id="synoDeskStatus" role="status" aria-live="polite">Private workspace · ready</span><div><button type="button" id="synoMicButton" class="syno-secondary-button">Use voice</button><button type="submit" id="synoSendButton" class="syno-primary-button">Send ↗</button></div></div>
+        </form>
+      </div>
+      <aside class="syno-voice-panel">
+        <div class="syno-panel-heading"><div><span class="syno-overline">VOICE OUTPUT</span><h2>Voice desk</h2></div></div>
+        <label class="syno-voice-select-label" for="synoVoiceSelect">Active SYNO voice</label>
+        <select id="synoVoiceSelect" class="syno-voice-select"><option value="pro">SYNO Pro</option><option value="tara">SYNO Tara</option><option value="kabir">SYNO Kabir</option><option value="ananya">SYNO Ananya</option></select>
+        <div class="syno-voice-wave" id="synoVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <p class="syno-voice-caption" id="synoVoiceCaption">Replies can play aloud through your selected voice.</p>
+        <p class="syno-disclaimer">Voice playback starts from your interaction and uses the shared device audio player.</p>
+      </aside>
+    </section>
+  </main>
+
+  <dialog id="synoThemeDialog" class="syno-theme-dialog">
+    <form method="dialog" class="syno-theme-form">
+      <div class="syno-panel-heading"><div><span class="syno-overline">DISPLAY PREFERENCES</span><h2>Theme &amp; contrast</h2></div><button value="cancel" class="syno-dialog-close" aria-label="Close">×</button></div>
+      <label>Theme<select id="synoThemeSelect"><option value="dark">Dark</option><option value="light">Light</option><option value="obsidian">Obsidian</option></select></label>
+      <label>Contrast<select id="synoContrastSelect"><option value="standard">Standard</option><option value="high">High Contrast</option></select></label>
+      <button id="synoThemeSave" value="save" class="syno-primary-button">Save preferences</button>
+    </form>
+  </dialog>
+  <p id="synoError" class="syno-error-toast" role="alert" aria-live="assertive" hidden></p>
+  <audio id="synoSharedAudio" preload="none" playsinline aria-hidden="true"></audio>
+  <script src="/syno.js"></script>
+</body>
+</html>

@@ -422,7 +422,15 @@ function createRequestHandler(options = {}) {
           env: options.env || process.env,
           fetchImpl: options.fetchImpl,
         });
-        sendJson(res, 201, { ok: true, ...result });
+        const { whatsapp = {}, ...purchaseResult } = result;
+        if (!whatsapp.sent && whatsapp.reason) {
+          console.warn('[purchase] WhatsApp alert was not sent:', whatsapp.reason);
+        }
+        sendJson(res, 201, {
+          ok: true,
+          ...purchaseResult,
+          whatsapp: { sent: Boolean(whatsapp.sent), configured: Boolean(whatsapp.configured) },
+        });
       } catch (err) {
         const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
         sendJson(res, status, {
@@ -706,6 +714,8 @@ function createRequestHandler(options = {}) {
         serveStaticFile('/plans-policy.html', res, { noStore: true });
       } else if (pathname === '/roadmap') {
         serveStaticFile('/roadmap.html', res, { noStore: true });
+      } else if (pathname === '/syno') {
+        serveStaticFile('/syno.html', res, { noStore: true });
       } else if (['/', '/synoai', '/studio', '/analytics', '/shop', '/cart', '/checkout'].includes(pathname)) {
         serveStaticFile('/index.html', res, { noStore: true });
       } else if (pathname === '/admin.html') {

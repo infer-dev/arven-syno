@@ -7,6 +7,12 @@
   <meta name="description" content="See what is planned for A.R.V.E.N. and SYNO AI.">
   <title>Roadmap · A.R.V.E.N.</title>
   <link rel="stylesheet" href="/styles.css">
+  <script>
+    try {
+      document.documentElement.dataset.arvenTheme = localStorage.getItem('arven_theme') || 'dark';
+      document.documentElement.dataset.arvenContrast = localStorage.getItem('arven_contrast') || 'standard';
+    } catch (_) {}
+  </script>
   <style>
     :root { color-scheme: dark; }
     * { box-sizing: border-box; }
@@ -28,6 +34,12 @@
     .roadmap-footer { margin-top: 34px; color: #94a3b8; font-size: .88rem; }
     @media (max-width: 640px) { .roadmap-nav { padding-bottom: 36px; } .roadmap-list { grid-template-columns: 1fr; gap: 11px; } .roadmap-item { min-height: 0; } }
     @media (prefers-reduced-motion: no-preference) { .roadmap-item { transition: transform 180ms ease, border-color 180ms ease, background-color 180ms ease; } .roadmap-item:hover { transform: translateY(-2px); border-color: rgba(233, 185, 110, .34); } }
+    html[data-arven-theme="light"] body { color: #0f172a; background: #f1f5f9; }
+    html[data-arven-theme="light"] :is(.roadmap-brand,.roadmap-home,h1,.roadmap-item h3) { color: #0f172a; }
+    html[data-arven-theme="light"] :is(.roadmap-intro,.roadmap-section-title,.roadmap-footer) { color: #334155; }
+    html[data-arven-theme="light"] .roadmap-item { background: #fff; border-color: rgba(15,23,42,.2); }
+    html[data-arven-contrast="high"] :is(.roadmap-intro,.roadmap-section-title,.roadmap-footer) { color: #f8fafc; }
+    html[data-arven-theme="light"][data-arven-contrast="high"] :is(.roadmap-intro,.roadmap-section-title,.roadmap-footer) { color: #0f172a; }
   </style>
 </head>
 <body>

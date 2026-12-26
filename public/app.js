@@ -635,6 +635,12 @@
   const signupFeedbackStatus = document.getElementById('signupFeedbackStatus');
   const submitSignupFeedbackBtn = document.getElementById('submitSignupFeedbackBtn');
   const feedbackRatingButtons = Array.from(document.querySelectorAll('[data-feedback-rating]'));
+  const themePreferencesModal = document.getElementById('themePreferencesModal');
+  const arvenThemeSelect = document.getElementById('arvenThemeSelect');
+  const arvenContrastSelect = document.getElementById('arvenContrastSelect');
+  const themePromptedInMemory = new Set();
+  let pendingFeedbackAfterTheme = null;
+  const synoPreviewCta = document.getElementById('synoPreviewCta');
   let feedbackRating = 0;
   let feedbackUserId = '';
   const feedbackPromptedInMemory = new Set();
@@ -764,8 +770,6 @@
   let pendingCheckoutPlan = 'Shop Pro';
   let cartPlan = null;
   let cartHardwarePrebook = false;
-  let pendingUpsellPlan = 'Shop Pro';
-  let planUpsellOpen = false;
   let verifiedOnboardingDraft = null;
   const ABANDONED_CART_DELAY_MS = Math.max(
     1000,
@@ -783,7 +787,7 @@
   let currentAudioEl = null;
   let currentAudioUrl = null;
   let speakAbortController = null;
-  let primedAudioEl = null;
+  let primedAudioEl = document.getElementById('synoSharedAudio');
   let silentAudioUrl = null;
   let audioUnlockPromise = null;
 
@@ -907,9 +911,8 @@
   }
 
   function primeAudioPlaybackFromGesture() {
-    if (!voiceRepliesEnabled || typeof window.Audio !== 'function') return;
+    if (!voiceRepliesEnabled || !primedAudioEl) return;
     try {
-      if (!primedAudioEl) primedAudioEl = new Audio();
       primedAudioEl.pause();
       primedAudioEl.src = getSilentAudioUrl();
       primedAudioEl.volume = 0;
@@ -990,7 +993,8 @@
 
       const objectUrl = URL.createObjectURL(audioBlob);
       currentAudioUrl = objectUrl;
-      const audio = primedAudioEl || new Audio();
+      const audio = primedAudioEl;
+      if (!audio) throw new Error('Audio playback is unavailable in this browser.');
       audio.volume = 1;
       audio.src = objectUrl;
       currentAudioEl = audio;
@@ -2597,6 +2601,11 @@
 
   function renderAuthHeader() {
     updateAutomationAccess();
+    if (synoPreviewCta) {
+      synoPreviewCta.textContent = currentSession?.mode === 'user'
+        ? 'Open SYNO Studio'
+        : 'Sign in to launch SYNO';
+    }
     studioDemoLock.hidden = hasLiveAccess();
     if (!hasLiveAccess() && !isRecordingSingle && !isHandsFreeActive && !isSpeaking) {
       studioActivityLabel.textContent = 'Demo preview · locked';
@@ -3148,7 +3157,10 @@
       pendingCheckoutOpen = false;
       openOnboardingModal(planToOpen);
     }
-    if (justSignedUp && sessionObj.mode === 'user') {
+    const preferencePromptOpened = sessionObj.mode === 'user' && ['signup', 'login'].includes(eventType)
+      ? maybePromptThemePreferences(sessionObj, justSignedUp)
+      : false;
+    if (justSignedUp && sessionObj.mode === 'user' && !preferencePromptOpened) {
       maybeShowFirstSignupFeedback(sessionObj);
     }
     if (eventType && sessionObj.mode === 'user') {
@@ -3170,6 +3182,60 @@
 
   function feedbackPromptKey(userId) {
     return `arven_feedback_prompted_${encodeURIComponent(String(userId || '').trim())}`;
+  }
+
+  function applyThemePreferences(theme, contrast) {
+    const validThemes = ['dark', 'light', 'obsidian'];
+    const validContrasts = ['standard', 'high'];
+    const nextTheme = validThemes.includes(theme) ? theme : 'dark';
+    const nextContrast = validContrasts.includes(contrast) ? contrast : 'standard';
+    document.documentElement.dataset.arvenTheme = nextTheme;
+    document.documentElement.dataset.arvenContrast = nextContrast;
+    if (arvenThemeSelect) arvenThemeSelect.value = nextTheme;
+    if (arvenContrastSelect) arvenContrastSelect.value = nextContrast;
+    try {
+      localStorage.setItem('arven_theme', nextTheme);
+      localStorage.setItem('arven_contrast', nextContrast);
+    } catch {
+      // Current page still applies the preference when storage is unavailable.
+    }
+  }
+
+  function openThemePreferences() {
+    const theme = document.documentElement.dataset.arvenTheme || 'dark';
+    const contrast = document.documentElement.dataset.arvenContrast || 'standard';
+    if (arvenThemeSelect) arvenThemeSelect.value = theme;
+    if (arvenContrastSelect) arvenContrastSelect.value = contrast;
+    themePreferencesModal.hidden = false;
+    document.body.classList.add('theme-preferences-open');
+    arvenThemeSelect?.focus();
+  }
+
+  function closeThemePreferences() {
+    themePreferencesModal.hidden = true;
+    document.body.classList.remove('theme-preferences-open');
+    if (pendingFeedbackAfterTheme) {
+      const sessionObj = pendingFeedbackAfterTheme;
+      pendingFeedbackAfterTheme = null;
+      maybeShowFirstSignupFeedback(sessionObj);
+    }
+  }
+
+  function maybePromptThemePreferences(sessionObj, justSignedUp) {
+    const userId = String(sessionObj.userId || sessionObj.phone || sessionObj.email || '').trim();
+    if (!userId) return false;
+    const key = `arven_theme_prompted_${encodeURIComponent(userId)}`;
+    if (themePromptedInMemory.has(key)) return false;
+    try {
+      if (localStorage.getItem(key) === '1') return false;
+      localStorage.setItem(key, '1');
+    } catch {
+      // In-memory guard still prevents a repeat during this visit.
+    }
+    themePromptedInMemory.add(key);
+    if (justSignedUp) pendingFeedbackAfterTheme = sessionObj;
+    openThemePreferences();
+    return true;
   }
 
   function maybeShowFirstSignupFeedback(sessionObj) {
@@ -3254,6 +3320,26 @@
       submitSignupFeedbackBtn.disabled = false;
     }
   });
+
+  document.querySelectorAll('.theme-prefs-trigger').forEach((button) => {
+    button.addEventListener('click', openThemePreferences);
+  });
+  document.getElementById('closeThemePreferencesBtn').addEventListener('click', closeThemePreferences);
+  document.getElementById('saveThemePreferencesBtn').addEventListener('click', () => {
+    applyThemePreferences(arvenThemeSelect.value, arvenContrastSelect.value);
+    closeThemePreferences();
+    showAppToast('Theme and contrast preferences saved.', '', 'success');
+  });
+  themePreferencesModal.addEventListener('click', (event) => {
+    if (event.target === themePreferencesModal) closeThemePreferences();
+  });
+  if (synoPreviewCta) {
+    synoPreviewCta.addEventListener('click', (event) => {
+      if (currentSession?.mode === 'user') return;
+      event.preventDefault();
+      openAuthModal('login', 'Sign in to launch the full SYNO Voice Desk.');
+    });
+  }
 
   authTriggerBtn.addEventListener('click', (e) => {
     e.stopPropagation();
@@ -3507,11 +3593,12 @@
   }
 
   function addPlanToCart(planName) {
-    if (!requireLiveAccess('plan checkout')) return;
-    pendingUpsellPlan = planName;
-    planUpsellOpen = true;
-    window.motionApp.setUpsellPlan(planName);
-    window.motionApp.openUpsell();
+    if (!hasLiveAccess()) {
+      pendingCheckoutOpen = true;
+      pendingCheckoutPlan = planName;
+      if (!requireLiveAccess('plan checkout')) return;
+    }
+    openOnboardingModal(planName);
   }
 
   function setCartPlan(planName, hardwarePrebook = false) {
@@ -3544,30 +3631,6 @@
       planName,
       hardwarePrebook ? 'hardware_prebook' : 'cart_active'
     );
-  }
-
-  function getNextHigherPlan(planName) {
-    const planKey = PLAN_KEY_BY_NAME[planName] || 'pro';
-    const rank = PLAN_RANK_BY_KEY[planKey] || 2;
-    if (rank >= PLAN_RANK_BY_KEY.vip) return planName;
-    return rank === 1 ? 'Shop Pro' : 'Business VIP';
-  }
-
-  function closePlanUpsell() {
-    planUpsellOpen = false;
-    window.motionApp.closeUpsell();
-  }
-
-  function continueFromPlanUpsell(planName) {
-    closePlanUpsell();
-    setCartPlan(planName);
-    closeCartDrawer();
-    openOnboardingModal(planName);
-  }
-
-  function prebookHardwareFromUpsell() {
-    closePlanUpsell();
-    setCartPlan(pendingUpsellPlan, true);
   }
 
   function closeCartDrawer() {
@@ -3806,14 +3869,6 @@
     closeCartDrawer();
     openOnboardingModal(planName);
   });
-  window.addEventListener('motion:upsell-upgrade', () => {
-    continueFromPlanUpsell(getNextHigherPlan(pendingUpsellPlan));
-  });
-  window.addEventListener('motion:upsell-hardware', prebookHardwareFromUpsell);
-  window.addEventListener('motion:upsell-continue', () => {
-    continueFromPlanUpsell(pendingUpsellPlan);
-  });
-  window.addEventListener('motion:upsell-close', closePlanUpsell);
   closeModalBtn.addEventListener('click', closeOnboardingModal);
   finishModalBtn.addEventListener('click', closeOnboardingModal);
   onboardingModal.addEventListener('click', (e) => {
@@ -3833,8 +3888,8 @@
 
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
-      if (planUpsellOpen) {
-        closePlanUpsell();
+      if (!themePreferencesModal.hidden) {
+        closeThemePreferences();
       } else if (!authModal.hidden && currentSession) {
         pendingCheckoutOpen = false;
         closeAuthModal();
@@ -3984,10 +4039,7 @@
         renderNotifyStatus(checkoutNotifyStatus, 'Payment saved pending approval. WhatsApp alert sent.');
       } else {
         unlockedWhatsappLink.textContent = 'Pending verification · plan not active yet';
-        renderNotifyStatus(
-          checkoutNotifyStatus,
-          `Payment saved pending approval. WhatsApp alert was not sent: ${whatsapp.reason || 'Configuration unavailable.'}`
-        );
+        renderNotifyStatus(checkoutNotifyStatus, 'Payment saved pending approval. WhatsApp alert could not be sent.');
       }
     } catch (error) {
       unlockedWhatsappLink.textContent = 'Could not save pending request';
@@ -4102,8 +4154,13 @@
   }
 
   // Initial Setup
+  applyThemePreferences(
+    document.documentElement.dataset.arvenTheme,
+    document.documentElement.dataset.arvenContrast
+  );
   saveVoiceKey(selectedVoiceKey);
   renderAuthHeader();
+  if (currentSession?.mode === 'user') maybePromptThemePreferences(currentSession, false);
   translatePage();
   renderAlertPreferences();
   if (currentSession?.mode === 'user') loadAlertPreferences();
@@ -4133,6 +4190,9 @@
         );
       }
     }, BOOT_SPLASH_DURATION_MS);
+  }
+  if (new URLSearchParams(window.location.search).get('auth') === 'login' && !currentSession) {
+    window.setTimeout(() => openAuthModal('login'), 80);
   }
   }
 })();
