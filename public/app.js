@@ -636,6 +636,15 @@
   const signupConsentInput = document.getElementById('signupConsentInput');
   const signupErrorMsg = document.getElementById('signupErrorMsg');
   const continueGuestBtn = document.getElementById('continueGuestBtn');
+  const signupFeedbackModal = document.getElementById('signupFeedbackModal');
+  const signupFeedbackForm = document.getElementById('signupFeedbackForm');
+  const signupFeedbackComment = document.getElementById('signupFeedbackComment');
+  const signupFeedbackStatus = document.getElementById('signupFeedbackStatus');
+  const submitSignupFeedbackBtn = document.getElementById('submitSignupFeedbackBtn');
+  const feedbackRatingButtons = Array.from(document.querySelectorAll('[data-feedback-rating]'));
+  let feedbackRating = 0;
+  let feedbackUserId = '';
+  const feedbackPromptedInMemory = new Set();
   const authGateNotice = document.getElementById('authGateNotice');
   const authIntro = document.getElementById('authIntro');
   const socialAuthRoot = document.getElementById('motionSocialAuthRoot');
@@ -3134,6 +3143,7 @@
   }
 
   function completeAuthSuccess(sessionObj, eventType = '') {
+    const justSignedUp = eventType === 'signup';
     if (!saveSession(sessionObj)) return false;
     closeAuthModal();
     if (sessionObj.mode === 'user') {
@@ -3144,6 +3154,9 @@
       const planToOpen = pendingCheckoutPlan;
       pendingCheckoutOpen = false;
       openOnboardingModal(planToOpen);
+    }
+    if (justSignedUp && sessionObj.mode === 'user') {
+      maybeShowFirstSignupFeedback(sessionObj);
     }
     if (eventType && sessionObj.mode === 'user') {
       recordUserLogin(sessionObj);
@@ -3161,6 +3174,93 @@
     }
     return true;
   }
+
+  function feedbackPromptKey(userId) {
+    return `arven_feedback_prompted_${encodeURIComponent(String(userId || '').trim())}`;
+  }
+
+  function maybeShowFirstSignupFeedback(sessionObj) {
+    const userId = String(sessionObj.userId || sessionObj.phone || sessionObj.email || '').trim();
+    if (!userId) return;
+    const key = feedbackPromptKey(userId);
+    if (feedbackPromptedInMemory.has(key)) return;
+    try {
+      if (localStorage.getItem(key) === '1') return;
+      localStorage.setItem(key, '1');
+    } catch {
+      // The in-memory guard still prevents duplicate prompts during this visit.
+    }
+    feedbackPromptedInMemory.add(key);
+    feedbackUserId = userId;
+    feedbackRating = 0;
+    signupFeedbackComment.value = '';
+    signupFeedbackStatus.textContent = '';
+    feedbackRatingButtons.forEach((button) => {
+      button.setAttribute('aria-checked', 'false');
+      button.textContent = '☆';
+    });
+    signupFeedbackModal.hidden = false;
+    document.body.classList.add('feedback-modal-open');
+    window.setTimeout(() => feedbackRatingButtons[0]?.focus(), 40);
+  }
+
+  function closeSignupFeedback() {
+    signupFeedbackModal.hidden = true;
+    document.body.classList.remove('feedback-modal-open');
+    feedbackUserId = '';
+  }
+
+  feedbackRatingButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      feedbackRating = Number(button.dataset.feedbackRating);
+      feedbackRatingButtons.forEach((item) => {
+        const selected = Number(item.dataset.feedbackRating) <= feedbackRating;
+        item.setAttribute('aria-checked', String(Number(item.dataset.feedbackRating) === feedbackRating));
+        item.textContent = selected ? '★' : '☆';
+      });
+      signupFeedbackStatus.textContent = `${feedbackRating} out of 5 selected`;
+    });
+  });
+
+  document.getElementById('skipSignupFeedbackBtn').addEventListener('click', closeSignupFeedback);
+  document.getElementById('closeSignupFeedbackBtn').addEventListener('click', closeSignupFeedback);
+  signupFeedbackModal.addEventListener('click', (event) => {
+    if (event.target === signupFeedbackModal) closeSignupFeedback();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !signupFeedbackModal.hidden) closeSignupFeedback();
+  });
+
+  signupFeedbackForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (!feedbackUserId) return;
+    if (!feedbackRating) {
+      signupFeedbackStatus.textContent = 'Choose a rating from 1 to 5, or skip.';
+      return;
+    }
+    submitSignupFeedbackBtn.disabled = true;
+    signupFeedbackStatus.textContent = 'Sending feedback…';
+    try {
+      const response = await fetch('/api/feedback', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        cache: 'no-store',
+        body: JSON.stringify({
+          user_id: feedbackUserId,
+          rating: feedbackRating,
+          comment: signupFeedbackComment.value.trim(),
+        }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.ok) throw new Error(result.error || 'Feedback could not be sent right now.');
+      closeSignupFeedback();
+      showAppToast('Thanks for sharing your feedback.', '', 'success');
+    } catch (error) {
+      signupFeedbackStatus.textContent = error.message || 'Feedback could not be sent right now. You can try again or skip.';
+    } finally {
+      submitSignupFeedbackBtn.disabled = false;
+    }
+  });
 
   authTriggerBtn.addEventListener('click', (e) => {
     e.stopPropagation();

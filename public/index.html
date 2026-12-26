@@ -1479,6 +1479,38 @@
     </div>
   </div>
 
+  <div id="signupFeedbackModal" class="modal-backdrop feedback-modal" hidden role="dialog" aria-modal="true" aria-labelledby="signupFeedbackTitle">
+    <section class="modal-card feedback-card" role="document">
+      <div class="modal-header">
+        <div>
+          <span class="meta-tag">A.R.V.E.N. · QUICK FEEDBACK</span>
+          <h3 id="signupFeedbackTitle" class="modal-title">How is your first experience?</h3>
+        </div>
+        <button id="closeSignupFeedbackBtn" type="button" class="icon-btn" aria-label="Skip feedback">×</button>
+      </div>
+      <p class="modal-subtitle">Your feedback helps us improve A.R.V.E.N. This is optional.</p>
+      <form id="signupFeedbackForm">
+        <fieldset class="feedback-rating-fieldset">
+          <legend>Rate your experience from 1 to 5</legend>
+          <div class="feedback-rating" role="radiogroup" aria-label="Rating from 1 to 5">
+            <button type="button" role="radio" aria-checked="false" aria-label="1 out of 5" data-feedback-rating="1">☆</button>
+            <button type="button" role="radio" aria-checked="false" aria-label="2 out of 5" data-feedback-rating="2">☆</button>
+            <button type="button" role="radio" aria-checked="false" aria-label="3 out of 5" data-feedback-rating="3">☆</button>
+            <button type="button" role="radio" aria-checked="false" aria-label="4 out of 5" data-feedback-rating="4">☆</button>
+            <button type="button" role="radio" aria-checked="false" aria-label="5 out of 5" data-feedback-rating="5">☆</button>
+          </div>
+        </fieldset>
+        <label class="field-group feedback-comment-label" for="signupFeedbackComment">Comment (optional)</label>
+        <input id="signupFeedbackComment" class="feedback-comment" type="text" maxlength="160" placeholder="One short thought" />
+        <p id="signupFeedbackStatus" class="feedback-status" role="status" aria-live="polite"></p>
+        <div class="feedback-actions">
+          <button id="skipSignupFeedbackBtn" type="button" class="tier-btn">Skip</button>
+          <button id="submitSignupFeedbackBtn" type="submit" class="submit-btn">Submit feedback</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
   <div id="motionRoot"></div>
   <script src="/validators.js"></script>
   <script src="/supabase-auth.js?v=20261225d"></script>

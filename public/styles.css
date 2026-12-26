@@ -8562,3 +8562,109 @@ body[data-route="shop"] .active-plan-card :is(p, small, .meta-tag) {
     min-width: 38px;
   }
 }
+
+body.feedback-modal-open {
+  overflow: hidden;
+}
+
+.feedback-modal {
+  z-index: 130;
+}
+
+.feedback-card {
+  max-width: 440px;
+}
+
+.feedback-card .modal-title {
+  margin-top: 10px;
+}
+
+.feedback-rating-fieldset {
+  margin: 18px 0 16px;
+  padding: 0;
+  border: 0;
+}
+
+.feedback-rating-fieldset legend,
+.feedback-comment-label {
+  margin-bottom: 8px;
+  color: var(--text-primary);
+  font-size: 0.86rem;
+  font-weight: 600;
+}
+
+.feedback-rating {
+  display: flex;
+  gap: 8px;
+}
+
+.feedback-rating button {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--border-zinc-strong);
+  border-radius: 12px;
+  color: var(--text-secondary);
+  background: rgba(250, 250, 250, 0.045);
+  font-size: 1.55rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 160ms ease, background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.feedback-rating button:hover,
+.feedback-rating button[aria-checked="true"] {
+  border-color: var(--accent);
+  color: #ffc978;
+  background: rgba(233, 168, 90, 0.12);
+}
+
+.feedback-rating button:focus-visible,
+.feedback-actions button:focus-visible,
+.feedback-card .icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.feedback-comment {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--border-zinc-strong);
+  border-radius: 10px;
+  color: var(--text-primary);
+  background: rgba(0, 0, 0, 0.18);
+  font: inherit;
+}
+
+.feedback-comment:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.feedback-status {
+  min-height: 1.35em;
+  margin: 9px 0 0;
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+}
+
+.feedback-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+.feedback-actions .tier-btn,
+.feedback-actions .submit-btn {
+  min-height: 44px;
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .feedback-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

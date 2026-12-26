@@ -14,7 +14,7 @@ const {
   getNotificationPreferences,
   saveNotificationPreferences,
 } = require('./lib/notificationPreferences');
-const { recordUserLogin, recordPurchase, recordEvent } = require('./lib/backendEvents');
+const { recordUserLogin, recordPurchase, recordEvent, recordFeedback } = require('./lib/backendEvents');
 const {
   getAdminLogs,
   approvePurchase,
@@ -429,6 +429,27 @@ function createRequestHandler(options = {}) {
           ok: false,
           error: err && err.message ? err.message : 'Unable to record purchase.',
         });
+      }
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/feedback') {
+      try {
+        const rawBuffer = await readRawBody(req, 16 * 1024);
+        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
+        const result = await recordFeedback(body, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        sendJson(res, 201, { ok: true, ...result });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        const error = status === 503
+          ? 'Feedback storage is not configured yet. Your account is unaffected.'
+          : status >= 500
+            ? 'Feedback could not be sent right now. Please try again or skip.'
+            : err && err.message ? err.message : 'Unable to submit feedback.';
+        sendJson(res, status, { ok: false, error });
       }
       return;
     }
