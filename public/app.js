@@ -2022,6 +2022,37 @@
     saveVoiceKey(e.target.value);
   });
 
+  async function refreshVoiceAvailability() {
+    if (!voiceSelect) return;
+    try {
+      const response = await fetch('/api/health', { cache: 'no-store' });
+      if (!response.ok) return;
+      const config = await response.json();
+      if (!Array.isArray(config.voices)) return;
+
+      const configuredKeys = new Set();
+      config.voices.forEach((voice) => {
+        const option = voiceSelect.querySelector(`option[value="${voice.key}"]`);
+        if (!option) return;
+        const label = VOICE_LABELS[voice.key] || voice.label;
+        option.disabled = !voice.configured;
+        option.textContent = voice.configured ? label : `${label} (not configured)`;
+        option.title = voice.configured
+          ? `${label} is ready for ElevenLabs playback.`
+          : `${label} needs its ElevenLabs voice ID configured on the server.`;
+        if (voice.configured) configuredKeys.add(voice.key);
+      });
+
+      if (configuredKeys.size && !configuredKeys.has(selectedVoiceKey)) {
+        const fallbackKey = config.voices.find((voice) => voice.configured)?.key;
+        if (fallbackKey) saveVoiceKey(fallbackKey);
+      }
+    } catch {
+      // Leave the four choices available when the status endpoint cannot be reached.
+    }
+  }
+  refreshVoiceAvailability();
+
   studioPromptForm.addEventListener('submit', (event) => {
     event.preventDefault();
     const prompt = studioPromptInput.value.trim();

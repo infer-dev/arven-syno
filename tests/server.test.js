@@ -77,6 +77,60 @@ test('GEMINI_MODEL is gemini-3.5-flash-lite and ELEVENLABS_MODEL_ID is eleven_fl
   assert.equal(vercelHandler, handler);
 });
 
+test('GET /api/health reports voice configuration without exposing voice IDs', async () => {
+  const server = createServer({
+    env: {
+      GEMINI_API_KEY: 'test-gemini-key',
+      ELEVENLABS_API_KEY: 'test-elevenlabs-key',
+      ELEVENLABS_VOICE_PRO: 'private-pro-id',
+      ELEVENLABS_VOICE_ANANYA: '',
+    },
+  });
+  const response = await invokeServer(server, { method: 'GET', url: '/api/health' });
+  const body = response.json();
+  assert.equal(response.status, 200);
+  assert.equal(body.geminiConfigured, true);
+  assert.equal(body.elevenLabsConfigured, true);
+  assert.deepEqual(body.voices.map(({ key, configured }) => [key, configured]), [
+    ['pro', true],
+    ['tara', false],
+    ['kabir', false],
+    ['ananya', false],
+  ]);
+  assert.doesNotMatch(response.text(), /private-pro-id/);
+});
+
+test('legal policy routes remain explicit static HTML pages', async () => {
+  const server = createServer();
+  for (const [url, expectedTitle] of [
+    ['/terms', /Terms &amp; Conditions/],
+    ['/privacy', /Privacy Policy/],
+    ['/plans-policy', /Plans &amp; Billing Policy/],
+  ]) {
+    const response = await invokeServer(server, { method: 'GET', url });
+    assert.equal(response.status, 200);
+    assert.match(response.headers['Content-Type'], /text\/html/);
+    assert.match(response.text(), expectedTitle);
+  }
+});
+
+test('SYNO chat returns a clear error when Gemini is not configured', async () => {
+  await assert.rejects(
+    processChatTurn({ message: 'Describe my business' }, { env: {} }),
+    /Gemini is not configured.*GEMINI_API_KEY/
+  );
+});
+
+test('TTS reports a missing voice ID for the requested ElevenLabs voice', async () => {
+  await assert.rejects(
+    synthesizeSpeech(
+      { text: 'Hello', voiceKey: 'ananya' },
+      { env: { ELEVENLABS_API_KEY: 'test-key' }, fetchImpl: async () => { throw new Error('must not fetch'); } }
+    ),
+    /ElevenLabs voice ID is not configured for SYNO Ananya/
+  );
+});
+
 test('GET /admin serves a no-store protected terminal page', async () => {
   const server = createServer();
   const response = await invokeServer(server, { method: 'GET', url: '/admin' });

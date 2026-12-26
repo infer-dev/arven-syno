@@ -163,7 +163,8 @@ function createRequestHandler(options = {}) {
     const pathname = url.pathname;
 
     if (req.method === 'GET' && pathname === '/api/health') {
-      const voices = getVoiceRegistry();
+      const env = options.env || process.env;
+      const voices = getVoiceRegistry(env);
       sendJson(res, 200, {
         ok: true,
         brand: 'A.R.V.E.N',
@@ -171,10 +172,10 @@ function createRequestHandler(options = {}) {
         model: GEMINI_MODEL,
         ttsModel: ELEVENLABS_MODEL_ID,
         geminiConfigured: Boolean(
-          (process.env.GEMINI_API_KEY || process.env.GEMINI || '').trim()
+          (env.GEMINI_API_KEY || env.GEMINI || '').trim()
         ),
         elevenLabsConfigured: Boolean(
-          (process.env.ELEVENLABS_API_KEY || process.env.ELEVENLAB || '').trim()
+          (env.ELEVENLABS_API_KEY || env.ELEVENLAB || '').trim()
         ),
         voices: Object.values(voices).map((v) => ({
           key: v.key,
@@ -340,7 +341,7 @@ function createRequestHandler(options = {}) {
             text: body.text,
             voiceKey: body.voiceKey,
           },
-          options
+          { ...options, env: options.env || process.env }
         );
 
         res.writeHead(200, {
