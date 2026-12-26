@@ -7852,3 +7852,283 @@ body[data-route="shop"] .landing-footer {
 }
 
 .auth-policy-bar{display:flex;justify-content:center;gap:8px 18px;flex-wrap:wrap;margin:12px 0 16px;padding:11px 12px;border:1px solid rgba(240,196,119,.22);border-radius:12px;background:rgba(240,196,119,.06);font-size:.76rem;line-height:1.4}.auth-policy-bar a,.auth-consent a{color:#f0c477;text-underline-offset:2px}.auth-consent{display:flex;align-items:flex-start;gap:10px;font-size:.78rem;line-height:1.5;color:var(--text-secondary)}.auth-consent input{margin:3px 0 0;accent-color:#dba24a;flex:0 0 auto}.oauth-coming-soon{margin-left:auto;padding:3px 7px;border:1px solid rgba(230,190,120,.35);border-radius:999px;color:#dfc18e;font-size:.65rem;white-space:nowrap}.social-auth-btn:disabled{opacity:.64;cursor:not-allowed}.automation-phase-note{margin:0;color:var(--text-secondary);font-size:.82rem}
+
+@media (min-width: 360px) and (max-width: 430px) {
+  html,
+  body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body {
+    min-width: 0;
+  }
+
+  .container,
+  .landing-container,
+  .workspace-main,
+  .page-shell {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body[data-route="home"] .landing-nav-inner {
+    min-height: 56px;
+    height: auto;
+    gap: 8px;
+    padding-inline: 12px;
+  }
+
+  body[data-route="home"] .landing-brand {
+    flex: 1 1 auto;
+    gap: 6px;
+    min-width: 0;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+  }
+
+  body[data-route="home"] .landing-nav-actions {
+    flex: 0 0 auto;
+    gap: 5px;
+  }
+
+  body[data-route="home"] .landing-nav-pill {
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 9px;
+    font-size: 0.74rem;
+  }
+
+  body[data-route="home"] .landing-menu-toggle {
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+  }
+
+  body[data-route="home"] .landing-mobile-menu {
+    padding: 8px 14px 14px;
+  }
+
+  body[data-route="home"] .landing-mobile-menu a {
+    min-height: 48px;
+  }
+
+  #authModal {
+    height: 100dvh;
+    min-height: 0;
+    align-items: flex-start;
+    overflow-y: auto;
+    padding: 8px;
+  }
+
+  #authModal.is-entry:not([hidden]) {
+    padding: 8px;
+  }
+
+  #authModal .auth-card {
+    width: 100%;
+    max-width: 520px;
+    max-height: calc(100dvh - 16px);
+    margin: auto;
+    padding: 16px;
+    border-radius: 14px;
+  }
+
+  #authModal .modal-header {
+    gap: 8px;
+  }
+
+  #authModal .modal-title {
+    max-width: 250px;
+    font-size: 1.2rem;
+    overflow-wrap: anywhere;
+  }
+
+  #authModal .auth-policy-bar {
+    gap: 6px 12px;
+    padding: 9px;
+  }
+
+  #authModal .auth-policy-bar a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding-inline: 4px;
+  }
+
+  #authModal input,
+  #authModal button,
+  #authModal .social-auth-btn,
+  #authModal .magic-link-row .tier-btn {
+    min-height: 44px;
+    max-width: 100%;
+  }
+
+  #authModal .magic-link-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #authModal .magic-link-row input,
+  #authModal .magic-link-row .tier-btn {
+    width: 100%;
+    min-width: 0;
+  }
+
+  body[data-route="synoai"] .syno-studio-container,
+  body[data-route="synoai"] .studio-console,
+  body[data-route="synoai"] .studio-prompt-form,
+  body[data-route="synoai"] .output-card-stage {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body[data-route="synoai"] .syno-studio-section {
+    min-height: 0;
+    min-height: 100dvh;
+    padding: 72px 0 40px;
+  }
+
+  body[data-route="synoai"] .syno-studio-topline {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  body[data-route="synoai"] .studio-voice-picker {
+    width: 100%;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  body[data-route="synoai"] .studio-voice-picker .voice-select {
+    flex: 1 1 auto;
+    width: min(220px, 68%);
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    transform: none;
+  }
+
+  body[data-route="synoai"] .studio-console {
+    padding: 14px;
+    border-radius: 16px;
+  }
+
+  body[data-route="synoai"] .studio-console-top {
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 6px;
+    font-size: 0.66rem;
+    letter-spacing: 0.08em;
+  }
+
+  body[data-route="synoai"] .studio-prompt-form {
+    gap: 10px;
+    padding: 10px;
+  }
+
+  body[data-route="synoai"] .studio-prompt-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 72px;
+    font-size: 16px;
+  }
+
+  body[data-route="synoai"] .studio-composer-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  body[data-route="synoai"] .studio-input-hint {
+    width: 100%;
+    max-width: none;
+  }
+
+  body[data-route="synoai"] .studio-action-group {
+    width: 100%;
+    justify-content: stretch;
+    gap: 8px;
+  }
+
+  body[data-route="synoai"] .studio-icon-btn,
+  body[data-route="synoai"] .studio-send-btn {
+    min-height: 44px;
+  }
+
+  body[data-route="synoai"] .studio-send-btn {
+    flex: 1 1 auto;
+  }
+
+  body[data-route="synoai"] .studio-starter-row {
+    gap: 8px;
+  }
+
+  body[data-route="synoai"] .studio-starter-chip {
+    min-height: 44px;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+  }
+
+  body[data-route="analytics"] .analytics-container {
+    padding-inline: 16px;
+  }
+
+  body[data-route="analytics"] .analytics-header,
+  body[data-route="analytics"] .analytics-panel-header {
+    min-width: 0;
+    gap: 10px;
+  }
+
+  body[data-route="analytics"] .analytics-header .section-title {
+    overflow-wrap: anywhere;
+  }
+
+  body[data-route="analytics"] .analytics-mode-badge {
+    display: inline-flex;
+    max-width: 100%;
+    min-height: 44px;
+    align-items: center;
+    white-space: normal;
+  }
+
+  body[data-route="analytics"] .analytics-kpi-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body[data-route="analytics"] .analytics-kpi {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  body[data-route="analytics"] .analytics-kpi-label,
+  body[data-route="analytics"] .analytics-kpi-foot,
+  body[data-route="analytics"] .analytics-kpi-value {
+    overflow-wrap: anywhere;
+  }
+
+  body[data-route="analytics"] .analytics-panel {
+    min-width: 0;
+    padding: 12px;
+  }
+
+  body[data-route="analytics"] .analytics-toolbar {
+    flex-wrap: wrap;
+  }
+
+  body[data-route="analytics"] .analytics-toolbar button,
+  body[data-route="analytics"] .analytics-search input,
+  body[data-route="analytics"] .analytics-table th button {
+    min-height: 44px;
+  }
+
+  .studio-prompt-form textarea,
+  #authModal input,
+  .analytics-search input {
+    font-size: 16px;
+  }
+}
