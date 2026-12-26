@@ -6,9 +6,9 @@
   --bg-elevated: #1C2027;
   --border-zinc: rgba(255, 255, 255, 0.07);
   --border-zinc-strong: rgba(229, 154, 43, 0.14);
-  --text-primary: #F4F4F5;
-  --text-secondary: #A1A1AA;
-  --text-muted: #71717A;
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
   --accent: #E9A85A;
   --accent-rgb: 233, 168, 90;
   --glass-opacity: 0.72;
@@ -205,7 +205,7 @@ a {
 
 .container {
   width: 100%;
-  max-width: 1040px;
+  max-width: 1152px;
   margin: 0 auto;
   padding: 0 24px;
 }
@@ -8191,5 +8191,208 @@ body[data-route="shop"] .landing-footer {
   #authModal input,
   .analytics-search input {
     font-size: 16px;
+  }
+}
+
+/* Contrast, spacing, and motion polish */
+body[data-route="synoai"],
+body[data-route="analytics"],
+body[data-route="shop"] {
+  --text-primary: #0f172a;
+  --text-secondary: #334155;
+  --text-muted: #475569;
+  overflow-x: clip;
+}
+
+body[data-route="synoai"] .syno-studio-section,
+body[data-route="analytics"] .analytics-section,
+body[data-route="shop"] .pricing-section,
+body[data-route="shop"] .hardware-section {
+  color: #0f172a;
+}
+
+body[data-route="shop"] .billing-toggle {
+  border-color: rgba(15, 23, 42, 0.14);
+  background: #ffffff;
+}
+
+body[data-route="shop"] .billing-tab {
+  color: #334155;
+}
+
+body[data-route="shop"] .billing-tab.is-active {
+  color: #ffffff;
+}
+
+body[data-route="shop"] .billing-active-indicator,
+body[data-route="shop"] .tier-btn.is-primary,
+body[data-route="shop"] .submit-btn {
+  background: #0f172a;
+  border-color: #0f172a;
+  color: #f8fafc;
+}
+
+body[data-route="shop"] .modal-card,
+body[data-route="synoai"] .modal-card,
+body[data-route="analytics"] .modal-card {
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  color: #f8fafc;
+}
+
+body[data-route="synoai"] .glass-surface,
+body[data-route="synoai"] .glass-card,
+body[data-route="analytics"] .glass-surface,
+body[data-route="analytics"] .glass-card,
+body[data-route="shop"] .glass-surface,
+body[data-route="shop"] .glass-card,
+body[data-route="shop"] .pricing-card,
+body[data-route="shop"] .active-plan-card,
+body[data-route="shop"] .hardware-card {
+  color: #0f172a;
+}
+
+body[data-route="synoai"] .glass-card :is(h1, h2, h3, h4, strong, label),
+body[data-route="analytics"] .glass-card :is(h1, h2, h3, h4, strong, label),
+body[data-route="shop"] .glass-card :is(h1, h2, h3, h4, strong, label),
+body[data-route="shop"] .pricing-card :is(h1, h2, h3, h4, strong),
+body[data-route="shop"] .active-plan-card :is(h1, h2, h3, h4, strong) {
+  color: #0f172a;
+}
+
+body[data-route="synoai"] .glass-card :is(p, small, .meta-tag, .studio-input-hint),
+body[data-route="analytics"] .glass-card :is(p, small, .meta-tag),
+body[data-route="shop"] .glass-card :is(p, small, .meta-tag),
+body[data-route="shop"] .pricing-card :is(p, small, .tier-kicker, .price-period, .tier-features li),
+body[data-route="shop"] .active-plan-card :is(p, small, .meta-tag) {
+  color: #334155;
+}
+
+.pricing-section,
+.analytics-section,
+.syno-studio-section {
+  min-width: 0;
+}
+
+.pricing-grid,
+.analytics-kpi-grid,
+.analytics-panel-grid,
+.plans-hardware-grid {
+  gap: 16px;
+}
+
+.pricing-card,
+.analytics-panel,
+.analytics-kpi,
+.studio-console,
+.modal-card {
+  padding: 20px;
+}
+
+.modal-backdrop {
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  animation: modalBackdropIn 180ms ease-out both;
+}
+
+.modal-card {
+  animation: modalCardIn 220ms cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+@keyframes modalBackdropIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes modalCardIn {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.pricing-card,
+.glass-card,
+.tier-btn,
+.submit-btn,
+.icon-btn,
+.billing-tab,
+.admin-filter-active-indicator {
+  transition-property: transform, box-shadow, border-color, background-color, color, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pricing-card:hover,
+  .glass-card:hover {
+    transform: translateY(-2px);
+  }
+}
+
+@media (min-width: 640px) {
+  .pricing-grid,
+  .analytics-kpi-grid,
+  .analytics-panel-grid,
+  .plans-hardware-grid {
+    gap: 24px;
+  }
+
+  .pricing-card,
+  .analytics-panel,
+  .analytics-kpi,
+  .studio-console,
+  .modal-card {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 639px) {
+  .container,
+  .landing-container {
+    width: 100%;
+    padding-inline: 20px;
+  }
+
+  .pricing-grid,
+  .analytics-kpi-grid,
+  .analytics-panel-grid,
+  .plans-hardware-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .modal-backdrop {
+    align-items: start;
+    padding: 16px;
+  }
+
+  .modal-card {
+    max-width: 100%;
+    padding: 20px;
+  }
+
+  .pricing-card,
+  .analytics-panel,
+  .analytics-kpi,
+  .studio-console {
+    min-width: 0;
+    padding: 20px;
+  }
+
+  .pricing-card :is(h1, h2, h3, p, li),
+  .analytics-panel :is(h1, h2, h3, p),
+  .modal-card :is(h1, h2, h3, p, strong) {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }
