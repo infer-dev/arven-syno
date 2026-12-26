@@ -146,6 +146,20 @@ test('TTS reports a missing voice ID for the requested ElevenLabs voice', async 
   );
 });
 
+test('POST /api/speak returns a clear JSON error when the ElevenLabs key is missing', async () => {
+  const server = createServer({ env: {} });
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/speak',
+    headers: { 'content-type': 'application/json' },
+    body: { text: 'Hello', voiceKey: 'pro' },
+  });
+  const body = response.json();
+  assert.equal(response.status, 500);
+  assert.equal(body.ok, false);
+  assert.match(body.error, /ELEVENLABS_API_KEY/);
+});
+
 test('GET /admin serves a no-store protected terminal page', async () => {
   const server = createServer();
   const response = await invokeServer(server, { method: 'GET', url: '/admin' });

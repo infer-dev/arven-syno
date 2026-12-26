@@ -517,6 +517,9 @@
   let currentAudioEl = null;
   let currentAudioUrl = null;
   let speakAbortController = null;
+  let primedAudioEl = null;
+  let silentAudioUrl = null;
+  let audioUnlockPromise = null;
 
   // Brave-compatible MediaRecorder state
   let isRecordingSingle = false;
@@ -594,6 +597,7 @@
       try {
         currentAudioEl.pause();
         currentAudioEl.src = '';
+        currentAudioEl.load();
       } catch {
         // ignore
       }
@@ -606,6 +610,62 @@
     isSpeaking = false;
     waveBars.classList.remove('is-speaking');
     studioOrbWrap.classList.remove('is-speaking');
+  }
+
+  function getSilentAudioUrl() {
+    if (silentAudioUrl) return silentAudioUrl;
+    const sampleRate = 8000;
+    const dataLength = 800;
+    const bytes = new Uint8Array(44 + dataLength);
+    const view = new DataView(bytes.buffer);
+    const writeAscii = (offset, value) => {
+      for (let index = 0; index < value.length; index += 1) {
+        bytes[offset + index] = value.charCodeAt(index);
+      }
+    };
+    writeAscii(0, 'RIFF');
+    view.setUint32(4, 36 + dataLength, true);
+    writeAscii(8, 'WAVEfmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true);
+    view.setUint16(22, 1, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, sampleRate, true);
+    view.setUint16(32, 1, true);
+    view.setUint16(34, 8, true);
+    writeAscii(36, 'data');
+    view.setUint32(40, dataLength, true);
+    bytes.fill(128, 44);
+    silentAudioUrl = URL.createObjectURL(new Blob([bytes], { type: 'audio/wav' }));
+    return silentAudioUrl;
+  }
+
+  function primeAudioPlaybackFromGesture() {
+    if (!voiceRepliesEnabled || typeof window.Audio !== 'function') return;
+    try {
+      if (!primedAudioEl) primedAudioEl = new Audio();
+      primedAudioEl.pause();
+      primedAudioEl.src = getSilentAudioUrl();
+      primedAudioEl.volume = 0;
+      const playResult = primedAudioEl.play();
+      if (!playResult || typeof playResult.then !== 'function') {
+        primedAudioEl.pause();
+        primedAudioEl.volume = 1;
+        audioUnlockPromise = Promise.resolve();
+        return;
+      }
+      audioUnlockPromise = playResult
+        .then(() => {
+          primedAudioEl.pause();
+          primedAudioEl.currentTime = 0;
+          primedAudioEl.volume = 1;
+        })
+        .catch(() => {
+          primedAudioEl.volume = 1;
+        });
+    } catch {
+      audioUnlockPromise = null;
+    }
   }
 
   // ElevenLabs /api/speak playback
@@ -624,6 +684,15 @@
 
     const controller = new AbortController();
     speakAbortController = controller;
+    let playbackErrorNotified = false;
+    const reportPlaybackError = (message) => {
+      if (playbackErrorNotified) return;
+      playbackErrorNotified = true;
+      const detail = message || 'This browser could not play the audio.';
+      studioActivityLabel.textContent = 'Voice playback failed';
+      speechSupportNote.textContent = `Voice playback failed: ${detail}`;
+      showAppToast(`Voice playback failed: ${detail}`, '', 'warning');
+    };
 
     try {
       waveBars.classList.add('is-speaking');
@@ -651,10 +720,13 @@
 
       const audioBlob = await res.blob();
       if (controller.signal.aborted) return;
+      if (audioUnlockPromise) await audioUnlockPromise;
 
       const objectUrl = URL.createObjectURL(audioBlob);
       currentAudioUrl = objectUrl;
-      const audio = new Audio(objectUrl);
+      const audio = primedAudioEl || new Audio();
+      audio.volume = 1;
+      audio.src = objectUrl;
       currentAudioEl = audio;
       let playbackCounted = false;
 
@@ -681,7 +753,10 @@
       };
 
       audio.onended = finish;
-      audio.onerror = finish;
+      audio.onerror = () => {
+        finish();
+        reportPlaybackError('The audio response could not be decoded or played.');
+      };
 
       await audio.play();
     } catch (err) {
@@ -689,8 +764,7 @@
       isSpeaking = false;
       waveBars.classList.remove('is-speaking');
       studioOrbWrap.classList.remove('is-speaking');
-      studioActivityLabel.textContent = 'Ready to listen';
-      speechSupportNote.textContent = `Voice playback note: ${err.message}`;
+      reportPlaybackError(err && err.message);
     }
   }
 
@@ -836,6 +910,7 @@
         statusBtn.setAttribute('aria-pressed', String(nextActive));
         statusText.textContent = nextActive ? 'ACTIVE' : 'PAUSED';
         data.status = nextActive ? 'ACTIVE' : 'PAUSED';
+        primeAudioPlaybackFromGesture();
         speakWithElevenLabs(
           nextActive ? `${data.cardTitle} is now active.` : `${data.cardTitle} has been paused.`
         );
@@ -901,6 +976,7 @@
     if (fixBtn && fixResultBanner) {
       fixBtn.addEventListener('click', () => {
         if (fixBtn.classList.contains('is-fixed')) return;
+        primeAudioPlaybackFromGesture();
         fixBtn.disabled = true;
         fixBtn.textContent = 'Sending Follow-Ups...';
 
@@ -1509,6 +1585,7 @@
   // Send text or recorded audio to /api/chat
   async function submitToChat({ message = '', audioBlob = null, silent = false } = {}) {
     if (!requireLiveAccess('live AI prompts and voice tests')) return;
+    if (!silent) primeAudioPlaybackFromGesture();
     const cleanText = String(message || '').trim();
     if (!cleanText && !audioBlob) return;
     if (isSubmitting) return;
@@ -1695,6 +1772,7 @@
       stopHandsFreeMode();
     }
 
+    primeAudioPlaybackFromGesture();
     stopAudioPlayback();
     speechSupportNote.textContent = '';
 
@@ -1781,6 +1859,7 @@
       return;
     }
 
+    primeAudioPlaybackFromGesture();
     if (isRecordingSingle) {
       stopSingleRecording();
     }
@@ -2146,6 +2225,7 @@
 
   replaySpeechBtn.addEventListener('click', () => {
     if (!requireLiveAccess('live voice playback')) return;
+    primeAudioPlaybackFromGesture();
     speakWithElevenLabs(currentSpokenText);
   });
 
