@@ -223,42 +223,45 @@
     setAuthActionLoading('');
   });
 
-  function runHeroPreview(prompt) {
+  async function runHeroPreview(prompt) {
     const cleanPrompt = String(prompt || '').trim();
     if (!cleanPrompt) {
       heroPreviewInput.focus();
       return;
     }
 
-    if (heroPreviewTimer) window.clearTimeout(heroPreviewTimer);
     heroPreviewOutput.classList.remove('is-ready');
     heroPreviewOutput.classList.add('is-processing');
-    heroPreviewStatus.textContent = 'Understanding...';
-    heroPreviewOutput.querySelector('p').textContent =
-      `Reading "${cleanPrompt}" and choosing the clearest action...`;
+    heroPreviewStatus.textContent = 'Connecting to SYNO AI...';
+    heroPreviewOutput.querySelector('p').textContent = 'Sending your question to Gemini...';
 
-    heroPreviewTimer = window.setTimeout(() => {
-      const lowerPrompt = cleanPrompt.toLowerCase();
-      let preview;
-      if (lowerPrompt.includes('rahul')) {
-        preview =
-          'WhatsApp draft ready: “Rahul, just a quick reminder about your pending payment. Please let me know when you can settle it.”';
-      } else if (lowerPrompt.includes('cart')) {
-        preview =
-          'Cart follow-up ready: a polite reminder is prepared with the item, amount, and a direct checkout link.';
-      } else if (lowerPrompt.includes('gmail')) {
-        preview =
-          'Gmail draft ready: a concise follow-up with a clear subject line and one next action.';
-      } else {
-        preview =
-          `SYNO understood: "${cleanPrompt}". It can prepare a WhatsApp reply, hisab summary, or Gmail draft in one tap.`;
+    try {
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: cleanPrompt, history: [] }),
+      });
+      let result;
+      try {
+        result = await response.json();
+      } catch {
+        throw new Error(`SYNO returned an invalid response (${response.status}).`);
       }
-
+      if (!response.ok || !result.ok) {
+        throw new Error(result.error || `SYNO request failed (${response.status}).`);
+      }
       heroPreviewOutput.classList.remove('is-processing');
       heroPreviewOutput.classList.add('is-ready');
-      heroPreviewStatus.textContent = 'Preview ready';
-      heroPreviewOutput.querySelector('p').textContent = preview;
-    }, 550);
+      heroPreviewStatus.textContent = `${result.model || 'SYNO AI'} reply`;
+      heroPreviewOutput.querySelector('p').textContent =
+        result.reply || result.spokenSummary || 'SYNO returned an empty reply.';
+    } catch (error) {
+      heroPreviewOutput.classList.remove('is-processing');
+      heroPreviewOutput.classList.add('is-ready');
+      heroPreviewStatus.textContent = 'SYNO AI error';
+      heroPreviewOutput.querySelector('p').textContent =
+        error.message || 'Unable to reach the SYNO chat service.';
+    }
   }
 
   function formatPromptLimit(limit) {
@@ -508,7 +511,6 @@
   let abandonedCartAttempt = null;
   const abandonedCartCooldowns = new Map();
   let toastSequence = 0;
-  let heroPreviewTimer = null;
   let supabaseAuthClient = null;
 
   // Audio playback state

@@ -121,6 +121,21 @@ test('SYNO chat returns a clear error when Gemini is not configured', async () =
   );
 });
 
+test('POST /api/chat returns the Gemini configuration error as JSON', async () => {
+  const server = createServer({ env: {} });
+  const response = await invokeServer(server, {
+    method: 'POST',
+    url: '/api/chat',
+    body: { message: 'Tell me about my business.' },
+    headers: { 'content-type': 'application/json' },
+  });
+  const body = response.json();
+  assert.equal(response.status, 500);
+  assert.equal(body.ok, false);
+  assert.match(body.error, /Gemini is not configured/);
+  assert.match(body.error, /GEMINI_API_KEY/);
+});
+
 test('TTS reports a missing voice ID for the requested ElevenLabs voice', async () => {
   await assert.rejects(
     synthesizeSpeech(
