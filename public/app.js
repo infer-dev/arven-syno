@@ -366,10 +366,26 @@
   const signupShopInput = document.getElementById('signupShopInput');
   const signupPhoneInput = document.getElementById('signupPhoneInput');
   const signupPasswordInput = document.getElementById('signupPasswordInput');
+  const signupConsentInput = document.getElementById('signupConsentInput');
   const signupErrorMsg = document.getElementById('signupErrorMsg');
   const continueGuestBtn = document.getElementById('continueGuestBtn');
   const authGateNotice = document.getElementById('authGateNotice');
   const authIntro = document.getElementById('authIntro');
+  const socialAuthRoot = document.getElementById('motionSocialAuthRoot');
+  if (socialAuthRoot) {
+    const markOAuthUnavailable = () => {
+      socialAuthRoot.querySelectorAll('.social-auth-btn').forEach((button) => {
+        button.disabled = true;
+        const label = button.querySelector('span:not(.social-auth-mark)');
+        if (label && !label.textContent.includes('Coming soon')) {
+          label.textContent = `${label.textContent} · Coming soon`;
+        }
+        button.setAttribute('aria-label', `${button.textContent.trim()} — coming soon`);
+      });
+    };
+    new MutationObserver(markOAuthUnavailable).observe(socialAuthRoot, { childList: true, subtree: true });
+    markOAuthUnavailable();
+  }
   const analyticsShopOverview = document.getElementById('analyticsShopOverview');
   const analyticsModeBadge = document.getElementById('analyticsModeBadge');
   const analyticsDemoCta = document.getElementById('analyticsDemoCta');
@@ -2864,6 +2880,13 @@
   signupForm.addEventListener('submit', (e) => {
     e.preventDefault();
     signupErrorMsg.hidden = true;
+
+    if (!signupConsentInput || !signupConsentInput.checked) {
+      signupErrorMsg.textContent = 'Please agree to the Terms & Conditions and acknowledge the Privacy and Plans & Billing Policies before creating an account.';
+      signupErrorMsg.hidden = false;
+      signupConsentInput?.focus();
+      return;
+    }
 
     const nameRes = validatePersonOrShopName(signupNameInput.value, 'Owner / Full Name');
     if (!nameRes.valid) {

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>A.R.V.E.N — Powered by SYNO AI | Voice-First Business Manager</title>
+  <title>A.R.V.E.N — Powered by SYNO AI | Business Showcase</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -276,10 +276,9 @@
         <div class="landing-container hero-container">
           <div class="hero-header reveal-item is-visible">
             <p class="landing-eyebrow">A.R.V.E.N. · Powered by SYNO AI</p>
-            <h1 class="hero-title">Automation, made transparent.</h1>
+            <h1 class="hero-title">Your business, clearly understood.</h1>
             <p class="hero-subtitle">
-              Single-keyword triggers for WhatsApp, Gmail, and call workflows—built for founders, operators, and busy business owners. One keyword reveals the intent, prepares the action, and shows exact status with zero black-box surprises.
-            </p>
+              Discover your business, capture a useful brief, and work through questions with SYNO AI. Get clear on-screen drafts you can review and copy. External messaging and call automations are planned for Phase 2 and are not active.</p>
             <div id="motionHeroCtaRoot"></div>
             <div id="motionHeroPreviewRoot"></div>
           </div>
@@ -370,9 +369,9 @@
             </form>
             <div class="studio-starter-row" aria-label="Starter prompts">
               <span class="studio-starter-label">TRY A STARTER</span>
-              <button type="button" class="studio-starter-chip" data-studio-prompt="Aaj ka total hisaab aur pending payments batao">Aaj ka hisaab</button>
-              <button type="button" class="studio-starter-chip" data-studio-prompt="आज के ऑर्डर और बकाया भुगतान बताओ">आज के ऑर्डर</button>
-              <button type="button" class="studio-starter-chip" data-studio-prompt="Summarize today’s sales and suggest the next action">Sales summary</button>
+              <button type="button" class="studio-starter-chip" data-studio-prompt="Help me create a concise business brief. Ask me what you need to know about my business, customers, products, and goals.">Create a business brief</button>
+              <button type="button" class="studio-starter-chip" data-studio-prompt="Summarize this business brief into key facts, audience, needs, and next questions: [paste brief]">Summarize a brief</button>
+              <button type="button" class="studio-starter-chip" data-studio-prompt="Draft clear, friendly copy for my business based on this context. Give me a version I can review and copy: [describe what you need]">Draft business copy</button>
             </div>
             <label class="switch-control glass-surface studio-handsfree-control" for="handsFreeToggle">
               <input type="checkbox" id="handsFreeToggle" />
@@ -395,12 +394,13 @@
             <div class="automation-settings-header">
               <div>
                 <span class="section-eyebrow">PERSONALIZE YOUR WORKFLOW</span>
-                <h3 id="automationSettingsTitle">Automation &amp; Alerts</h3>
-                <p>Choose which account events can send a WhatsApp preview or email alert.</p>
+                <h3 id="automationSettingsTitle">External channels — Phase 2</h3>
+                <p>External messaging and call workflows are planned and are not active in this preview.</p>
               </div>
               <span id="alertPrefsStorageBadge" class="automation-storage-badge">LOCAL</span>
             </div>
-            <fieldset id="alertPrefsFields" class="automation-prefs-fields">
+            <p class="automation-phase-note">Phase 2 / Planned — Gmail and WhatsApp alerts are not active in this preview.</p>
+            <fieldset id="alertPrefsFields" class="automation-prefs-fields" disabled>
               <legend class="visually-hidden">Alert channels and event preferences</legend>
               <div class="automation-channel-grid">
                 <label class="automation-toggle" for="alertWhatsappToggle">
@@ -492,7 +492,7 @@
           <div class="analytics-header">
             <div>
               <span class="section-eyebrow">BUSINESS PULSE</span>
-              <h2 id="analyticsTitle" class="section-title">Analytics &amp; Dashboard</h2>
+              <h2 id="analyticsTitle" class="section-title">Business Brief &amp; Activity</h2>
               <p id="analyticsShopOverview" class="analytics-overview"></p>
             </div>
             <span id="analyticsModeBadge" class="analytics-mode-badge">SAMPLE DEMO DATA</span>
@@ -501,7 +501,7 @@
           <div id="analyticsDemoCta" class="analytics-demo-cta" hidden>
             <div>
               <strong>See your store’s real activity here</strong>
-              <p>Sample data is for preview only. Sign in or create an account to track your own AI and voice metrics.</p>
+              <p>Sample data is for preview only. Sign in or create an account to track your own SYNO Q&amp;A and brief activity.</p>
             </div>
             <button type="button" class="tier-btn is-primary" data-analytics-auth>Login / Sign Up</button>
           </div>
@@ -584,34 +584,33 @@
         <div class="landing-container">
           <div class="landing-section-head">
             <span class="landing-kicker">HOW IT WORKS</span>
-            <h2 class="landing-title">From one keyword to clear status.</h2>
+            <h2 class="landing-title">From business context to a useful brief.</h2>
             <p class="landing-lead">
-              No complex flow builders to maintain. SYNO AI translates a single spoken or typed keyword into an inspectable step.
+              Share what your business does, ask questions, and shape a brief or draft with SYNO AI, all inside A.R.V.E.N.
             </p>
           </div>
 
           <div class="landing-steps-grid">
             <article class="landing-step-card">
               <span class="landing-step-num">01</span>
-              <h3>Say or type one keyword</h3>
+              <h3>Introduce your business</h3>
               <p>
-                Open the SYNO AI Studio and speak in English, Hindi, or Hinglish—or type a brief keyword like a customer name, order check, or follow-up.
-              </p>
+                Describe your products, customers, goals, or current challenge by voice or text.</p>
             </article>
 
             <article class="landing-step-card">
               <span class="landing-step-num">02</span>
-              <h3>SYNO prepares the action</h3>
+              <h3>Ask questions and capture a brief</h3>
               <p>
-                Gemini interprets your intent and prepares a clear draft, calculation, or notification payload so you see what will happen before anything is sent.
+                SYNO helps you explore the business context, organize the brief, and draft useful copy on screen.
               </p>
             </article>
 
             <article class="landing-step-card">
               <span class="landing-step-num">03</span>
-              <h3>Track exact status in real time</h3>
+              <h3>Review and copy your draft</h3>
               <p>
-                Every action reports whether it executed live, saved locally, awaits admin approval, or belongs to a planned integration.
+                SYNO does not send messages or trigger external actions. You decide what to do with the copy outside the app.
               </p>
             </article>
           </div>
@@ -623,9 +622,9 @@
         <div class="landing-container">
           <div class="landing-section-head">
             <span class="landing-kicker">CORE CAPABILITIES</span>
-            <h2 id="capabilitiesTitle" class="landing-title">Every channel, labeled honestly.</h2>
+            <h2 id="capabilitiesTitle" class="landing-title">A focused workspace for business thinking.</h2>
             <p class="landing-lead">
-              See exactly what works today and what is still on the roadmap across WhatsApp, Gmail, Calling, and audit transparency.
+              Use SYNO in-app for business Q&amp;A, brief summaries, and copy drafting. External channel automations are Phase 2 / Planned.
             </p>
           </div>
 
@@ -635,9 +634,9 @@
                 <span class="landing-cap-channel">WhatsApp</span>
                 <span class="status-chip is-partial">Live alerts · Cloud API optional</span>
               </div>
-              <h3>Ready message links and account alerts</h3>
+              <h3>WhatsApp workflows are not active</h3>
               <p>
-                Generates pre-filled <code>wa.me</code> previews today and sends automated template alerts via the WhatsApp Cloud API when your credentials are configured. Full two-way inbox bots are planned.
+                WhatsApp sends and alerts are not active in this preview. Phase 2 / Planned.
               </p>
             </article>
 
@@ -646,9 +645,9 @@
                 <span class="landing-cap-channel">Gmail</span>
                 <span class="status-chip is-partial">Alert emails live · Inbox sync planned</span>
               </div>
-              <h3>Summary alerts today, inbox workflows next</h3>
+              <h3>Gmail workflows are not active</h3>
               <p>
-                Sends onboarding, checkout, and account alert emails via <code>nodemailer</code> when Gmail SMTP credentials are set. Automated inbox reading, labeling, and thread replies are planned / beta.
+                Gmail sends, inbox reading, and replies are not active in this preview. Phase 2 / Planned.
               </p>
             </article>
 
@@ -659,7 +658,7 @@
               </div>
               <h3>Browser voice now, telephony calling upcoming</h3>
               <p>
-                Today you can speak to SYNO through your browser mic (Brave, Chrome, and mobile) and hear replies in four studio voices. Missed-call interception and automated phone calling are not active yet.
+                Browser voice is an in-app way to talk with SYNO. Phone calls and missed-call workflows are not active. Phase 2 / Planned.
               </p>
             </article>
 
@@ -826,7 +825,7 @@
                 <li>Browser mic recording (<code>MediaRecorder</code>) in Brave &amp; Chrome</li>
                 <li>Four ElevenLabs voices (<code>eleven_flash_v2_5</code>)</li>
                 <li>Supabase Auth, plan tracking &amp; atomic prompt counting when configured</li>
-                <li>Gmail SMTP &amp; <code>wa.me</code> / optional Cloud API alerts via <code>/api/notify</code></li>
+                <li>On-screen copy drafting only; external sends are not active</li>
                 <li>Manual UPI checkout submission with admin UTR approval</li>
               </ul>
             </article>
@@ -837,7 +836,7 @@
               <ul>
                 <li>Hero keyword preview runs locally with sample responses</li>
                 <li>Guest Analytics displays clearly labeled sample demo data</li>
-                <li>Two-way Gmail inbox reading &amp; automated thread sending</li>
+                <li>Gmail, WhatsApp, call, and SMS automations — Phase 2 / Planned</li>
                 <li>Live telephony routing &amp; missed-call auto-interception</li>
                 <li>Physical SYNO hardware units (pre-launch waitlist only)</li>
               </ul>
@@ -891,14 +890,14 @@
             <details class="landing-faq-item">
               <summary>How is my privacy and account data handled?</summary>
               <p>
-                API keys for Gemini, ElevenLabs, Gmail, and Supabase remain strictly server-side. Alert preferences (WhatsApp and Email) are opt-in and synced via hashed account keys when Supabase is configured, or kept in your browser's local storage otherwise.
+                API keys for Gemini, ElevenLabs, Gmail, and Supabase remain strictly server-side. External alert preferences are disabled in this preview. SYNO drafts stay on screen and are not sent to external channels.
               </p>
             </details>
 
             <details class="landing-faq-item">
               <summary>Which automations are live today vs. upcoming?</summary>
               <p>
-                Live today: English, Hindi, and Hinglish voice/text AI chat, four ElevenLabs voices, account preference controls, Gmail summary emails, and WhatsApp <code>wa.me</code> / optional Cloud API notifications. Upcoming / planned: two-way Gmail inbox automation, live telephony missed-call interception, and physical counter hardware.
+                Live today: in-app SYNO business Q&amp;A, brief summaries, and on-screen copy drafting. Gmail, WhatsApp, call, and SMS automations are Phase 2 / Planned and are not active.
               </p>
             </details>
 
@@ -1096,7 +1095,7 @@
                   <input type="text" id="hwNameInput" placeholder="e.g. Rajesh Gupta" />
                 </label>
                 <label class="field-group">
-                  <span>10-Digit Mobile or Email</span>
+                  <span>Email or 10-Digit Mobile</span>
                   <input type="text" id="hwContactInput" placeholder="e.g. 9876543210 or name@shop.in" />
                 </label>
               </div>
@@ -1116,11 +1115,12 @@
       <div class="landing-container landing-footer-inner">
         <div class="landing-footer-brand">
           <strong>A.R.V.E.N.</strong>
-          <span>Powered by SYNO AI · Transparency-first automation</span>
+          <span>Powered by SYNO AI · Business discovery and in-app drafting</span>
         </div>
         <div class="landing-footer-links" aria-label="Footer quick links">
           <a href="/studio" data-route-link>SYNO AI Studio</a>
           <a href="/shop" data-route-link>Plan Store</a>
+          <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/plans-policy">Plans &amp; Billing</a>
           <a href="/analytics" data-route-link>Analytics</a>
           <a href="/#faq" data-route-link>Service terms overview</a>
           <a href="/#trust" data-route-link>Privacy overview</a>
@@ -1165,13 +1165,14 @@
       <!-- Login Form (Only rendered when Login tab is active) -->
       <form id="loginForm" class="modal-form" data-auth-panel="login" role="tabpanel" aria-labelledby="loginTab" novalidate>
         <label class="field-group">
-          <span>10-Digit Mobile or Email</span>
+          <span>Email or 10-Digit Mobile</span>
           <input type="text" id="loginIdentifierInput" placeholder="e.g. 9876543210 or owner@store.in" />
         </label>
         <label class="field-group">
           <span>Password</span>
           <input type="password" id="loginPasswordInput" placeholder="Minimum 6 characters" />
         </label>
+        <p class="auth-policy-note">By signing in, you acknowledge our <a href="/terms">Terms &amp; Conditions</a>, <a href="/privacy">Privacy Policy</a>, and <a href="/plans-policy">Plans &amp; Billing Policy</a>.</p>
         <p id="loginErrorMsg" class="field-error" role="alert" hidden></p>
         <button type="submit" class="submit-btn full-width">Sign In to ARVEN</button>
       </form>
@@ -1194,6 +1195,7 @@
           <span>Password</span>
           <input type="password" id="signupPasswordInput" placeholder="Minimum 6 characters" />
         </label>
+        <label class="auth-consent"><input type="checkbox" id="signupConsentInput" required><span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>, have read the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and understand the <a href="/plans-policy" target="_blank" rel="noopener">Plans &amp; Billing Policy</a>.</span></label>
         <p id="signupErrorMsg" class="field-error" role="alert" hidden></p>
         <button type="submit" class="submit-btn full-width">Create Shop Account</button>
       </form>

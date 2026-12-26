@@ -448,14 +448,14 @@ function SocialAuthButtons({ loading, onProvider, onMagicLink }) {
             type="button"
             key={provider}
             className={`social-auth-btn social-auth-${provider}`}
-            disabled={Boolean(loading)}
-            whileTap={{ scale: 0.97 }}
+            disabled
+            aria-label={`${label} — coming soon`}
             transition={spring}
             onClick={() => onProvider(provider)}
           >
             <span className="social-auth-mark" aria-hidden="true">{mark}</span>
-            <span>{loading === provider ? 'Redirecting...' : label}</span>
-            {loading === provider && <span className="auth-spinner" aria-hidden="true"></span>}
+            <span>{label}</span>
+            <small className="oauth-coming-soon">Coming soon</small>
           </motion.button>
         ))}
       </div>

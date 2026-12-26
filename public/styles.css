@@ -7850,3 +7850,5 @@ body[data-route="shop"] .landing-footer {
     padding-inline: 16px;
   }
 }
+
+.auth-policy-note{margin:0;color:var(--text-secondary);font-size:.76rem;line-height:1.55}.auth-policy-note a,.auth-consent a{color:#f0c477;text-underline-offset:2px}.auth-consent{display:flex;align-items:flex-start;gap:10px;font-size:.78rem;line-height:1.5;color:var(--text-secondary)}.auth-consent input{margin:3px 0 0;accent-color:#dba24a;flex:0 0 auto}.oauth-coming-soon{margin-left:auto;padding:3px 7px;border:1px solid rgba(230,190,120,.35);border-radius:999px;color:#dfc18e;font-size:.65rem;white-space:nowrap}.social-auth-btn:disabled{opacity:.64;cursor:not-allowed}.automation-phase-note{margin:0;color:var(--text-secondary);font-size:.82rem}
