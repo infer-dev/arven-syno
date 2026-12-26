@@ -47,6 +47,26 @@
     'Shop Pro': 'pro',
     'Business VIP': 'vip',
   };
+  const PLAN_ALIASES = {
+    starter: 'Starter / Solo',
+    solo: 'Starter / Solo',
+    pro: 'Shop Pro',
+    vip: 'Business VIP',
+    enterprise: 'Business VIP',
+    business: 'Business VIP',
+    'business-vip': 'Business VIP',
+  };
+  const PLAN_FEATURES = {
+    starter: ['100 prompts per billing cycle', 'English, Hindi & Hinglish voice and text', 'Four SYNO studio voices'],
+    pro: ['500 prompts per billing cycle', 'Voice alerts and preference controls', 'Priority onboarding review'],
+    vip: ['Unlimited prompts', 'Team and multi-counter plan tier', 'Onboarding setup support'],
+  };
+
+  function normalizePlanName(value) {
+    const input = String(value || '').trim();
+    if (PLAN_KEY_BY_NAME[input]) return input;
+    return PLAN_ALIASES[input.toLowerCase().replace(/\s+/g, '-')] || 'Shop Pro';
+  }
 
   const PLAN_RANK_BY_KEY = {
     starter: 1,
@@ -1992,6 +2012,7 @@
     analytics: '/analytics',
     shop: '/shop',
     cart: '/cart',
+    checkout: '/checkout',
   };
   const routeLinks = Array.from(document.querySelectorAll('a[data-route-link]'));
   let routeTransitionTimer = null;
@@ -2002,7 +2023,7 @@
 
   function renderRoute(pathname) {
     const route = getRouteForPath(pathname);
-    const viewRoute = route === 'studio' ? 'synoai' : route === 'cart' ? 'shop' : route;
+    const viewRoute = ['cart', 'checkout'].includes(route) ? 'shop' : route === 'studio' ? 'synoai' : route;
     const previousViewRoute = document.body.dataset.route;
     document.body.dataset.route = viewRoute;
     document.querySelectorAll('[data-page]').forEach((page) => {
@@ -2020,6 +2041,7 @@
       synoai: 'SYNO AI Studio — A.R.V.E.N',
       analytics: 'Analytics & Dashboard — A.R.V.E.N SYNO AI',
       shop: 'Pricing & Hardware Shop — A.R.V.E.N SYNO AI',
+      checkout: 'Checkout — A.R.V.E.N SYNO AI',
     };
     document.title = titles[route] || titles[viewRoute];
     if (previousViewRoute && previousViewRoute !== viewRoute) {
@@ -2811,6 +2833,13 @@
         utr: paymentUtrInput.value.trim(),
         email: currentSession?.email || '',
         billingCycle: orderRecord.billingCycle,
+        metadata: {
+          planName: orderRecord.plan,
+          planKey: PLAN_KEY_BY_NAME[orderRecord.plan] || 'pro',
+          billingCycle: orderRecord.billingCycle,
+          hardwareAddon: Boolean(orderRecord.hardwareAddon),
+          shopName: orderRecord.shopName,
+        },
       }),
     });
     const result = await response.json();
@@ -3106,18 +3135,32 @@
   shopPhoneInput.addEventListener('input', updateLivePhoneBadge);
 
   function updateCheckoutTotals() {
-    const planName = shopPlanSelect.value;
+    const planName = normalizePlanName(shopPlanSelect.value);
+    shopPlanSelect.value = planName;
     const planKey = PLAN_KEY_BY_NAME[planName] || 'pro';
     const cycle = checkoutBillingSelect.value || currentBilling;
     const pricing = (PRICING_TABLE[cycle] || PRICING_TABLE.monthly)[planKey];
     const addonCost = hardwareAddonToggle.checked ? 499 : 0;
     const total = pricing.numeric + addonCost;
 
+    const title = document.getElementById('modalTitle');
+    const featureList = document.getElementById('summaryPlanFeatures');
+    if (title) title.textContent = `${planName} Checkout`;
+    if (featureList) {
+      featureList.replaceChildren(...PLAN_FEATURES[planKey].map((feature) => {
+        const item = document.createElement('li');
+        item.textContent = feature;
+        return item;
+      }));
+    }
+
     summaryPlanLabel.textContent = `${planName} (${pricing.amount}${
       pricing.period === 'Lifetime' ? ' Lifetime' : pricing.period
     })`;
     summaryPromptLimit.textContent = formatPromptLimit(PLAN_PROMPT_LIMITS[planKey]);
     checkoutTotalAmount.textContent = `₹${total.toLocaleString('en-IN')}`;
+    const orderPlan = document.getElementById('checkoutOrderPlan');
+    if (orderPlan) orderPlan.textContent = `${planName} · ${pricing.amount}${pricing.period === 'Lifetime' ? ' Lifetime' : pricing.period}`;
   }
 
   function addPlanToCart(planName) {
@@ -3271,8 +3314,10 @@
 
   checkoutBillingSelect.addEventListener('change', updateCheckoutTotals);
   hardwareAddonToggle.addEventListener('change', updateCheckoutTotals);
+  shopPlanSelect.addEventListener('change', updateCheckoutTotals);
 
   function openOnboardingModal(preselectedPlan) {
+    preselectedPlan = preselectedPlan ? normalizePlanName(preselectedPlan) : '';
     if (!hasLiveAccess()) {
       pendingCheckoutOpen = true;
       pendingCheckoutPlan = preselectedPlan || 'Shop Pro';
@@ -3315,6 +3360,7 @@
     onboardingNotifyStatus.hidden = true;
     checkoutNotifyStatus.hidden = true;
     scheduleAbandonedCartReminder(preselectedPlan || shopPlanSelect.value);
+    updateCheckoutTotals();
     setTimeout(() => ownerNameInput.focus(), 50);
   }
 
@@ -3331,6 +3377,25 @@
     }
     onboardingModal.hidden = true;
   }
+
+  const plansHardwareModal = document.getElementById('plansHardwareModal');
+  const closePlansHardwareBtn = document.getElementById('closePlansHardwareBtn');
+  [document.getElementById('openPlansHardwareBtn'), document.getElementById('openPlansHardwareShopBtn')]
+    .filter(Boolean)
+    .forEach((button) => button.addEventListener('click', () => { plansHardwareModal.hidden = false; }));
+  closePlansHardwareBtn.addEventListener('click', () => { plansHardwareModal.hidden = true; });
+  plansHardwareModal.addEventListener('click', (event) => {
+    if (event.target === plansHardwareModal) plansHardwareModal.hidden = true;
+  });
+  plansHardwareModal.querySelectorAll('[data-modal-plan]').forEach((button) => {
+    button.addEventListener('click', () => {
+      const planName = normalizePlanName(button.dataset.modalPlan);
+      plansHardwareModal.hidden = true;
+      window.history.pushState({}, '', `/checkout?plan=${encodeURIComponent(button.dataset.modalPlan)}`);
+      renderRoute('/checkout');
+      openOnboardingModal(planName);
+    });
+  });
 
   whatsappOnboardingBtn.addEventListener('click', () => addPlanToCart('Shop Pro'));
   tierSelectButtons.forEach((btn) => {
@@ -3432,6 +3497,8 @@
         closeAuthModal();
       } else if (!onboardingModal.hidden) {
         closeOnboardingModal();
+      } else if (plansHardwareModal && !plansHardwareModal.hidden) {
+        plansHardwareModal.hidden = true;
       }
     }
   });
@@ -3489,7 +3556,7 @@
       phone: phoneCheck.normalized,
       category: shopCategorySelect.value,
       location: locCheck.value,
-      plan: shopPlanSelect.value,
+      plan: normalizePlanName(shopPlanSelect.value),
       voiceKey: onboardingVoiceSelect.value,
       voiceLabel: VOICE_LABELS[onboardingVoiceSelect.value] || 'SYNO Pro',
       language: onboardingLangSelect.value,
@@ -3539,17 +3606,10 @@
       billingCycle: pricing.label,
       hardwareAddon: hasAddon,
       totalInr: totalAmount,
+      status: 'pending',
       sessionMode: currentSession ? currentSession.mode : 'guest',
       createdAt: new Date().toISOString(),
     };
-
-    try {
-      const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-      existing.unshift(orderRecord);
-      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existing.slice(0, 20)));
-    } catch {
-      // ignore storage errors
-    }
 
     confirmedOrderId.textContent = orderId;
     confirmedOrderSummary.textContent = `${orderRecord.shopName} (${orderRecord.phone}) — ${orderRecord.plan} (${orderRecord.billingCycle})${
@@ -3557,34 +3617,45 @@
     } · Total ₹${totalAmount.toLocaleString('en-IN')}.`;
 
     confirmCheckoutBtn.disabled = true;
+    let purchaseSaved = false;
     try {
       const purchaseResult = await recordPurchase(orderRecord);
+      purchaseSaved = true;
+      try {
+        const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+        existing.unshift(orderRecord);
+        localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existing.slice(0, 20)));
+      } catch {
+        // The Supabase request remains the source of truth.
+      }
+      document.getElementById('checkoutResultBadge').textContent = 'PENDING VERIFICATION · PLAN NOT ACTIVE';
       const whatsapp = purchaseResult.whatsapp || {};
       if (purchaseResult.eventStorage?.ok === false) {
-        unlockedWhatsappLink.textContent = 'Payment saved · event sync warning';
+        unlockedWhatsappLink.textContent = 'Pending verification · plan not active yet';
         renderNotifyStatus(
           checkoutNotifyStatus,
           `Payment saved, but checkout event sync failed: ${purchaseResult.eventStorage.error}`
         );
       } else if (whatsapp.sent) {
-        unlockedWhatsappLink.textContent = 'Payment saved · WhatsApp alert sent';
+        unlockedWhatsappLink.textContent = 'Pending verification · plan not active yet';
         renderNotifyStatus(checkoutNotifyStatus, 'Payment saved pending approval. WhatsApp alert sent.');
       } else {
-        unlockedWhatsappLink.textContent = 'Payment saved · awaiting approval';
+        unlockedWhatsappLink.textContent = 'Pending verification · plan not active yet';
         renderNotifyStatus(
           checkoutNotifyStatus,
           `Payment saved pending approval. WhatsApp alert was not sent: ${whatsapp.reason || 'Configuration unavailable.'}`
         );
       }
     } catch (error) {
-      unlockedWhatsappLink.textContent = 'Purchase sync failed';
+      unlockedWhatsappLink.textContent = 'Could not save pending request';
+      document.getElementById('checkoutResultBadge').textContent = 'REQUEST NOT SAVED';
       renderNotifyStatus(
         checkoutNotifyStatus,
         `Purchase could not be saved: ${error.message || 'Backend unavailable.'}`
       );
     } finally {
       confirmCheckoutBtn.disabled = false;
-      setOnboardingStep(3);
+      if (purchaseSaved) setOnboardingStep(3);
     }
   });
 
@@ -3705,6 +3776,10 @@
     window.setTimeout(() => {
       bootSplash.hidden = true;
       document.body.classList.remove('is-booting');
+      if (window.location.pathname === '/checkout') {
+        openOnboardingModal(new URLSearchParams(window.location.search).get('plan') || 'pro');
+        return;
+      }
       if (!currentSession) {
         openAuthModal(
           'login',

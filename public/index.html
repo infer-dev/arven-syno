@@ -801,6 +801,7 @@
           <p class="landing-pricing-note">
             Payments are submitted manually via UPI and verified by an admin before plan activation.
             <a href="/shop" data-route-link>Open full Plan Store &amp; upcoming hardware →</a>
+            <button type="button" id="openPlansHardwareBtn" class="text-action-link">Compare plans &amp; hardware</button>
           </p>
         </div>
       </section>
@@ -920,6 +921,7 @@
             <p class="section-subtitle">
               Start free with 10 voice prompts. Select a plan below to complete verified onboarding &amp; checkout.
             </p>
+            <button type="button" id="openPlansHardwareShopBtn" class="tier-btn">Compare plans &amp; hardware</button>
 
             <!-- Billing Toggle -->
             <div id="motionBillingTabsRoot"></div>
@@ -1336,6 +1338,14 @@
               </select>
             </div>
           </div>
+          <div class="summary-row summary-row-features">
+            <span>Included with this tier</span>
+            <ul id="summaryPlanFeatures" class="checkout-feature-list"></ul>
+          </div>
+          <div class="summary-row">
+            <span>Order tier</span>
+            <strong id="checkoutOrderPlan">Shop Pro</strong>
+          </div>
           <div class="summary-row">
             <span>Owner &amp; Shop</span>
             <strong id="summaryOwnerShop">—</strong>
@@ -1406,7 +1416,7 @@
       <!-- STEP 3: Verified Order Confirmation & Unlocked WhatsApp Setup -->
       <div id="checkoutSuccessView" class="checkout-step-view" hidden>
         <div class="order-confirmed-box">
-          <span class="popular-badge">PAYMENT SUBMITTED · PENDING APPROVAL</span>
+          <span id="checkoutResultBadge" class="popular-badge">PENDING VERIFICATION · PLAN NOT ACTIVE</span>
           <div class="order-ref-row">
             <span>Order Reference ID</span>
             <strong id="confirmedOrderId" class="mono-text">ARV-SYNO-000000</strong>
@@ -1435,6 +1445,25 @@
         <button type="button" id="finishModalBtn" class="tier-btn" style="margin-top: 12px;">
           Done · Back to Voice Desk
         </button>
+      </div>
+    </div>
+  </div>
+
+  <div id="plansHardwareModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="plansHardwareTitle">
+    <div class="modal-card modal-card-wide glass-surface plans-hardware-card">
+      <div class="modal-header">
+        <div>
+          <span class="meta-tag">PLANS &amp; HARDWARE</span>
+          <h3 id="plansHardwareTitle" class="modal-title">Choose a plan</h3>
+          <p class="modal-subtitle">Current preview tiers. Plan activation follows payment and admin verification.</p>
+        </div>
+        <button type="button" id="closePlansHardwareBtn" class="icon-btn" aria-label="Close plans and hardware">×</button>
+      </div>
+      <div class="plans-hardware-grid">
+        <article class="plans-hardware-tier"><h4>Starter / Solo</h4><strong>₹99 / month</strong><p>100 prompts, multilingual voice and text, four SYNO voices.</p><button type="button" class="tier-btn" data-modal-plan="starter">Select Starter</button></article>
+        <article class="plans-hardware-tier is-featured"><h4>Shop Pro</h4><strong>₹499 / month</strong><p>500 prompts, voice preferences and priority onboarding review.</p><button type="button" class="submit-btn" data-modal-plan="pro">Select Pro</button></article>
+        <article class="plans-hardware-tier"><h4>Business VIP</h4><strong>₹1,499 / month</strong><p>Unlimited prompts and onboarding setup support.</p><button type="button" class="tier-btn" data-modal-plan="enterprise">Select Business VIP</button></article>
+        <article class="plans-hardware-tier hardware-incoming-card"><span class="status-chip is-planned">Hardware Incoming</span><h4>SYNO Counter Voice Puck</h4><p>Hardware is in preparation. Availability, pricing and fulfilment details are not confirmed.</p></article>
       </div>
     </div>
   </div>
