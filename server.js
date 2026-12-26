@@ -444,11 +444,17 @@ function createRequestHandler(options = {}) {
         sendJson(res, 201, { ok: true, ...result });
       } catch (err) {
         const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
-        const error = status === 503
-          ? 'Feedback storage is not configured yet. Your account is unaffected.'
-          : status >= 500
-            ? 'Feedback could not be sent right now. Please try again or skip.'
-            : err && err.message ? err.message : 'Unable to submit feedback.';
+        if (status === 503) {
+          sendJson(res, 200, {
+            ok: true,
+            stored: false,
+            message: 'Thanks for sharing your feedback. It was received, but feedback storage is not configured yet.',
+          });
+          return;
+        }
+        const error = status >= 500
+          ? 'Feedback could not be sent right now. Please try again or skip.'
+          : err && err.message ? err.message : 'Unable to submit feedback.';
         sendJson(res, status, { ok: false, error });
       }
       return;

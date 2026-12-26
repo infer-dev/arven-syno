@@ -187,10 +187,28 @@
 
     ['starter', 'pro', 'vip'].forEach((tier) => {
       const estimate = document.querySelector(`[data-price-converted-tier="${tier}"]`);
-      if (!estimate) return;
       const amount = PRICING_TABLE[currentBilling]?.[tier]?.numeric;
       const converted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(amount);
-      estimate.textContent = converted ? `≈ ${converted}` : '';
+      if (estimate) {
+        estimate.textContent = converted ? `≈ ${converted}` : '';
+        estimate.hidden = !converted;
+      }
+
+      const landingEstimate = document.querySelector(`[data-landing-price-converted="${tier}"]`);
+      if (landingEstimate) {
+        const landingConverted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(amount);
+        landingEstimate.textContent = landingConverted ? `≈ ${landingConverted}` : '';
+        landingEstimate.hidden = !landingConverted;
+      }
+    });
+
+    document.querySelectorAll('[data-comparison-price]').forEach((estimate) => {
+      const [tier, cycle] = String(estimate.dataset.comparisonPrice || '').split(':');
+      const amount = PRICING_TABLE[cycle]?.[tier]?.numeric;
+      const converted = displayCurrency === 'INR' || !Number.isFinite(amount)
+        ? ''
+        : formatDisplayCurrency(amount);
+      estimate.textContent = converted ? `(≈ ${converted})` : '';
       estimate.hidden = !converted;
     });
 

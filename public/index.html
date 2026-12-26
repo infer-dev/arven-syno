@@ -431,7 +431,7 @@
                 </label>
                 <label class="automation-field" for="alertEmailAddress">
                   <span>Gmail / Email address</span>
-                  <input id="alertEmailAddress" type="email" inputmode="email" autocomplete="email" placeholder="you@shop.in" />
+                  <input id="alertEmailAddress" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" />
                 </label>
               </div>
               <div class="automation-event-list" aria-label="Alert events">
@@ -701,7 +701,7 @@
               <div class="landing-plan-head">
                 <span class="landing-plan-tier">Starter / Solo</span>
                 <p class="landing-plan-price">
-                  <strong data-landing-price="starter">₹99</strong>
+                  <strong data-landing-price="starter">₹99</strong><small class="landing-price-converted" data-landing-price-converted="starter" hidden></small>
                   <span data-landing-period="starter">/mo</span>
                 </p>
                 <p class="landing-plan-desc">For solo shop owners and freelancers beginning with voice prompts.</p>
@@ -721,7 +721,7 @@
                   <span class="landing-popular-pill">Most Popular</span>
                 </div>
                 <p class="landing-plan-price">
-                  <strong data-landing-price="pro">₹499</strong>
+                  <strong data-landing-price="pro">₹499</strong><small class="landing-price-converted" data-landing-price-converted="pro" hidden></small>
                   <span data-landing-period="pro">/mo</span>
                 </p>
                 <p class="landing-plan-desc">For busy retail counters, clinics, coaching desks, and operators.</p>
@@ -738,7 +738,7 @@
               <div class="landing-plan-head">
                 <span class="landing-plan-tier">Business VIP</span>
                 <p class="landing-plan-price">
-                  <strong data-landing-price="vip">₹1,499</strong>
+                  <strong data-landing-price="vip">₹1,499</strong><small class="landing-price-converted" data-landing-price-converted="vip" hidden></small>
                   <span data-landing-period="vip">/mo</span>
                 </p>
                 <p class="landing-plan-desc">For multi-counter teams, wholesalers, and active founders.</p>
@@ -776,25 +776,25 @@
                 </tr>
                 <tr>
                   <th scope="row">Starter / Solo</th>
-                  <td>₹99/mo</td>
-                  <td>₹899/yr</td>
-                  <td>₹1,499</td>
+                  <td>₹99/mo <small data-comparison-price="starter:monthly" hidden></small></td>
+                  <td>₹899/yr <small data-comparison-price="starter:yearly" hidden></small></td>
+                  <td>₹1,499 <small data-comparison-price="starter:lifetime" hidden></small></td>
                   <td>100 prompts</td>
                   <td>Cycle or Lifetime</td>
                 </tr>
                 <tr>
                   <th scope="row">Shop Pro</th>
-                  <td>₹499/mo</td>
-                  <td>₹4,499/yr</td>
-                  <td>₹7,999</td>
+                  <td>₹499/mo <small data-comparison-price="pro:monthly" hidden></small></td>
+                  <td>₹4,499/yr <small data-comparison-price="pro:yearly" hidden></small></td>
+                  <td>₹7,999 <small data-comparison-price="pro:lifetime" hidden></small></td>
                   <td>500 prompts</td>
                   <td>Cycle or Lifetime</td>
                 </tr>
                 <tr>
                   <th scope="row">Business VIP</th>
-                  <td>₹1,499/mo</td>
-                  <td>₹13,499/yr</td>
-                  <td>₹24,999</td>
+                  <td>₹1,499/mo <small data-comparison-price="vip:monthly" hidden></small></td>
+                  <td>₹13,499/yr <small data-comparison-price="vip:yearly" hidden></small></td>
+                  <td>₹24,999 <small data-comparison-price="vip:lifetime" hidden></small></td>
                   <td>Unlimited</td>
                   <td>Cycle or Lifetime</td>
                 </tr>

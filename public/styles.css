@@ -8519,6 +8519,10 @@ body.feedback-modal-open {
   max-width: 440px;
 }
 
+.feedback-card #signupFeedbackTitle {
+  color: #f8fafc;
+}
+
 .feedback-card .modal-title {
   margin-top: 10px;
 }
@@ -8611,4 +8615,54 @@ body.feedback-modal-open {
   .feedback-actions {
     grid-template-columns: minmax(0, 1fr);
   }
+}
+
+/* Keep modal form copy readable against the dark dialog surfaces. */
+.modal-backdrop .modal-card :is(.modal-title, .modal-subtitle, .field-group span, .locale-field, label, legend) {
+  color: #e2e8f0;
+}
+
+.modal-backdrop .modal-card :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  color: #f8fafc;
+  background-color: #0f172a;
+  border-color: #64748b;
+}
+
+.modal-backdrop .modal-card :is(input, textarea)::placeholder {
+  color: #cbd5e1;
+  opacity: 1;
+}
+
+#openPlansHardwareBtn {
+  padding: 6px 10px;
+  border: 1px solid #0f172a;
+  border-radius: 7px;
+  color: #0f172a;
+  background: #f8fafc;
+}
+
+#openPlansHardwareBtn:hover,
+#openPlansHardwareBtn:focus-visible {
+  border-color: #0f172a;
+  color: #0f172a;
+  background: #e2e8f0;
+}
+
+.landing-price-converted {
+  display: block;
+  margin-top: 3px;
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+.landing-price-converted[hidden],
+[data-comparison-price][hidden] {
+  display: none;
+}
+
+[data-comparison-price] {
+  color: #e2e8f0;
+  font-size: 0.78rem;
+  white-space: nowrap;
 }
