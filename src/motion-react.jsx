@@ -139,8 +139,8 @@ function BillingTabs({ activeBilling }) {
               transition={spring}
             />
           )}
-          {label}
-          {cycle === 'yearly' && <span className="save-badge">Save 25%</span>}
+          <span data-i18n={`billing.${cycle}`}>{label}</span>
+          {cycle === 'yearly' && <span className="save-badge" data-i18n="billing.save25">Save 25%</span>}
         </motion.button>
       ))}
     </div>
@@ -162,15 +162,16 @@ function PlanCard({ planKey, planName, kicker, popular, description, price, peri
       <div className="tilt-glare" aria-hidden="true"></div>
       <div className="pricing-card-top">
         <div className="tier-header-row">
-          <span className="tier-kicker">{kicker}</span>
-          {popular && <span className="popular-badge float-badge">Most Popular</span>}
+          <span className="tier-kicker" data-i18n={`plan.${planKey}.kicker`}>{kicker}</span>
+          {popular && <span className="popular-badge float-badge" data-i18n="pricing.popular">Most Popular</span>}
         </div>
-        <h3 className="tier-name">{planName}</h3>
-        <p className="tier-desc">{description}</p>
+        <h3 className="tier-name" data-i18n={`plan.${planKey}.name`}>{planName}</h3>
+        <p className="tier-desc" data-i18n={`plan.${planKey}.description`}>{description}</p>
         <div className="price-row">
           <span className="price-amount" data-price-tier={planKey}>{price}</span>
           <span className="price-period" data-period-tier={planKey}>{period}</span>
         </div>
+        <span className="price-converted" data-price-converted-tier={planKey} aria-live="polite"></span>
       </div>
       <ul className="tier-features">
         {features.map((feature) => <li key={feature}>{feature}</li>)}
@@ -179,6 +180,7 @@ function PlanCard({ planKey, planName, kicker, popular, description, price, peri
         type="button"
         className={`tier-btn${primary ? ' is-primary' : ''}`}
         data-select-plan={planName}
+        data-i18n={`plan.${planKey}.button`}
         whileTap={{ scale: 0.96 }}
         transition={spring}
       >

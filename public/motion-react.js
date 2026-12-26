@@ -37897,8 +37897,8 @@ var ArvenMotion = (() => {
                   transition: spring2
                 }
               ),
-              label,
-              cycle === "yearly" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "save-badge", children: "Save 25%" })
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "data-i18n": `billing.${cycle}`, children: label }),
+              cycle === "yearly" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "save-badge", "data-i18n": "billing.save25", children: "Save 25%" })
             ]
           },
           cycle
@@ -37920,15 +37920,16 @@ var ArvenMotion = (() => {
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "tilt-glare", "aria-hidden": "true" }),
               /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "pricing-card-top", children: [
                 /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "tier-header-row", children: [
-                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "tier-kicker", children: kicker }),
-                  popular && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "popular-badge float-badge", children: "Most Popular" })
+                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "tier-kicker", "data-i18n": `plan.${planKey}.kicker`, children: kicker }),
+                  popular && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "popular-badge float-badge", "data-i18n": "pricing.popular", children: "Most Popular" })
                 ] }),
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "tier-name", children: planName }),
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "tier-desc", children: description }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "tier-name", "data-i18n": `plan.${planKey}.name`, children: planName }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("p", { className: "tier-desc", "data-i18n": `plan.${planKey}.description`, children: description }),
                 /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "price-row", children: [
                   /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "price-amount", "data-price-tier": planKey, children: price }),
                   /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "price-period", "data-period-tier": planKey, children: period })
-                ] })
+                ] }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "price-converted", "data-price-converted-tier": planKey, "aria-live": "polite" })
               ] }),
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "tier-features", children: features.map((feature) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: feature }, feature)) }),
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
@@ -37937,6 +37938,7 @@ var ArvenMotion = (() => {
                   type: "button",
                   className: `tier-btn${primary ? " is-primary" : ""}`,
                   "data-select-plan": planName,
+                  "data-i18n": `plan.${planKey}.button`,
                   whileTap: { scale: 0.96 },
                   transition: spring2,
                   children: buttonLabel
@@ -38219,14 +38221,14 @@ var ArvenMotion = (() => {
             {
               type: "button",
               className: `social-auth-btn social-auth-${provider}`,
-              disabled: Boolean(loading),
-              whileTap: { scale: 0.97 },
+              disabled: true,
+              "aria-label": `${label} \u2014 coming soon`,
               transition: spring2,
               onClick: () => onProvider(provider),
               children: [
                 /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "social-auth-mark", "aria-hidden": "true", children: mark }),
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: loading === provider ? "Redirecting..." : label }),
-                loading === provider && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "auth-spinner", "aria-hidden": "true" })
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: label }),
+                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { className: "oauth-coming-soon", children: "Coming soon" })
               ]
             },
             provider

@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=20261225d" />
+  <link rel="stylesheet" href="/styles.css?v=20261226a" />
 </head>
 <body class="rail-expanded is-booting">
   <script>
@@ -223,20 +223,22 @@
         </a>
 
         <nav class="landing-nav-links" aria-label="Landing navigation">
-          <a href="/" data-route-link>Home</a>
-          <a href="/studio" data-route-link>Studio</a>
-          <a href="/analytics" data-route-link>Analytics</a>
-          <a href="/shop" data-route-link>Shop</a>
+          <a href="/" data-route-link data-i18n="nav.home">Home</a>
+          <a href="/studio" data-route-link data-i18n="nav.studio">Studio</a>
+          <a href="/analytics" data-route-link data-i18n="nav.analytics">Analytics</a>
+          <a href="/shop" data-route-link data-i18n="nav.shop">Shop</a>
         </nav>
 
         <div class="landing-nav-actions">
+          <label class="locale-control"><span class="sr-only">Language</span><select data-language-select aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option><option value="es">ES</option><option value="fr">FR</option><option value="ja">日本語</option></select></label>
+          <label class="locale-control currency-control"><span class="sr-only">Currency</span><select data-currency-select aria-label="Currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label>
           <button
             type="button"
             id="landingCartBtn"
             class="landing-nav-pill"
             aria-label="Open plan cart"
           >
-            <span>Cart</span>
+            <span data-i18n="nav.cart">Cart</span>
             <span id="landingCartBadge" class="landing-cart-badge" hidden>0</span>
           </button>
           <button
@@ -244,7 +246,7 @@
             id="landingAuthBtn"
             class="landing-nav-pill is-solid"
           >
-            Sign in
+            <span data-i18n="nav.signIn">Sign in</span>
           </button>
           <button
             type="button"
@@ -263,10 +265,10 @@
       </div>
 
       <nav id="landingMobileMenu" class="landing-mobile-menu" aria-label="Mobile landing navigation" hidden>
-        <a href="/" data-route-link data-landing-menu-link>Home</a>
-        <a href="/studio" data-route-link data-landing-menu-link>SYNO AI Studio</a>
-        <a href="/analytics" data-route-link data-landing-menu-link>Analytics</a>
-        <a href="/shop" data-route-link data-landing-menu-link>Plan Store &amp; Shop</a>
+        <a href="/" data-route-link data-landing-menu-link data-i18n="nav.home">Home</a>
+        <a href="/studio" data-route-link data-landing-menu-link data-i18n="nav.studio">SYNO AI Studio</a>
+        <a href="/analytics" data-route-link data-landing-menu-link data-i18n="nav.analytics">Analytics</a>
+        <a href="/shop" data-route-link data-landing-menu-link data-i18n="nav.shop">Plan Store &amp; Shop</a>
       </nav>
     </header>
 
@@ -276,7 +278,7 @@
         <div class="landing-container hero-container">
           <div class="hero-header reveal-item is-visible">
             <p class="landing-eyebrow">A.R.V.E.N. · Powered by SYNO AI</p>
-            <h1 class="hero-title">Your business, clearly understood.</h1>
+            <h1 class="hero-title" data-i18n="hero.title">Your business, clearly understood.</h1>
             <p class="hero-subtitle">
               Discover your business, capture a useful brief, and work through questions with SYNO AI. Get clear on-screen drafts you can review and copy. External messaging and call automations are planned for Phase 2 and are not active.</p>
             <div id="motionHeroCtaRoot"></div>
@@ -288,7 +290,7 @@
       <section id="syno-ai" class="syno-studio-section reveal-item" data-page="synoai" aria-labelledby="synoStudioTitle">
         <div class="container syno-studio-container">
           <div class="syno-studio-topline">
-            <span class="section-eyebrow">VOICE INTELLIGENCE STUDIO</span>
+              <span class="section-eyebrow" data-i18n="studio.eyebrow">VOICE INTELLIGENCE STUDIO</span>
             <span class="studio-status"><span class="studio-status-dot"></span> SYSTEM READY</span>
           </div>
           <label class="studio-voice-picker" for="voiceSelect">
@@ -492,7 +494,7 @@
           <div class="analytics-header">
             <div>
               <span class="section-eyebrow">BUSINESS PULSE</span>
-              <h2 id="analyticsTitle" class="section-title">Business Brief &amp; Activity</h2>
+              <h2 id="analyticsTitle" class="section-title" data-i18n="analytics.title">Business Brief &amp; Activity</h2>
               <p id="analyticsShopOverview" class="analytics-overview"></p>
             </div>
             <span id="analyticsModeBadge" class="analytics-mode-badge">SAMPLE DEMO DATA</span>
@@ -584,7 +586,7 @@
         <div class="landing-container">
           <div class="landing-section-head">
             <span class="landing-kicker">HOW IT WORKS</span>
-            <h2 class="landing-title">From business context to a useful brief.</h2>
+            <h2 class="landing-title" data-i18n="landing.steps">From business context to a useful brief.</h2>
             <p class="landing-lead">
               Share what your business does, ask questions, and shape a brief or draft with SYNO AI, all inside A.R.V.E.N.
             </p>
@@ -622,7 +624,7 @@
         <div class="landing-container">
           <div class="landing-section-head">
             <span class="landing-kicker">CORE CAPABILITIES</span>
-            <h2 id="capabilitiesTitle" class="landing-title">A focused workspace for business thinking.</h2>
+            <h2 id="capabilitiesTitle" class="landing-title" data-i18n="landing.capabilities">A focused workspace for business thinking.</h2>
             <p class="landing-lead">
               Use SYNO in-app for business Q&amp;A, brief summaries, and copy drafting. External channel automations are Phase 2 / Planned.
             </p>
@@ -681,7 +683,7 @@
         <div class="landing-container">
           <div class="landing-section-head is-centered">
             <span class="landing-kicker">PLANS &amp; PRICING</span>
-            <h2 id="landingPricingTitle" class="landing-title">Simple tiers. Clear limits.</h2>
+            <h2 id="landingPricingTitle" class="landing-title" data-i18n="landing.pricing">Simple tiers. Clear limits.</h2>
             <p class="landing-lead">
               Start with 10 free prompts. Choose a tier below to add it to your cart and review before payment.
             </p>
@@ -811,7 +813,7 @@
         <div class="landing-container">
           <div class="landing-section-head">
             <span class="landing-kicker">TRUST &amp; TRANSPARENCY</span>
-            <h2 id="trustTitle" class="landing-title">Know what runs live. Know what doesn’t.</h2>
+            <h2 id="trustTitle" class="landing-title" data-i18n="landing.trust">Know what runs live. Know what doesn’t.</h2>
             <p class="landing-lead">
               No inflated user counts, no synthetic testimonials, and no hidden background automation. Here is the exact status of A.R.V.E.N. today.
             </p>
@@ -863,7 +865,7 @@
         <div class="landing-container landing-faq-container">
           <div class="landing-section-head is-centered">
             <span class="landing-kicker">FAQ</span>
-            <h2 id="faqTitle" class="landing-title">Questions, answered plainly.</h2>
+            <h2 id="faqTitle" class="landing-title" data-i18n="landing.faq">Questions, answered plainly.</h2>
           </div>
 
           <div class="landing-faq-list">
@@ -916,12 +918,17 @@
       <section id="pricing" class="pricing-section reveal-item" data-page="shop">
         <div class="container">
           <div class="pricing-header">
-            <span class="section-eyebrow">TRANSPARENT BHARAT PRICING</span>
-            <h2 class="section-title">Simple plans built for every shop counter.</h2>
-            <p class="section-subtitle">
+            <span class="section-eyebrow" data-i18n="pricing.eyebrow">TRANSPARENT BHARAT PRICING</span>
+            <h2 class="section-title" data-i18n="pricing.title">Simple plans built for every shop counter.</h2>
+            <p class="section-subtitle" data-i18n="pricing.subtitle">
               Start free with 10 voice prompts. Select a plan below to complete verified onboarding &amp; checkout.
             </p>
-            <button type="button" id="openPlansHardwareShopBtn" class="tier-btn">Compare plans &amp; hardware</button>
+            <div class="pricing-locale-controls">
+              <label class="locale-field"><span data-i18n="prefs.language">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
+              <label class="locale-field"><span data-i18n="prefs.currency">Display currency</span><select data-currency-select aria-label="Display currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label>
+            </div>
+            <p id="pricingCurrencyNote" class="currency-note" aria-live="polite"></p>
+            <button type="button" id="openPlansHardwareShopBtn" class="tier-btn" data-i18n="pricing.compare">Compare plans &amp; hardware</button>
 
             <!-- Billing Toggle -->
             <div id="motionBillingTabsRoot"></div>
@@ -983,8 +990,8 @@
       <section id="hardware" class="hardware-section reveal-item" data-page="shop">
         <div class="container">
           <div class="section-header-centered">
-            <span class="section-eyebrow">HARDWARE (UPCOMING)</span>
-            <h2 class="section-title">SYNO Hardware — Coming Soon</h2>
+            <span class="section-eyebrow" data-i18n="hardware.eyebrow">HARDWARE (UPCOMING)</span>
+            <h2 class="section-title" data-i18n="hardware.title">SYNO Hardware — Coming Soon</h2>
             <p class="section-subtitle">
               Purpose-built monochrome counter and founder hardware designed to bring always-on “Hey Syno” intelligence to noisy shops without touching a phone.
             </p>
@@ -1141,30 +1148,31 @@
       <div class="modal-header">
         <div>
           <span class="meta-tag">A.R.V.E.N · SYNO AI</span>
-          <h3 id="authModalTitle" class="modal-title">Welcome to your voice desk</h3>
+          <h3 id="authModalTitle" class="modal-title" data-i18n="auth.title">Welcome to your voice desk</h3>
         </div>
         <button type="button" id="closeAuthModalBtn" class="icon-btn" aria-label="Close account modal">
           ✕
         </button>
       </div>
-      <p id="authIntro" class="modal-subtitle auth-intro">
+      <p id="authIntro" class="modal-subtitle auth-intro" data-i18n="auth.intro">
         Sign in or create an account to unlock live testing. You can also explore the app in demo preview.
       </p>
+      <label class="locale-field auth-language-field"><span data-i18n="prefs.language">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
       <p id="authGateNotice" class="auth-gate-notice" role="status" hidden></p>
 
       <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
         <button type="button" class="auth-tab is-active" id="loginTab" data-auth-tab="login" aria-controls="loginForm" role="tab" aria-selected="true">
-          Login
+          <span data-i18n="auth.login">Login</span>
         </button>
         <button type="button" class="auth-tab" id="signupTab" data-auth-tab="signup" aria-controls="signupForm" role="tab" aria-selected="false">
-          Sign Up
+          <span data-i18n="auth.signUp">Sign Up</span>
         </button>
       </div>
 
       <nav class="auth-policy-bar" aria-label="Account policies">
-        <a href="/terms">Terms &amp; Conditions</a>
-        <a href="/privacy">Privacy Policy</a>
-        <a href="/plans-policy">Plans &amp; Billing</a>
+        <a href="/terms" data-i18n="legal.terms">Terms &amp; Conditions</a>
+        <a href="/privacy" data-i18n="legal.privacy">Privacy Policy</a>
+        <a href="/plans-policy" data-i18n="legal.plans">Plans &amp; Billing</a>
       </nav>
 
       <div id="motionSocialAuthRoot"></div>
@@ -1173,42 +1181,42 @@
       <!-- Login Form (Only rendered when Login tab is active) -->
       <form id="loginForm" class="modal-form" data-auth-panel="login" role="tabpanel" aria-labelledby="loginTab" novalidate>
         <label class="field-group">
-          <span>Email or 10-Digit Mobile</span>
+          <span data-i18n="auth.emailOrPhone">Email or 10-Digit Mobile</span>
           <input type="text" id="loginIdentifierInput" placeholder="e.g. 9876543210 or owner@store.in" />
         </label>
         <label class="field-group">
-          <span>Password</span>
+          <span data-i18n="auth.password">Password</span>
           <input type="password" id="loginPasswordInput" placeholder="Minimum 6 characters" />
         </label>
         <p id="loginErrorMsg" class="field-error" role="alert" hidden></p>
-        <button type="submit" class="submit-btn full-width">Sign In to ARVEN</button>
+        <button type="submit" class="submit-btn full-width" data-i18n="auth.signInAction">Sign In to ARVEN</button>
       </form>
 
       <!-- Signup Form (Only rendered when Sign Up tab is active) -->
       <form id="signupForm" class="modal-form" data-auth-panel="signup" role="tabpanel" aria-labelledby="signupTab" hidden novalidate>
         <label class="field-group">
-          <span>Owner / Full Name</span>
+          <span data-i18n="auth.owner">Owner / Full Name</span>
           <input type="text" id="signupNameInput" placeholder="e.g. Suresh Sharma" />
         </label>
         <label class="field-group">
-          <span>Shop / Business Name</span>
+          <span data-i18n="auth.shopName">Shop / Business Name</span>
           <input type="text" id="signupShopInput" placeholder="e.g. Sharma Super Mart" />
         </label>
         <label class="field-group">
-          <span>10-Digit Indian Mobile</span>
+          <span data-i18n="auth.mobile">10-Digit Indian Mobile</span>
           <input type="tel" id="signupPhoneInput" placeholder="e.g. 9876543210" />
         </label>
         <label class="field-group">
-          <span>Password</span>
+          <span data-i18n="auth.password">Password</span>
           <input type="password" id="signupPasswordInput" placeholder="Minimum 6 characters" />
         </label>
         <label class="auth-consent"><input type="checkbox" id="signupConsentInput" required><span>I agree to the <a href="/terms" target="_blank" rel="noopener">Terms &amp; Conditions</a>, have read the <a href="/privacy" target="_blank" rel="noopener">Privacy Policy</a>, and understand the <a href="/plans-policy" target="_blank" rel="noopener">Plans &amp; Billing Policy</a>.</span></label>
         <p id="signupErrorMsg" class="field-error" role="alert" hidden></p>
-        <button type="submit" class="submit-btn full-width">Create Shop Account</button>
+        <button type="submit" class="submit-btn full-width" data-i18n="auth.createAccount">Create Shop Account</button>
       </form>
 
       <div class="auth-divider"><span>OR INSTANT DEMO ACCESS</span></div>
-      <button type="button" id="continueGuestBtn" class="tier-btn">
+      <button type="button" id="continueGuestBtn" class="tier-btn" data-i18n="auth.guest">
         Continue as Guest (Demo Preview)
       </button>
     </div>
@@ -1233,9 +1241,9 @@
 
       <!-- Step Progress Pills -->
       <div class="step-pills" aria-label="Checkout progress">
-        <span class="step-pill is-active" data-step-pill="1">1. Shop Details</span>
-        <span class="step-pill" data-step-pill="2">2. Order Summary</span>
-        <span class="step-pill" data-step-pill="3">3. WhatsApp Setup</span>
+        <span class="step-pill is-active" data-step-pill="1" data-i18n="checkout.stepShop">1. Shop Details</span>
+        <span class="step-pill" data-step-pill="2" data-i18n="checkout.stepSummary">2. Order Summary</span>
+        <span class="step-pill" data-step-pill="3" data-i18n="checkout.stepSetup">3. WhatsApp Setup</span>
       </div>
 
       <!-- Account Status Banner inside Checkout -->
@@ -1288,9 +1296,9 @@
           <label class="field-group">
             <span>Selected Plan</span>
             <select id="shopPlanSelect">
-              <option value="Starter / Solo">Starter / Solo</option>
-              <option value="Shop Pro" selected>Shop Pro (Most Popular)</option>
-              <option value="Business VIP">Business VIP</option>
+              <option value="Starter / Solo" data-i18n="plan.starter.name">Starter / Solo</option>
+              <option value="Shop Pro" selected data-i18n="plan.pro.name">Shop Pro</option>
+              <option value="Business VIP" data-i18n="plan.vip.name">Business VIP</option>
             </select>
           </label>
         </div>
@@ -1328,42 +1336,42 @@
       <div id="checkoutStepView" class="checkout-step-view" hidden>
         <div class="summary-card">
           <div class="summary-row">
-            <span>Plan &amp; Billing</span>
+            <span data-i18n="checkout.planBilling">Plan &amp; Billing</span>
             <div class="summary-plan-controls">
               <strong id="summaryPlanLabel">Shop Pro</strong>
               <select id="checkoutBillingSelect" class="mini-select" aria-label="Checkout billing cycle">
-                <option value="monthly">Monthly</option>
-                <option value="yearly">Yearly (Save 25%)</option>
-                <option value="lifetime">Lifetime Founder Deal</option>
+              <option value="monthly" data-i18n="billing.monthly">Monthly</option>
+              <option value="yearly" data-i18n="billing.yearly">Yearly</option>
+              <option value="lifetime" data-i18n="billing.lifetime">Lifetime Founder Deal</option>
               </select>
             </div>
           </div>
           <div class="summary-row summary-row-features">
-            <span>Included with this tier</span>
+            <span data-i18n="checkout.included">Included with this tier</span>
             <ul id="summaryPlanFeatures" class="checkout-feature-list"></ul>
           </div>
           <div class="summary-row">
-            <span>Order tier</span>
+            <span data-i18n="checkout.orderTier">Order tier</span>
             <strong id="checkoutOrderPlan">Shop Pro</strong>
           </div>
           <div class="summary-row">
-            <span>Owner &amp; Shop</span>
+            <span data-i18n="checkout.ownerShop">Owner &amp; Shop</span>
             <strong id="summaryOwnerShop">—</strong>
           </div>
           <div class="summary-row">
-            <span>Verified WhatsApp</span>
+            <span data-i18n="checkout.verifiedWhatsapp">Verified WhatsApp</span>
             <strong id="summaryPhone" class="mono-text">—</strong>
           </div>
           <div class="summary-row">
-            <span>Category &amp; Location</span>
+            <span data-i18n="checkout.categoryLocation">Category &amp; Location</span>
             <strong id="summaryCatLoc">—</strong>
           </div>
           <div class="summary-row">
-            <span>SYNO Voice &amp; Language</span>
+            <span data-i18n="checkout.voiceLanguage">SYNO Voice &amp; Language</span>
             <strong id="summaryVoiceLang">—</strong>
           </div>
           <div class="summary-row">
-            <span>Prompt Limit</span>
+            <span data-i18n="checkout.promptLimit">Prompt Limit</span>
             <strong id="summaryPromptLimit">—</strong>
           </div>
         </div>
@@ -1373,19 +1381,22 @@
         <label class="addon-toggle-card" for="hardwareAddonToggle">
           <input type="checkbox" id="hardwareAddonToggle" />
           <div class="addon-info">
-            <strong>Optional: Reserve SYNO Counter Voice Puck</strong>
-            <span>Priority pre-launch hardware deposit (applied toward ₹2,499 unit)</span>
+            <strong data-i18n="checkout.optionalPuck">Optional: Reserve SYNO Counter Voice Puck</strong>
+            <span data-i18n="checkout.puckDeposit">Priority pre-launch hardware deposit (applied toward ₹2,499 unit)</span>
           </div>
           <span class="addon-price">+₹499</span>
         </label>
 
         <div class="total-bar">
-          <span>Test Checkout Total</span>
+          <span data-i18n="checkout.total">Test Checkout Total</span>
           <strong id="checkoutTotalAmount">₹499</strong>
+          <strong id="checkoutConvertedAmount" class="checkout-converted" hidden></strong>
+          <span class="checkout-currency-picker"><label for="checkoutCurrencySelect" data-i18n="prefs.currency">Display currency</label><select id="checkoutCurrencySelect" data-currency-select aria-label="Display currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></span>
+          <small id="checkoutCurrencyNote" class="currency-note" aria-live="polite"></small>
         </div>
 
         <div class="payment-box">
-          <span class="meta-tag">PAYMENT INSTRUCTIONS</span>
+          <span class="meta-tag" data-i18n="checkout.paymentInstructions">PAYMENT INSTRUCTIONS</span>
           <p>Pay to the UPI ID below, then enter your UTR / Transaction ID and WhatsApp number.</p>
           <strong class="upi-id">agarwal27@fam</strong>
           <img
@@ -1471,7 +1482,7 @@
   <div id="motionRoot"></div>
   <script src="/validators.js"></script>
   <script src="/supabase-auth.js?v=20261225d"></script>
-  <script src="/motion-react.js?v=20261225d"></script>
-  <script src="/app.js?v=20261225d"></script>
+  <script src="/motion-react.js?v=20261226a"></script>
+  <script src="/app.js?v=20261226a"></script>
 </body>
 </html>

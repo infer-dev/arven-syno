@@ -42,6 +42,250 @@
     },
   };
 
+  const UI_TRANSLATIONS = {
+    en: {
+      'nav.home': 'Home', 'nav.studio': 'Studio', 'nav.analytics': 'Analytics', 'nav.shop': 'Shop', 'nav.cart': 'Cart', 'nav.signIn': 'Sign in',
+      'prefs.language': 'Language', 'prefs.currency': 'Display currency',
+      'hero.title': 'Your business, clearly understood.', 'studio.eyebrow': 'VOICE INTELLIGENCE STUDIO', 'analytics.title': 'Business Brief & Activity', 'landing.steps': 'From business context to a useful brief.', 'landing.capabilities': 'A focused workspace for business thinking.', 'landing.pricing': 'Simple tiers. Clear limits.', 'landing.trust': 'Know what runs live. Know what doesn’t.', 'landing.faq': 'Questions, answered plainly.', 'hardware.eyebrow': 'HARDWARE (UPCOMING)', 'hardware.title': 'SYNO Hardware — Coming Soon',
+      'pricing.eyebrow': 'TRANSPARENT BHARAT PRICING', 'pricing.title': 'Simple plans built for every shop counter.', 'pricing.subtitle': 'Start free with 10 voice prompts. Select a plan below to complete verified onboarding & checkout.', 'pricing.compare': 'Compare plans & hardware', 'pricing.popular': 'Most Popular',
+      'billing.monthly': 'Monthly', 'billing.yearly': 'Yearly', 'billing.lifetime': 'Lifetime Founder Deal', 'billing.save25': 'Save 25%',
+      'plan.starter.name': 'Starter / Solo', 'plan.starter.kicker': 'LOWER TIER', 'plan.starter.description': 'For solo kirana owners & freelancers starting with voice commands.', 'plan.starter.button': 'Choose Starter',
+      'plan.pro.name': 'Shop Pro', 'plan.pro.kicker': 'MOST POPULAR', 'plan.pro.description': 'For growing shops that need voice, analytics and control.', 'plan.pro.button': 'Choose Pro',
+      'plan.vip.name': 'Business VIP', 'plan.vip.kicker': 'TOP TIER', 'plan.vip.description': 'For multi-counter teams and high-volume businesses.', 'plan.vip.button': 'Choose Business VIP',
+      'auth.title': 'Welcome to your voice desk', 'auth.intro': 'Sign in or create an account to unlock live testing. You can also explore the app in demo preview.', 'auth.login': 'Login', 'auth.signUp': 'Sign Up', 'auth.emailOrPhone': 'Email or 10-Digit Mobile', 'auth.password': 'Password', 'auth.signInAction': 'Sign In to ARVEN', 'auth.owner': 'Owner / Full Name', 'auth.shopName': 'Shop / Business Name', 'auth.mobile': '10-Digit Indian Mobile', 'auth.createAccount': 'Create Shop Account', 'auth.guest': 'Continue as Guest (Demo Preview)',
+      'legal.terms': 'Terms & Conditions', 'legal.privacy': 'Privacy Policy', 'legal.plans': 'Plans & Billing',
+      'checkout.header': 'Checkout', 'checkout.stepShop': '1. Shop Details', 'checkout.stepSummary': '2. Order Summary', 'checkout.stepSetup': '3. WhatsApp Setup', 'checkout.planBilling': 'Plan & Billing', 'checkout.included': 'Included with this tier', 'checkout.orderTier': 'Order tier', 'checkout.ownerShop': 'Owner & Shop', 'checkout.verifiedWhatsapp': 'Verified WhatsApp', 'checkout.categoryLocation': 'Category & Location', 'checkout.voiceLanguage': 'SYNO Voice & Language', 'checkout.promptLimit': 'Prompt Limit', 'checkout.optionalPuck': 'Optional: Reserve SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Priority pre-launch hardware deposit (applied toward ₹2,499 unit)', 'checkout.total': 'Test Checkout Total', 'checkout.paymentInstructions': 'PAYMENT INSTRUCTIONS',
+      'currency.inr': 'Prices and settlement are in INR.', 'currency.loading': 'Loading reference rates…', 'currency.live': 'Approximate display only; final settlement is in INR.', 'currency.cached': 'Using a saved reference rate from {date}; estimate only. Final settlement is in INR.', 'currency.unavailable': 'Live rate unavailable. Prices are shown in INR; final settlement is in INR.',
+    },
+    hi: {
+      'nav.home': 'होम', 'nav.studio': 'स्टूडियो', 'nav.analytics': 'विश्लेषण', 'nav.shop': 'दुकान', 'nav.cart': 'कार्ट', 'nav.signIn': 'साइन इन',
+      'prefs.language': 'भाषा', 'prefs.currency': 'दिखाई जाने वाली मुद्रा',
+      'hero.title': 'आपका व्यवसाय, अब साफ़ समझ में।', 'studio.eyebrow': 'वॉइस इंटेलिजेंस स्टूडियो', 'analytics.title': 'व्यवसाय सारांश और गतिविधि', 'landing.steps': 'व्यवसाय की जानकारी से उपयोगी सारांश तक।', 'landing.capabilities': 'व्यवसाय पर सोचने के लिए केंद्रित कार्यक्षेत्र।', 'landing.pricing': 'सरल योजनाएँ। स्पष्ट सीमाएँ।', 'landing.trust': 'जानें क्या सक्रिय है और क्या नहीं।', 'landing.faq': 'सीधे और स्पष्ट जवाब।', 'hardware.eyebrow': 'हार्डवेयर (जल्द आ रहा है)', 'hardware.title': 'SYNO हार्डवेयर — जल्द आ रहा है',
+      'pricing.eyebrow': 'पारदर्शी भारत मूल्य', 'pricing.title': 'हर दुकान के लिए सरल योजनाएँ।', 'pricing.subtitle': '10 वॉइस प्रॉम्प्ट मुफ़्त से शुरू करें। सत्यापित सेटअप और चेकआउट के लिए नीचे योजना चुनें।', 'pricing.compare': 'योजनाएँ और हार्डवेयर देखें', 'pricing.popular': 'सबसे लोकप्रिय',
+      'billing.monthly': 'मासिक', 'billing.yearly': 'वार्षिक', 'billing.lifetime': 'लाइफ़टाइम फ़ाउंडर ऑफ़र', 'billing.save25': '25% बचत',
+      'plan.starter.name': 'स्टार्टर / सोलो', 'plan.starter.kicker': 'शुरुआती योजना', 'plan.starter.description': 'वॉइस कमांड शुरू करने वाले छोटे दुकानदारों और फ़्रीलांसरों के लिए।', 'plan.starter.button': 'स्टार्टर चुनें',
+      'plan.pro.name': 'शॉप प्रो', 'plan.pro.kicker': 'सबसे लोकप्रिय', 'plan.pro.description': 'वॉइस, विश्लेषण और नियंत्रण चाहने वाली बढ़ती दुकानों के लिए।', 'plan.pro.button': 'प्रो चुनें',
+      'plan.vip.name': 'बिज़नेस वीआईपी', 'plan.vip.kicker': 'उन्नत योजना', 'plan.vip.description': 'कई काउंटर और अधिक काम वाले व्यवसायों के लिए।', 'plan.vip.button': 'बिज़नेस वीआईपी चुनें',
+      'auth.title': 'आपकी वॉइस डेस्क में स्वागत है', 'auth.intro': 'लाइव परीक्षण के लिए साइन इन करें या खाता बनाएँ। आप डेमो भी देख सकते हैं।', 'auth.login': 'लॉगिन', 'auth.signUp': 'साइन अप', 'auth.emailOrPhone': 'ईमेल या 10 अंकों का मोबाइल', 'auth.password': 'पासवर्ड', 'auth.signInAction': 'ARVEN में साइन इन करें', 'auth.owner': 'मालिक / पूरा नाम', 'auth.shopName': 'दुकान / व्यवसाय का नाम', 'auth.mobile': '10 अंकों का भारतीय मोबाइल', 'auth.createAccount': 'दुकान का खाता बनाएँ', 'auth.guest': 'अतिथि के रूप में जारी रखें (डेमो)',
+      'legal.terms': 'नियम और शर्तें', 'legal.privacy': 'गोपनीयता नीति', 'legal.plans': 'योजनाएँ और बिलिंग',
+      'checkout.header': 'चेकआउट', 'checkout.stepShop': '1. दुकान की जानकारी', 'checkout.stepSummary': '2. ऑर्डर सारांश', 'checkout.stepSetup': '3. WhatsApp सेटअप', 'checkout.planBilling': 'योजना और बिलिंग', 'checkout.included': 'इस योजना में शामिल', 'checkout.orderTier': 'ऑर्डर योजना', 'checkout.ownerShop': 'मालिक और दुकान', 'checkout.verifiedWhatsapp': 'सत्यापित WhatsApp', 'checkout.categoryLocation': 'श्रेणी और स्थान', 'checkout.voiceLanguage': 'SYNO आवाज़ और भाषा', 'checkout.promptLimit': 'प्रॉम्प्ट सीमा', 'checkout.optionalPuck': 'वैकल्पिक: SYNO काउंटर वॉइस पक आरक्षित करें', 'checkout.puckDeposit': 'हार्डवेयर जमा (₹2,499 यूनिट में समायोजित)', 'checkout.total': 'चेकआउट कुल', 'checkout.paymentInstructions': 'भुगतान निर्देश',
+      'currency.inr': 'कीमत और भुगतान INR में हैं।', 'currency.loading': 'संदर्भ दरें लोड हो रही हैं…', 'currency.live': 'केवल अनुमानित प्रदर्शन; अंतिम भुगतान INR में होगा।', 'currency.cached': '{date} की सहेजी दर से अनुमान; अंतिम भुगतान INR में होगा।', 'currency.unavailable': 'लाइव दर उपलब्ध नहीं। कीमत INR में दिखाई गई है और भुगतान INR में होगा।',
+    },
+    es: {
+      'nav.home': 'Inicio', 'nav.studio': 'Estudio', 'nav.analytics': 'Análisis', 'nav.shop': 'Tienda', 'nav.cart': 'Carrito', 'nav.signIn': 'Iniciar sesión',
+      'prefs.language': 'Idioma', 'prefs.currency': 'Moneda de visualización',
+      'hero.title': 'Tu negocio, con claridad.', 'studio.eyebrow': 'ESTUDIO DE INTELIGENCIA DE VOZ', 'analytics.title': 'Resumen y actividad del negocio', 'landing.steps': 'Del contexto del negocio a un resumen útil.', 'landing.capabilities': 'Un espacio centrado en pensar en tu negocio.', 'landing.pricing': 'Planes sencillos. Límites claros.', 'landing.trust': 'Qué está activo y qué no.', 'landing.faq': 'Respuestas claras a tus preguntas.', 'hardware.eyebrow': 'HARDWARE (PRÓXIMAMENTE)', 'hardware.title': 'Hardware SYNO — Próximamente',
+      'pricing.eyebrow': 'PRECIOS CLAROS', 'pricing.title': 'Planes sencillos para cada tienda.', 'pricing.subtitle': 'Empieza gratis con 10 indicaciones de voz. Elige un plan para completar el registro y el pago verificados.', 'pricing.compare': 'Comparar planes y hardware', 'pricing.popular': 'Más popular',
+      'billing.monthly': 'Mensual', 'billing.yearly': 'Anual', 'billing.lifetime': 'Oferta Fundador de por vida', 'billing.save25': 'Ahorra 25%',
+      'plan.starter.name': 'Inicial / Solo', 'plan.starter.kicker': 'PLAN INICIAL', 'plan.starter.description': 'Para tiendas pequeñas y autónomos que empiezan con comandos de voz.', 'plan.starter.button': 'Elegir Inicial',
+      'plan.pro.name': 'Tienda Pro', 'plan.pro.kicker': 'MÁS POPULAR', 'plan.pro.description': 'Para tiendas en crecimiento que necesitan voz, análisis y control.', 'plan.pro.button': 'Elegir Pro',
+      'plan.vip.name': 'Empresa VIP', 'plan.vip.kicker': 'PLAN AVANZADO', 'plan.vip.description': 'Para equipos con varios mostradores y negocios de gran volumen.', 'plan.vip.button': 'Elegir Empresa VIP',
+      'auth.title': 'Bienvenido a tu escritorio de voz', 'auth.intro': 'Inicia sesión o crea una cuenta para activar las pruebas. También puedes explorar la vista de demostración.', 'auth.login': 'Iniciar sesión', 'auth.signUp': 'Registrarse', 'auth.emailOrPhone': 'Correo o móvil de 10 dígitos', 'auth.password': 'Contraseña', 'auth.signInAction': 'Entrar en ARVEN', 'auth.owner': 'Propietario / Nombre completo', 'auth.shopName': 'Nombre de la tienda / negocio', 'auth.mobile': 'Móvil indio de 10 dígitos', 'auth.createAccount': 'Crear cuenta de tienda', 'auth.guest': 'Continuar como invitado (demo)',
+      'legal.terms': 'Términos y condiciones', 'legal.privacy': 'Política de privacidad', 'legal.plans': 'Planes y facturación',
+      'checkout.header': 'Pago', 'checkout.stepShop': '1. Datos de la tienda', 'checkout.stepSummary': '2. Resumen del pedido', 'checkout.stepSetup': '3. Configuración de WhatsApp', 'checkout.planBilling': 'Plan y facturación', 'checkout.included': 'Incluido en este plan', 'checkout.orderTier': 'Plan del pedido', 'checkout.ownerShop': 'Propietario y tienda', 'checkout.verifiedWhatsapp': 'WhatsApp verificado', 'checkout.categoryLocation': 'Categoría y ubicación', 'checkout.voiceLanguage': 'Voz e idioma de SYNO', 'checkout.promptLimit': 'Límite de indicaciones', 'checkout.optionalPuck': 'Opcional: reservar SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Depósito prioritario de hardware (se descuenta de la unidad de ₹2.499)', 'checkout.total': 'Total de prueba', 'checkout.paymentInstructions': 'INSTRUCCIONES DE PAGO',
+      'currency.inr': 'Los precios y el pago final son en INR.', 'currency.loading': 'Cargando tasas de referencia…', 'currency.live': 'Importe aproximado; el pago final será en INR.', 'currency.cached': 'Estimación con una tasa guardada del {date}; el pago final será en INR.', 'currency.unavailable': 'Tasa en vivo no disponible. Se muestran INR y el pago final será en INR.',
+    },
+    fr: {
+      'nav.home': 'Accueil', 'nav.studio': 'Studio', 'nav.analytics': 'Analyses', 'nav.shop': 'Boutique', 'nav.cart': 'Panier', 'nav.signIn': 'Connexion',
+      'prefs.language': 'Langue', 'prefs.currency': 'Devise affichée',
+      'hero.title': 'Votre activité, en toute clarté.', 'studio.eyebrow': 'STUDIO D’INTELLIGENCE VOCALE', 'analytics.title': 'Résumé et activité du commerce', 'landing.steps': 'Du contexte commercial à un résumé utile.', 'landing.capabilities': 'Un espace dédié à la réflexion sur votre activité.', 'landing.pricing': 'Des offres simples. Des limites claires.', 'landing.trust': 'Ce qui est actif, et ce qui ne l’est pas.', 'landing.faq': 'Des réponses claires à vos questions.', 'hardware.eyebrow': 'MATÉRIEL (À VENIR)', 'hardware.title': 'Matériel SYNO — Bientôt disponible',
+      'pricing.eyebrow': 'TARIFS TRANSPARENTS', 'pricing.title': 'Des offres simples pour chaque commerce.', 'pricing.subtitle': 'Commencez gratuitement avec 10 requêtes vocales. Choisissez une offre pour terminer la configuration et le paiement vérifiés.', 'pricing.compare': 'Comparer les offres et le matériel', 'pricing.popular': 'Le plus populaire',
+      'billing.monthly': 'Mensuel', 'billing.yearly': 'Annuel', 'billing.lifetime': 'Offre Fondateur à vie', 'billing.save25': 'Économisez 25 %',
+      'plan.starter.name': 'Starter / Solo', 'plan.starter.kicker': 'OFFRE DE BASE', 'plan.starter.description': 'Pour les petits commerces et indépendants qui débutent avec la voix.', 'plan.starter.button': 'Choisir Starter',
+      'plan.pro.name': 'Shop Pro', 'plan.pro.kicker': 'LE PLUS POPULAIRE', 'plan.pro.description': 'Pour les commerces en croissance qui veulent voix, analyses et contrôle.', 'plan.pro.button': 'Choisir Pro',
+      'plan.vip.name': 'Business VIP', 'plan.vip.kicker': 'OFFRE AVANCÉE', 'plan.vip.description': 'Pour les équipes multi-comptoirs et les entreprises à fort volume.', 'plan.vip.button': 'Choisir Business VIP',
+      'auth.title': 'Bienvenue sur votre bureau vocal', 'auth.intro': 'Connectez-vous ou créez un compte pour activer les essais. Vous pouvez aussi découvrir la démo.', 'auth.login': 'Connexion', 'auth.signUp': 'Créer un compte', 'auth.emailOrPhone': 'E-mail ou mobile à 10 chiffres', 'auth.password': 'Mot de passe', 'auth.signInAction': 'Se connecter à ARVEN', 'auth.owner': 'Responsable / Nom complet', 'auth.shopName': 'Nom du commerce', 'auth.mobile': 'Mobile indien à 10 chiffres', 'auth.createAccount': 'Créer le compte commerce', 'auth.guest': 'Continuer en invité (démo)',
+      'legal.terms': 'Conditions générales', 'legal.privacy': 'Politique de confidentialité', 'legal.plans': 'Offres et facturation',
+      'checkout.header': 'Paiement', 'checkout.stepShop': '1. Détails du commerce', 'checkout.stepSummary': '2. Récapitulatif', 'checkout.stepSetup': '3. Configuration WhatsApp', 'checkout.planBilling': 'Offre et facturation', 'checkout.included': 'Inclus dans cette offre', 'checkout.orderTier': 'Offre commandée', 'checkout.ownerShop': 'Responsable et commerce', 'checkout.verifiedWhatsapp': 'WhatsApp vérifié', 'checkout.categoryLocation': 'Catégorie et lieu', 'checkout.voiceLanguage': 'Voix et langue SYNO', 'checkout.promptLimit': 'Limite de requêtes', 'checkout.optionalPuck': 'En option : réserver le SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Dépôt matériel prioritaire (déduit de l’unité à ₹2 499)', 'checkout.total': 'Total du test', 'checkout.paymentInstructions': 'INSTRUCTIONS DE PAIEMENT',
+      'currency.inr': 'Prix et règlement en INR.', 'currency.loading': 'Chargement des taux de référence…', 'currency.live': 'Affichage indicatif ; le règlement final est en INR.', 'currency.cached': 'Estimation basée sur un taux enregistré le {date} ; règlement final en INR.', 'currency.unavailable': 'Taux en direct indisponible. Prix affichés en INR ; règlement final en INR.',
+    },
+    ja: {
+      'nav.home': 'ホーム', 'nav.studio': 'スタジオ', 'nav.analytics': '分析', 'nav.shop': 'ショップ', 'nav.cart': 'カート', 'nav.signIn': 'ログイン',
+      'prefs.language': '言語', 'prefs.currency': '表示通貨',
+      'hero.title': 'ビジネスを、明確に理解。', 'studio.eyebrow': '音声インテリジェンススタジオ', 'analytics.title': 'ビジネス概要と利用状況', 'landing.steps': 'ビジネス情報から役立つ概要へ。', 'landing.capabilities': 'ビジネスを考えるための専用ワークスペース。', 'landing.pricing': 'シンプルなプラン。明確な上限。', 'landing.trust': '稼働中の機能を明確に。', 'landing.faq': 'よくある質問に明快に回答。', 'hardware.eyebrow': 'ハードウェア（近日公開）', 'hardware.title': 'SYNOハードウェア — 近日公開',
+      'pricing.eyebrow': '明瞭な料金', 'pricing.title': '店舗ごとに選べるシンプルなプラン。', 'pricing.subtitle': '音声プロンプト10回を無料で開始。プランを選んで確認済みの設定とチェックアウトへ進みます。', 'pricing.compare': 'プランとハードウェアを比較', 'pricing.popular': '人気',
+      'billing.monthly': '月額', 'billing.yearly': '年額', 'billing.lifetime': '創業者向け買い切りプラン', 'billing.save25': '25%割引',
+      'plan.starter.name': 'スターター / ソロ', 'plan.starter.kicker': '基本プラン', 'plan.starter.description': '音声コマンドを始める小規模店舗や個人事業主向け。', 'plan.starter.button': 'スターターを選択',
+      'plan.pro.name': 'ショップ プロ', 'plan.pro.kicker': '人気プラン', 'plan.pro.description': '音声、分析、管理機能が必要な成長中の店舗向け。', 'plan.pro.button': 'プロを選択',
+      'plan.vip.name': 'ビジネス VIP', 'plan.vip.kicker': '上位プラン', 'plan.vip.description': '複数カウンターや大規模な事業向け。', 'plan.vip.button': 'ビジネス VIPを選択',
+      'auth.title': 'ボイスデスクへようこそ', 'auth.intro': 'ログインまたはアカウントを作成してライブテストを利用できます。デモもお試しいただけます。', 'auth.login': 'ログイン', 'auth.signUp': '新規登録', 'auth.emailOrPhone': 'メールまたは10桁の携帯番号', 'auth.password': 'パスワード', 'auth.signInAction': 'ARVENにログイン', 'auth.owner': 'オーナー／氏名', 'auth.shopName': '店舗／事業名', 'auth.mobile': 'インドの10桁携帯番号', 'auth.createAccount': '店舗アカウントを作成', 'auth.guest': 'ゲストとして続ける（デモ）',
+      'legal.terms': '利用規約', 'legal.privacy': 'プライバシーポリシー', 'legal.plans': 'プランと請求',
+      'checkout.header': 'チェックアウト', 'checkout.stepShop': '1. 店舗情報', 'checkout.stepSummary': '2. 注文内容', 'checkout.stepSetup': '3. WhatsApp設定', 'checkout.planBilling': 'プランと請求', 'checkout.included': 'プランに含まれる内容', 'checkout.orderTier': '注文プラン', 'checkout.ownerShop': 'オーナーと店舗', 'checkout.verifiedWhatsapp': '確認済みWhatsApp', 'checkout.categoryLocation': '業種と場所', 'checkout.voiceLanguage': 'SYNOの音声と言語', 'checkout.promptLimit': 'プロンプト上限', 'checkout.optionalPuck': 'オプション：SYNO Counter Voice Puckを予約', 'checkout.puckDeposit': '優先ハードウェア予約金（₹2,499の本体価格に充当）', 'checkout.total': 'テスト注文合計', 'checkout.paymentInstructions': 'お支払い方法',
+      'currency.inr': '価格と決済はINRです。', 'currency.loading': '参考レートを読み込み中…', 'currency.live': '参考表示です。最終決済はINRです。', 'currency.cached': '{date}時点の保存レートによる概算です。最終決済はINRです。', 'currency.unavailable': '現在レートを取得できません。INRで表示し、最終決済もINRです。',
+    },
+  };
+
+  const LANGUAGE_STORAGE_KEY = 'arven_lang';
+  const CURRENCY_STORAGE_KEY = 'arven_currency';
+  const RATE_STORAGE_KEY = 'arven_currency_rates';
+  const CURRENCIES = ['INR', 'USD', 'JPY', 'EUR', 'GBP'];
+  const currencySymbols = { INR: '₹', USD: '$', JPY: '¥', EUR: '€', GBP: '£' };
+  function readPreference(key, fallback) {
+    try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
+  }
+  let uiLanguage = readPreference(LANGUAGE_STORAGE_KEY, 'en');
+  if (!UI_TRANSLATIONS[uiLanguage]) uiLanguage = 'en';
+  let displayCurrency = readPreference(CURRENCY_STORAGE_KEY, 'INR');
+  if (!CURRENCIES.includes(displayCurrency)) displayCurrency = 'INR';
+  let exchangeRates = {};
+  let exchangeRateDate = '';
+  let exchangeRateMode = 'loading';
+
+  function translatePage() {
+    const dictionary = UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en;
+    document.documentElement.lang = uiLanguage;
+    document.querySelectorAll('[data-i18n]').forEach((element) => {
+      const key = element.dataset.i18n;
+      const value = dictionary[key] || UI_TRANSLATIONS.en[key];
+      if (value && element.textContent !== value) element.textContent = value;
+    });
+    document.querySelectorAll('[data-language-select]').forEach((select) => {
+      select.value = uiLanguage;
+    });
+  }
+
+  function currencyNoteText() {
+    const dictionary = UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en;
+    if (displayCurrency === 'INR') return dictionary['currency.inr'];
+    if (exchangeRateMode === 'loading' && !Number(exchangeRates[displayCurrency])) return dictionary['currency.loading'];
+    if (exchangeRateMode === 'live' && Number(exchangeRates[displayCurrency]) > 0) {
+      return dictionary['currency.live'];
+    }
+    if (exchangeRateMode === 'cached' && Number(exchangeRates[displayCurrency]) > 0) {
+      const formattedDate = exchangeRateDate
+        ? new Date(exchangeRateDate).toLocaleDateString(uiLanguage)
+        : '';
+      return dictionary['currency.cached'].replace('{date}', formattedDate);
+    }
+    return dictionary['currency.unavailable'];
+  }
+
+  function formatDisplayCurrency(amount) {
+    const rate = Number(exchangeRates[displayCurrency]);
+    if (!Number.isFinite(rate) || rate <= 0 || displayCurrency === 'INR') return '';
+    const fractionDigits = displayCurrency === 'JPY' ? 0 : 2;
+    try {
+      return new Intl.NumberFormat(uiLanguage, {
+        style: 'currency',
+        currency: displayCurrency,
+        maximumFractionDigits: fractionDigits,
+      }).format(Number(amount) * rate);
+    } catch {
+      return `${currencySymbols[displayCurrency] || ''}${(Number(amount) * rate).toFixed(fractionDigits)} ${displayCurrency}`;
+    }
+  }
+
+  function updateCurrencyPresentation() {
+    document.querySelectorAll('[data-currency-select]').forEach((select) => {
+      select.value = displayCurrency;
+    });
+    const note = currencyNoteText();
+    ['pricingCurrencyNote', 'checkoutCurrencyNote'].forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) element.textContent = note;
+    });
+
+    ['starter', 'pro', 'vip'].forEach((tier) => {
+      const estimate = document.querySelector(`[data-price-converted-tier="${tier}"]`);
+      if (!estimate) return;
+      const amount = PRICING_TABLE[currentBilling]?.[tier]?.numeric;
+      const converted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(amount);
+      estimate.textContent = converted ? `≈ ${converted}` : '';
+      estimate.hidden = !converted;
+    });
+
+    const checkoutEstimate = document.getElementById('checkoutConvertedAmount');
+    if (checkoutEstimate) {
+      const planKey = PLAN_KEY_BY_NAME[normalizePlanName(shopPlanSelect.value)] || 'pro';
+      const cycle = checkoutBillingSelect.value || currentBilling;
+      const price = PRICING_TABLE[cycle]?.[planKey]?.numeric || 0;
+      const total = price + (hardwareAddonToggle.checked ? 499 : 0);
+      const converted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(total);
+      checkoutEstimate.textContent = converted ? `≈ ${converted}` : '';
+      checkoutEstimate.hidden = !converted;
+    }
+  }
+
+  function restoreExchangeRates() {
+    try {
+      const stored = JSON.parse(localStorage.getItem(RATE_STORAGE_KEY) || 'null');
+      if (stored && stored.rates && typeof stored.rates === 'object') {
+        const validRates = {};
+        for (const code of CURRENCIES) {
+          if (code === 'INR') continue;
+          const rate = Number(stored.rates[code]);
+          if (Number.isFinite(rate) && rate > 0) validRates[code] = rate;
+        }
+        if (Object.keys(validRates).length) {
+          exchangeRates = validRates;
+          exchangeRateDate = String(stored.date || '');
+          exchangeRateMode = 'cached';
+        }
+      }
+    } catch {
+      exchangeRates = {};
+    }
+  }
+
+  async function refreshExchangeRates() {
+    restoreExchangeRates();
+    updateCurrencyPresentation();
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 7000);
+    try {
+      const response = await fetch(
+        'https://api.frankfurter.dev/v1/latest?base=INR&symbols=USD,JPY,EUR,GBP',
+        { cache: 'no-store', signal: controller.signal }
+      );
+      if (!response.ok) throw new Error(`Exchange rate request failed (${response.status}).`);
+      const result = await response.json();
+      const rates = {};
+      for (const code of CURRENCIES) {
+        if (code === 'INR') continue;
+        const value = Number(result.rates && result.rates[code]);
+        if (!Number.isFinite(value) || value <= 0) throw new Error(`Missing ${code} exchange rate.`);
+        rates[code] = value;
+      }
+      exchangeRates = rates;
+      exchangeRateDate = String(result.date || new Date().toISOString().slice(0, 10));
+      exchangeRateMode = 'live';
+      try {
+        localStorage.setItem(RATE_STORAGE_KEY, JSON.stringify({ date: exchangeRateDate, rates }));
+      } catch {
+        // Conversion remains available for this session when storage is disabled.
+      }
+    } catch {
+      if (!Object.keys(exchangeRates).length) exchangeRateMode = 'unavailable';
+    } finally {
+      window.clearTimeout(timeout);
+      updateCurrencyPresentation();
+    }
+  }
+
+  document.querySelectorAll('[data-language-select]').forEach((select) => {
+    select.addEventListener('change', () => {
+      uiLanguage = UI_TRANSLATIONS[select.value] ? select.value : 'en';
+      try { localStorage.setItem(LANGUAGE_STORAGE_KEY, uiLanguage); } catch { /* Language stays active for this page. */ }
+      translatePage();
+      updateCurrencyPresentation();
+    });
+  });
+  document.querySelectorAll('[data-currency-select]').forEach((select) => {
+    select.addEventListener('change', () => {
+      displayCurrency = CURRENCIES.includes(select.value) ? select.value : 'INR';
+      try { localStorage.setItem(CURRENCY_STORAGE_KEY, displayCurrency); } catch { /* Currency stays active for this page. */ }
+      updateCurrencyPresentation();
+    });
+  });
+  translatePage();
+  const pricingTranslationRoot = document.getElementById('motionPricingGridRoot');
+  if (pricingTranslationRoot && typeof MutationObserver === 'function') {
+    new MutationObserver(() => translatePage()).observe(pricingTranslationRoot, {
+      childList: true,
+      subtree: true,
+    });
+  }
+
   const PLAN_KEY_BY_NAME = {
     'Starter / Solo': 'starter',
     'Shop Pro': 'pro',
@@ -2281,6 +2525,7 @@
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
+    updateCurrencyPresentation();
   }
 
   billingTabs.forEach((tab) => {
@@ -2419,6 +2664,7 @@
     authIntro.textContent = currentSession && currentSession.mode === 'user'
       ? 'Switch accounts or sign in to a different A.R.V.E.N profile.'
       : 'Sign in or create an account to unlock live testing. You can also explore the app in demo preview.';
+    translatePage();
     authGateNotice.textContent = message;
     authGateNotice.hidden = !message;
     closeAuthModalBtn.hidden = !currentSession;
@@ -3142,10 +3388,12 @@
     const pricing = (PRICING_TABLE[cycle] || PRICING_TABLE.monthly)[planKey];
     const addonCost = hardwareAddonToggle.checked ? 499 : 0;
     const total = pricing.numeric + addonCost;
+    const translatedPlanName = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)[`plan.${planKey}.name`] || planName;
+    const translatedCheckout = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)['checkout.header'];
 
     const title = document.getElementById('modalTitle');
     const featureList = document.getElementById('summaryPlanFeatures');
-    if (title) title.textContent = `${planName} Checkout`;
+    if (title) title.textContent = `${translatedPlanName} ${translatedCheckout}`;
     if (featureList) {
       featureList.replaceChildren(...PLAN_FEATURES[planKey].map((feature) => {
         const item = document.createElement('li');
@@ -3154,13 +3402,15 @@
       }));
     }
 
-    summaryPlanLabel.textContent = `${planName} (${pricing.amount}${
+    summaryPlanLabel.textContent = `${translatedPlanName} (${pricing.amount}${
       pricing.period === 'Lifetime' ? ' Lifetime' : pricing.period
     })`;
     summaryPromptLimit.textContent = formatPromptLimit(PLAN_PROMPT_LIMITS[planKey]);
     checkoutTotalAmount.textContent = `₹${total.toLocaleString('en-IN')}`;
     const orderPlan = document.getElementById('checkoutOrderPlan');
-    if (orderPlan) orderPlan.textContent = `${planName} · ${pricing.amount}${pricing.period === 'Lifetime' ? ' Lifetime' : pricing.period}`;
+    if (orderPlan) orderPlan.textContent = `${translatedPlanName} · ${pricing.amount}${pricing.period === 'Lifetime' ? ` ${translatedCheckout}` : pricing.period}`;
+    updateCurrencyPresentation();
+    updateCurrencyPresentation();
   }
 
   function addPlanToCart(planName) {
@@ -3761,12 +4011,15 @@
   // Initial Setup
   saveVoiceKey(selectedVoiceKey);
   renderAuthHeader();
+  translatePage();
   renderAlertPreferences();
   if (currentSession?.mode === 'user') loadAlertPreferences();
   if (currentSession?.mode === 'user') loadUserPlan();
   refreshWaitlistBadge();
   renderResponseView(INITIAL_PREVIEW);
   applyBillingCycle('monthly');
+  updateCurrencyPresentation();
+  refreshExchangeRates();
   updateMicVisuals();
   initScrollReveals();
   if (document.body.dataset.route === 'home') {
