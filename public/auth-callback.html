@@ -105,6 +105,20 @@
             throw new Error(loginResult.error || 'Unable to log the login event.');
           }
 
+          // Admin access is granted only by the server after it verifies this token
+          // and confirms the user's email appears in ADMIN_EMAILS.
+          try {
+            await fetch('/api/admin/session', {
+              method: 'POST',
+              headers: { Authorization: `Bearer ${session.access_token}` },
+              credentials: 'same-origin',
+              cache: 'no-store',
+              signal,
+            });
+          } catch {
+            // Ordinary signed-in users continue without an admin cookie.
+          }
+
           const planResponse = await fetch('/api/user-plan', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

@@ -4,399 +4,133 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta name="robots" content="noindex,nofollow" />
-  <title>ARVEN Admin Terminal</title>
+  <title>A.R.V.E.N. · Plan approvals</title>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07090d;
-      --panel: #0d1118;
-      --panel-2: #111722;
-      --line: #263241;
-      --text: #e8edf4;
-      --muted: #8b96a7;
-      --green: #66f2ad;
-      --gold: #f3c15f;
-      --red: #ff6b6b;
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(102,242,173,.08), transparent 28%),
-        var(--bg);
-      color: var(--text);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-    }
-    button, input { font: inherit; }
-    .shell {
-      width: min(1180px, calc(100% - 32px));
-      margin: 24px auto;
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      background: rgba(13,17,24,.96);
-      box-shadow: 0 24px 80px rgba(0,0,0,.42);
-    }
-    .bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      padding: 12px 16px;
-      border-bottom: 1px solid var(--line);
-      background: #090c11;
-      color: var(--muted);
-      font-size: 12px;
-    }
-    .dots { display: inline-flex; gap: 7px; }
-    .dot { width: 9px; height: 9px; border-radius: 50%; background: #384354; }
-    .dot:first-child { background: var(--red); }
-    .dot:nth-child(2) { background: var(--gold); }
-    .dot:nth-child(3) { background: var(--green); }
-    .login-wrap {
-      min-height: 560px;
-      display: grid;
-      place-items: center;
-      padding: 32px;
-    }
-    .login {
-      width: min(430px, 100%);
-      padding: 28px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      background: var(--panel-2);
-    }
-    .prompt { color: var(--green); margin-bottom: 12px; }
-    h1 { margin: 0 0 8px; font-size: 24px; }
-    .sub { color: var(--muted); line-height: 1.6; margin: 0 0 22px; }
-    label { display: block; color: var(--muted); font-size: 12px; margin-bottom: 8px; }
-    input {
-      width: 100%;
-      padding: 12px 13px;
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      background: #080b10;
-      color: var(--text);
-      outline: none;
-    }
-    input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(102,242,173,.12); }
-    .btn {
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 10px 14px;
-      background: #17202d;
-      color: var(--text);
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .btn.primary { width: 100%; margin-top: 14px; background: var(--green); color: #07120d; border-color: var(--green); font-weight: 700; }
-    .btn:hover { filter: brightness(1.08); }
-    .btn:disabled { opacity: .55; cursor: wait; }
-    .error { min-height: 20px; margin-top: 12px; color: var(--red); font-size: 12px; }
-    .dashboard { padding: 18px; }
-    .dashboard-head {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-bottom: 16px;
-    }
-    .dashboard h2 { margin: 0 0 5px; font-size: 18px; }
-    .dashboard p { margin: 0; color: var(--muted); font-size: 12px; }
-    .toolbar { display: flex; gap: 8px; flex-wrap: wrap; }
-    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
-    .tab[aria-selected="true"] { border-color: var(--green); color: var(--green); }
-    .tab { position: relative; isolation: isolate; overflow: hidden; }
-    .admin-filter-active-indicator {
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      border-radius: inherit;
-      background: rgba(102,242,173,.12);
-    }
-    .warning {
-      display: none;
-      margin: 12px 0;
-      padding: 10px 12px;
-      border: 1px solid rgba(243,193,95,.35);
-      border-radius: 8px;
-      color: var(--gold);
-      background: rgba(243,193,95,.07);
-      font-size: 12px;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-    }
-    table { width: 100%; border-collapse: collapse; min-width: 860px; }
-    th, td { padding: 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; }
-    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .08em; background: #090c11; }
-    td { font-size: 12px; }
-    tr:last-child td { border-bottom: 0; }
-    .kind { color: var(--green); }
-    .muted { color: var(--muted); }
-    .wa { white-space: nowrap; color: #07120d; background: #25d366; border-color: #25d366; font-weight: 700; }
-    .wa.disabled { opacity: .35; pointer-events: none; }
-    .empty { padding: 32px; color: var(--muted); text-align: center; }
-    [hidden] { display: none !important; }
+    :root { color-scheme: dark; --bg:#080b10; --panel:#111722; --line:#293548; --text:#f8fafc; --muted:#cbd5e1; --accent:#66f2ad; --red:#ff8b8b; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; padding:24px; color:var(--text); background:radial-gradient(circle at 15% 0,rgba(102,242,173,.09),transparent 30%),var(--bg); font:15px/1.5 Inter,system-ui,sans-serif; }
+    main { width:min(1120px,100%); margin:0 auto; }
+    header { display:flex; align-items:center; justify-content:space-between; gap:16px; margin-bottom:26px; }
+    h1 { margin:0; font-size:clamp(1.5rem,4vw,2rem); }
+    .eyebrow { margin:0 0 6px; color:var(--accent); font: .72rem ui-monospace,monospace; letter-spacing:.12em; text-transform:uppercase; }
+    .refresh { border:1px solid var(--line); border-radius:10px; padding:10px 14px; color:var(--text); background:#17202d; cursor:pointer; transition:transform .18s ease,border-color .18s ease; }
+    .refresh:hover { transform:translateY(-2px); border-color:var(--accent); }
+    .panel { overflow:hidden; border:1px solid var(--line); border-radius:16px; background:rgba(17,23,34,.94); box-shadow:0 24px 70px rgba(0,0,0,.32); }
+    .panel-head { display:flex; justify-content:space-between; gap:16px; padding:20px 24px; border-bottom:1px solid var(--line); }
+    .panel-head h2 { margin:0; font-size:1.05rem; }
+    #status { margin:4px 0 0; color:var(--muted); font-size:.86rem; }
+    .table-wrap { overflow-x:auto; }
+    table { width:100%; border-collapse:collapse; min-width:760px; }
+    th,td { padding:14px 18px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; }
+    th { color:var(--muted); font: .7rem ui-monospace,monospace; letter-spacing:.08em; text-transform:uppercase; }
+    td small { display:block; color:var(--muted); }
+    .actions { display:flex; gap:8px; }
+    .action { border:1px solid var(--line); border-radius:8px; padding:8px 12px; color:var(--text); background:#17202d; cursor:pointer; transition:transform .18s ease,filter .18s ease; }
+    .action:hover { transform:translateY(-1px); filter:brightness(1.12); }
+    .approve { border-color:var(--accent); color:#07120d; background:var(--accent); font-weight:700; }
+    .reject { border-color:rgba(255,139,139,.4); color:#ffd0d0; background:rgba(255,139,139,.08); }
+    button:disabled { opacity:.55; cursor:wait; transform:none; }
+    #empty { padding:36px 20px; color:var(--muted); text-align:center; }
+    @media (max-width:600px) { body { padding:16px; } .panel-head { padding:16px; } header { align-items:flex-start; } }
+    @media (prefers-reduced-motion:reduce) { *,*::before,*::after { animation-duration:.01ms!important; transition-duration:.01ms!important; scroll-behavior:auto!important; } }
   </style>
 </head>
 <body>
-  <main class="shell">
-    <div class="bar">
-      <span class="dots"><i class="dot"></i><i class="dot"></i><i class="dot"></i></span>
-      <span>ARVEN // SECURE ADMIN TERMINAL</span>
-      <span id="clock">--:--:--</span>
-    </div>
-
-    <section id="loginView" class="login-wrap">
-      <form id="loginForm" class="login">
-        <div class="prompt">$ sudo arven-admin</div>
-        <h1>Restricted access</h1>
-        <p class="sub">Enter the admin password. Authentication is checked by the server before any Supabase logs are read.</p>
-        <label for="password">ADMIN PASSWORD</label>
-        <input id="password" type="password" autocomplete="current-password" required />
-        <button id="loginButton" class="btn primary" type="submit">Authenticate</button>
-        <div id="loginError" class="error" role="alert"></div>
-      </form>
-    </section>
-
-    <section id="dashboardView" class="dashboard" hidden>
-      <div class="dashboard-head">
-        <div>
-          <h2>Live Supabase logs</h2>
-          <p id="lastUpdated">Waiting for data...</p>
-        </div>
-        <div class="toolbar">
-          <button id="refreshButton" class="btn" type="button">Refresh</button>
-          <button id="logoutButton" class="btn" type="button">Lock terminal</button>
-        </div>
-      </div>
-      <div id="motionAdminTabsRoot"></div>
-      <div id="warning" class="warning"></div>
+  <main>
+    <header>
+      <div><p class="eyebrow">A.R.V.E.N. · Operator</p><h1>Plan approvals</h1></div>
+      <button id="refresh" class="refresh" type="button">Refresh requests</button>
+    </header>
+    <section class="panel" aria-labelledby="pendingTitle">
+      <div class="panel-head"><div><h2 id="pendingTitle">Pending plan requests</h2><p id="status" role="status">Loading requests…</p></div></div>
       <div class="table-wrap">
         <table>
-          <thead>
-            <tr>
-              <th>Time</th>
-              <th>Type</th>
-              <th>Customer</th>
-              <th>Phone</th>
-              <th>Item / Status</th>
-              <th>Action</th>
-            </tr>
-          </thead>
-          <tbody id="logRows"></tbody>
+          <thead><tr><th>Request</th><th>Customer</th><th>Plan</th><th>Payment</th><th>Submitted</th><th>Actions</th></tr></thead>
+          <tbody id="requests"></tbody>
         </table>
-        <div id="emptyState" class="empty" hidden>No matching logs.</div>
+        <div id="empty" hidden>No pending plan requests.</div>
       </div>
     </section>
   </main>
-
-  <div id="motionRoot"></div>
-  <script src="/motion-react.js?v=20261225d"></script>
   <script>
     (() => {
-      const loginView = document.getElementById('loginView');
-      const dashboardView = document.getElementById('dashboardView');
-      const loginForm = document.getElementById('loginForm');
-      const passwordInput = document.getElementById('password');
-      const loginButton = document.getElementById('loginButton');
-      const loginError = document.getElementById('loginError');
-      const refreshButton = document.getElementById('refreshButton');
-      const logoutButton = document.getElementById('logoutButton');
-      const logRows = document.getElementById('logRows');
-      const emptyState = document.getElementById('emptyState');
-      const warning = document.getElementById('warning');
-      const lastUpdated = document.getElementById('lastUpdated');
-      const tabs = Array.from(document.querySelectorAll('[data-filter]'));
+      const rows = document.getElementById('requests');
+      const status = document.getElementById('status');
+      const empty = document.getElementById('empty');
+      const refresh = document.getElementById('refresh');
+      const money = (value) => new Intl.NumberFormat('en-IN', { style: 'currency', currency: 'INR', maximumFractionDigits: 0 }).format(Number(value) || 0);
+      const cell = (value) => { const td = document.createElement('td'); td.textContent = value || '—'; return td; };
 
-      let adminPassword = '';
-      let currentFilter = 'all';
-      let logs = [];
-
-      function updateClock() {
-        document.getElementById('clock').textContent =
-          new Date().toLocaleTimeString([], { hour12: false });
-      }
-      updateClock();
-      setInterval(updateClock, 1000);
-
-      function escapeHtml(value) {
-        return String(value || '')
-          .replace(/&/g, '&amp;')
-          .replace(/</g, '&lt;')
-          .replace(/>/g, '&gt;')
-          .replace(/"/g, '&quot;')
-          .replace(/'/g, '&#039;');
-      }
-
-      function formatPhone(raw) {
-        const digits = String(raw || '').replace(/\D/g, '');
-        if (!digits) return '';
-        return digits.length === 10 ? `91${digits}` : digits;
-      }
-
-      function whatsappHref(row) {
-        const phone = formatPhone(row.phone);
-        if (!phone) return '';
-        const message = `Namaste ${row.name || 'there'}, this is A.R.V.E.N · SYNO AI.`;
-        return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
-      }
-
-      function formatTime(value) {
-        const date = new Date(value);
-        return Number.isNaN(date.getTime()) ? 'Unknown time' : date.toLocaleString();
-      }
-
-      function renderRows() {
-        const filtered = currentFilter === 'all'
-          ? logs
-          : logs.filter((row) => row.kind === currentFilter);
-        logRows.replaceChildren();
-        emptyState.hidden = filtered.length > 0;
-
-        for (const row of filtered) {
-          const tr = document.createElement('tr');
-          const href = whatsappHref(row);
-          const approveButton =
-            row.kind === 'checkout'
-              ? `<button class="btn primary" type="button" data-approve="${escapeHtml(row.id)}">${
-                  row.status === 'pending' ? 'Verify & Approve' : 'Sync Plan'
-                }</button>`
-              : '';
-          tr.innerHTML = `
-            <td class="muted">${escapeHtml(formatTime(row.createdAt))}</td>
-            <td class="kind">${escapeHtml(row.label)}</td>
-            <td>${escapeHtml(row.name)}</td>
-            <td>${escapeHtml(row.phone || '—')}</td>
-            <td>
-              ${escapeHtml(row.item || '—')}<br />
-              <span class="muted">${escapeHtml(row.status || '')}${row.amount ? ` · ₹${Number(row.amount).toLocaleString('en-IN')}` : ''}</span>
-            </td>
-            <td>
-              <a class="btn wa ${href ? '' : 'disabled'}" ${href ? `href="${escapeHtml(href)}"` : 'aria-disabled="true"'} target="_blank" rel="noopener noreferrer">
-                Message on WhatsApp
-              </a>
-              ${approveButton}
-            </td>
-          `;
-          logRows.append(tr);
+      async function loadRequests() {
+        refresh.disabled = true;
+        status.textContent = 'Loading requests…';
+        try {
+          const response = await fetch('/api/admin/requests', { credentials: 'same-origin', cache: 'no-store' });
+          const result = await response.json();
+          if (!response.ok || !result.ok) throw new Error(result.error || `Request failed (${response.status})`);
+          rows.replaceChildren();
+          const requests = Array.isArray(result.requests) ? result.requests : [];
+          empty.hidden = requests.length > 0;
+          for (const request of requests) {
+            const row = document.createElement('tr');
+            row.append(cell(String(request.id || '').slice(0, 12)));
+            const customer = cell(request.customer_name || request.user_id);
+            const details = document.createElement('small');
+            details.textContent = [request.email, request.customer_phone].filter(Boolean).join(' · ');
+            customer.append(details);
+            row.append(customer);
+            row.append(cell(request.item_name));
+            const payment = cell(money(request.amount));
+            const utr = document.createElement('small');
+            utr.textContent = request.utr ? `UTR ${request.utr}` : 'No UTR supplied';
+            payment.append(utr);
+            row.append(payment);
+            row.append(cell(request.created_at ? new Date(request.created_at).toLocaleString() : '—'));
+            const actions = document.createElement('td');
+            const group = document.createElement('div');
+            group.className = 'actions';
+            for (const [action, label, className] of [['approve', 'Approve', 'approve'], ['reject', 'Reject', 'reject']]) {
+              const button = document.createElement('button');
+              button.type = 'button';
+              button.className = `action ${className}`;
+              button.textContent = label;
+              button.addEventListener('click', () => updateRequest(request.id, action, row));
+              group.append(button);
+            }
+            actions.append(group);
+            row.append(actions);
+            rows.append(row);
+          }
+          status.textContent = `${requests.length} pending ${requests.length === 1 ? 'request' : 'requests'}`;
+        } catch (error) {
+          status.textContent = error.message || 'Unable to load pending requests.';
+          if (/unauthorized|forbidden/i.test(status.textContent)) window.location.replace('/');
+        } finally {
+          refresh.disabled = false;
         }
       }
 
-      async function loadLogs() {
-        refreshButton.disabled = true;
-        loginError.textContent = '';
+      async function updateRequest(id, action, row) {
+        const buttons = Array.from(row.querySelectorAll('button'));
+        buttons.forEach((button) => { button.disabled = true; });
         try {
-          const response = await fetch('/api/admin/logs', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            cache: 'no-store',
-            body: JSON.stringify({ password: adminPassword }),
+          const response = await fetch(`/api/admin/requests/${encodeURIComponent(id)}/${action}`, {
+            method: 'POST', credentials: 'same-origin', cache: 'no-store',
           });
           const result = await response.json();
-          if (!response.ok || !result.ok) {
-            throw new Error(result.error || `Admin request failed (${response.status})`);
-          }
-          logs = Array.isArray(result.logs) ? result.logs : [];
-          warning.style.display = result.warnings && result.warnings.length ? 'block' : 'none';
-          warning.textContent = result.warnings ? result.warnings.join(' · ') : '';
-          lastUpdated.textContent = `Last refreshed ${new Date().toLocaleString()}`;
-          renderRows();
+          if (!response.ok || !result.ok) throw new Error(result.error || `Update failed (${response.status})`);
+          row.remove();
+          const remaining = rows.children.length;
+          empty.hidden = remaining > 0;
+          status.textContent = `${remaining} pending ${remaining === 1 ? 'request' : 'requests'}`;
         } catch (error) {
-          if (responseStatusIsUnauthorized(error)) {
-            lockTerminal();
-          }
-          loginError.textContent = error.message || 'Unable to load admin logs.';
-        } finally {
-          refreshButton.disabled = false;
+          status.textContent = error.message || 'Unable to update plan request.';
+          buttons.forEach((button) => { button.disabled = false; });
+          if (/unauthorized|forbidden/i.test(status.textContent)) window.location.replace('/');
         }
       }
-
-      function responseStatusIsUnauthorized(error) {
-        return /unauthorized|401/i.test(error.message || '');
-      }
-
-      function lockTerminal() {
-        adminPassword = '';
-        passwordInput.value = '';
-        dashboardView.hidden = true;
-        loginView.hidden = false;
-        loginError.textContent = 'Session locked. Authenticate again.';
-        setTimeout(() => passwordInput.focus(), 50);
-      }
-
-      loginForm.addEventListener('submit', async (event) => {
-        event.preventDefault();
-        loginButton.disabled = true;
-        loginError.textContent = '';
-        adminPassword = passwordInput.value;
-        try {
-          await loadLogs();
-          if (logs.length || !loginError.textContent) {
-            loginView.hidden = true;
-            dashboardView.hidden = false;
-          }
-        } finally {
-          loginButton.disabled = false;
-        }
-      });
-
-      refreshButton.addEventListener('click', loadLogs);
-      logoutButton.addEventListener('click', lockTerminal);
-
-      logRows.addEventListener('click', async (event) => {
-        const button = event.target.closest('[data-approve]');
-        if (!button) return;
-        button.disabled = true;
-        try {
-          const response = await fetch('/api/admin/approve', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            cache: 'no-store',
-            body: JSON.stringify({
-              password: adminPassword,
-              purchase_id: button.dataset.approve,
-            }),
-          });
-          const result = await response.json();
-          if (!response.ok || !result.ok) {
-            throw new Error(result.error || `Approval failed (${response.status})`);
-          }
-          try {
-            localStorage.setItem(
-              'arven_syno_plan_updated',
-              JSON.stringify({
-                userId: result.userPlan?.user_id || '',
-                updatedAt: new Date().toISOString(),
-              })
-            );
-          } catch {
-            // Approval succeeded; the main tab can refresh manually if storage is unavailable.
-          }
-          await loadLogs();
-        } catch (error) {
-          warning.style.display = 'block';
-          warning.textContent = error.message || 'Unable to approve purchase.';
-          button.disabled = false;
-        }
-      });
-
-      tabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          currentFilter = tab.dataset.filter;
-          if (window.motionApp) window.motionApp.setAdminFilter(currentFilter);
-          tabs.forEach((item) => item.setAttribute('aria-selected', String(item === tab)));
-          renderRows();
-        });
-      });
+      refresh.addEventListener('click', loadRequests);
+      loadRequests();
     })();
   </script>
 </body>

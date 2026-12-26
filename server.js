@@ -15,7 +15,13 @@ const {
   saveNotificationPreferences,
 } = require('./lib/notificationPreferences');
 const { recordUserLogin, recordPurchase, recordEvent } = require('./lib/backendEvents');
-const { getAdminLogs, approvePurchase } = require('./lib/adminLogs');
+const {
+  getAdminLogs,
+  approvePurchase,
+  getPendingPlanRequests,
+  updatePendingPlanRequest,
+} = require('./lib/adminLogs');
+const { getBearerToken, requireAdminRequest, verifyAdminToken } = require('./lib/adminAuth');
 const { ensureUserPlan, consumePrompt, upsertUserPlan } = require('./lib/userPlans');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
@@ -427,6 +433,75 @@ function createRequestHandler(options = {}) {
       return;
     }
 
+    if (req.method === 'POST' && pathname === '/api/admin/session') {
+      try {
+        await verifyAdminToken(getBearerToken(req), {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        const secure =
+          req.socket?.encrypted ||
+          String(req.headers['x-forwarded-proto'] || '').toLowerCase() === 'https' ||
+          String((options.env || process.env).NODE_ENV || '').toLowerCase() === 'production';
+        res.writeHead(204, {
+          'Cache-Control': 'no-store',
+          'Set-Cookie': `arven_admin_access=${encodeURIComponent(getBearerToken(req))}; Path=/; HttpOnly; SameSite=Strict; Max-Age=3600${secure ? '; Secure' : ''}`,
+        });
+        res.end();
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to authorize admin session.',
+        });
+      }
+      return;
+    }
+
+    if (req.method === 'GET' && pathname === '/api/admin/requests') {
+      try {
+        await requireAdminRequest(req, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        const result = await getPendingPlanRequests({
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        sendJson(res, 200, { ok: true, ...result });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to load pending plan requests.',
+        });
+      }
+      return;
+    }
+
+    const planRequestAction = pathname.match(/^\/api\/admin\/requests\/([^/]+)\/(approve|reject)$/);
+    if (req.method === 'POST' && planRequestAction) {
+      try {
+        await requireAdminRequest(req, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
+        const result = await updatePendingPlanRequest(
+          decodeURIComponent(planRequestAction[1]),
+          planRequestAction[2],
+          { env: options.env || process.env, fetchImpl: options.fetchImpl }
+        );
+        sendJson(res, 200, { ok: true, ...result });
+      } catch (err) {
+        const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+        sendJson(res, status, {
+          ok: false,
+          error: err && err.message ? err.message : 'Unable to update plan request.',
+        });
+      }
+      return;
+    }
+
     if (req.method === 'POST' && pathname === '/api/cart') {
       try {
         const rawBuffer = await readRawBody(req, 16 * 1024);
@@ -457,9 +532,14 @@ function createRequestHandler(options = {}) {
 
     if (req.method === 'POST' && pathname === '/api/admin/logs') {
       try {
+        await requireAdminRequest(req, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
         const rawBuffer = await readRawBody(req, 16 * 1024);
-        const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
-        const result = await getAdminLogs(body.password, {
+        if (rawBuffer.length) JSON.parse(rawBuffer.toString('utf8'));
+        const result = await getAdminLogs('', {
+          authorizedUser: true,
           env: options.env || process.env,
           fetchImpl: options.fetchImpl,
         });
@@ -476,9 +556,14 @@ function createRequestHandler(options = {}) {
 
     if (req.method === 'POST' && pathname === '/api/admin/approve') {
       try {
+        await requireAdminRequest(req, {
+          env: options.env || process.env,
+          fetchImpl: options.fetchImpl,
+        });
         const rawBuffer = await readRawBody(req, 16 * 1024);
         const body = rawBuffer.length ? JSON.parse(rawBuffer.toString('utf8')) : {};
-        const result = await approvePurchase(body.password, body.purchase_id, {
+        const result = await approvePurchase('', body.purchase_id, {
+          authorizedUser: true,
           env: options.env || process.env,
           fetchImpl: options.fetchImpl,
         });
@@ -565,7 +650,25 @@ function createRequestHandler(options = {}) {
 
     if (req.method === 'GET') {
       if (pathname === '/admin') {
-        serveStaticFile('/admin.html', res, { noStore: true });
+        try {
+          await requireAdminRequest(req, {
+            env: options.env || process.env,
+            fetchImpl: options.fetchImpl,
+          });
+          serveStaticFile('/admin.html', res, { noStore: true });
+        } catch (err) {
+          const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
+          if (status === 401 || status === 403) {
+            res.writeHead(302, { Location: '/', 'Cache-Control': 'no-store' });
+            res.end();
+          } else {
+            res.writeHead(status, {
+              'Content-Type': 'text/plain; charset=utf-8',
+              'Cache-Control': 'no-store',
+            });
+            res.end(err && err.message ? err.message : 'Admin access is unavailable.');
+          }
+        }
       } else if (pathname === '/auth/callback') {
         serveStaticFile('/auth-callback.html', res, { noStore: true });
       } else if (pathname === '/terms') {
@@ -576,6 +679,9 @@ function createRequestHandler(options = {}) {
         serveStaticFile('/plans-policy.html', res, { noStore: true });
       } else if (['/', '/synoai', '/studio', '/analytics', '/shop', '/cart', '/checkout'].includes(pathname)) {
         serveStaticFile('/index.html', res, { noStore: true });
+      } else if (pathname === '/admin.html') {
+        res.writeHead(302, { Location: '/admin', 'Cache-Control': 'no-store' });
+        res.end();
       } else {
         serveStaticFile(pathname, res, {
           noStore: ['.html', '.js', '.css'].includes(path.extname(pathname).toLowerCase()),
