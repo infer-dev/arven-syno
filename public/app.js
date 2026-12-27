@@ -3225,7 +3225,7 @@
     return `arven_feedback_prompted_${encodeURIComponent(String(userId || '').trim())}`;
   }
 
-  function applyThemePreferences(theme, contrast) {
+  function applyThemePreferences(theme, contrast, persist = true) {
     const validThemes = ['dark', 'light', 'obsidian'];
     const validContrasts = ['standard', 'high'];
     const nextTheme = validThemes.includes(theme) ? theme : 'dark';
@@ -3234,11 +3234,13 @@
     document.documentElement.dataset.arvenContrast = nextContrast;
     if (arvenThemeSelect) arvenThemeSelect.value = nextTheme;
     if (arvenContrastSelect) arvenContrastSelect.value = nextContrast;
-    try {
-      localStorage.setItem('arven_theme', nextTheme);
-      localStorage.setItem('arven_contrast', nextContrast);
-    } catch {
-      // Current page still applies the preference when storage is unavailable.
+    if (persist) {
+      try {
+        localStorage.setItem('arven_theme', nextTheme);
+        localStorage.setItem('arven_contrast', nextContrast);
+      } catch {
+        // Current page still applies the preference when storage is unavailable.
+      }
     }
   }
 
@@ -3366,6 +3368,11 @@
     button.addEventListener('click', openThemePreferences);
   });
   document.getElementById('closeThemePreferencesBtn').addEventListener('click', closeThemePreferences);
+  [arvenThemeSelect, arvenContrastSelect].forEach((select) => {
+    select.addEventListener('change', () => {
+      applyThemePreferences(arvenThemeSelect.value, arvenContrastSelect.value);
+    });
+  });
   document.getElementById('saveThemePreferencesBtn').addEventListener('click', () => {
     applyThemePreferences(arvenThemeSelect.value, arvenContrastSelect.value);
     closeThemePreferences();
@@ -3373,6 +3380,11 @@
   });
   themePreferencesModal.addEventListener('click', (event) => {
     if (event.target === themePreferencesModal) closeThemePreferences();
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'arven_theme' || event.key === 'arven_contrast') {
+      applyThemePreferences(readPreference('arven_theme', 'dark'), readPreference('arven_contrast', 'standard'), false);
+    }
   });
   if (synoPreviewCta) {
     synoPreviewCta.addEventListener('click', (event) => {

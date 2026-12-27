@@ -119,3 +119,30 @@ html[data-arven-theme="light"] .syno-theme-form > label { color: #334155; }
 html[data-arven-theme="light"] .syno-theme-form select { color: #0f172a; background: #f8fafc; border-color: #64748b; }
 html[data-arven-contrast="high"] :is(.syno-hero-copy p,.syno-voice-caption,.syno-message,.syno-theme-form > label) { color: #f8fafc; }
 html[data-arven-theme="light"][data-arven-contrast="high"] :is(.syno-hero-copy p,.syno-voice-caption,.syno-message,.syno-theme-form > label) { color: #0f172a; }
+
+html[data-arven-theme="obsidian"] .syno-2070-body { color: #f8fafc; background: #030712; }
+html[data-arven-theme="obsidian"] .syno-2070-nav { color: #f8fafc; background: rgba(3,7,18,.94); border-color: rgba(203,213,225,.22); }
+html[data-arven-theme="obsidian"] :is(.syno-hero-panel,.syno-chat-panel,.syno-voice-panel,.syno-gate) { color: #f8fafc; background: #0b1220; border-color: rgba(203,213,225,.22); }
+html[data-arven-theme="obsidian"] :is(.syno-message,.syno-composer,.syno-nav-button,.syno-theme-dialog) { background: #111827; border-color: rgba(203,213,225,.3); }
+html[data-arven-theme="obsidian"] :is(.syno-hero-copy h1,.syno-panel-heading h2,.syno-gate h2,.syno-message,.syno-composer textarea,.syno-theme-dialog,.syno-dialog-close) { color: #f8fafc; }
+html[data-arven-theme="obsidian"] :is(.syno-hero-copy p,.syno-voice-caption,.syno-gate p,.syno-theme-form > label) { color: #e2e8f0; }
+html[data-arven-theme="obsidian"] .syno-theme-form select { color: #f8fafc; background: #030712; border-color: #94a3b8; }
+
+html[data-arven-contrast="high"] .syno-2070-body {
+  --syno-high-text: #fff;
+  --syno-high-border: rgba(255,255,255,.86);
+}
+html[data-arven-theme="light"][data-arven-contrast="high"] .syno-2070-body {
+  --syno-high-text: #020617;
+  --syno-high-border: rgba(2,6,23,.86);
+}
+html[data-arven-contrast="high"] .syno-2070-body :is(.syno-nav-status,.syno-hero-meta,.syno-hero-copy p,.syno-panel-heading h2,.syno-message,.syno-message p,.syno-voice-caption,.syno-disclaimer,.syno-gate p,.syno-theme-form > label,.syno-voice-select-label) {
+  color: var(--syno-high-text);
+}
+html[data-arven-contrast="high"] .syno-2070-body :is(.syno-hero-panel,.syno-chat-panel,.syno-voice-panel,.syno-gate,.syno-message,.syno-composer,.syno-nav-button,.syno-theme-dialog,.syno-theme-form select,.syno-primary-button,.syno-secondary-button) {
+  border-color: var(--syno-high-border);
+}
+html[data-arven-contrast="high"] .syno-2070-body :is(button, a, textarea, select):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}

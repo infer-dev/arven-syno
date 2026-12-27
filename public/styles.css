@@ -8879,3 +8879,138 @@ html[data-arven-theme="light"][data-arven-contrast="high"] {
     scroll-behavior: auto !important;
   }
 }
+
+/* Keep saved display preferences in control of each public app route. */
+html[data-arven-theme="dark"] body[data-route="home"],
+html[data-arven-theme="dark"] body[data-route="synoai"],
+html[data-arven-theme="dark"] body[data-route="analytics"],
+html[data-arven-theme="dark"] body[data-route="shop"],
+html[data-arven-theme="obsidian"] body[data-route="home"],
+html[data-arven-theme="obsidian"] body[data-route="synoai"],
+html[data-arven-theme="obsidian"] body[data-route="analytics"],
+html[data-arven-theme="obsidian"] body[data-route="shop"] {
+  --bg-obsidian: #0c0e12;
+  --bg-card: #15181e;
+  --bg-elevated: #1c2027;
+  --text-primary: #f8fafc;
+  --text-secondary: #e2e8f0;
+  --text-muted: #cbd5e1;
+  --border-zinc: rgba(226, 232, 240, .16);
+  --border-zinc-strong: rgba(226, 232, 240, .34);
+  --accent: #e9a85a;
+  --accent-rgb: 233, 168, 90;
+  --landing-bg: var(--bg-obsidian);
+  --landing-alt: var(--bg-elevated);
+  --landing-surface: var(--bg-card);
+  --landing-ink: var(--text-primary);
+  --landing-muted: var(--text-secondary);
+  --landing-subtle: var(--text-muted);
+  --landing-line: var(--border-zinc);
+  --landing-line-strong: var(--border-zinc-strong);
+  --landing-blue: var(--accent);
+  --landing-blue-hover: var(--brass-bright);
+  --landing-live-bg: rgba(34, 197, 153, .12);
+  --landing-live-ink: #86efac;
+  --landing-partial-bg: var(--bg-elevated);
+  --landing-partial-ink: var(--text-secondary);
+  --landing-planned-bg: var(--bg-elevated);
+  --landing-planned-ink: var(--text-secondary);
+  color: var(--text-primary);
+  color-scheme: dark;
+  background: var(--bg-obsidian);
+}
+
+html[data-arven-theme="obsidian"] body[data-route="home"],
+html[data-arven-theme="obsidian"] body[data-route="synoai"],
+html[data-arven-theme="obsidian"] body[data-route="analytics"],
+html[data-arven-theme="obsidian"] body[data-route="shop"] {
+  --bg-obsidian: #030712;
+  --bg-card: #0b1220;
+  --bg-elevated: #111827;
+  --border-zinc: rgba(203, 213, 225, .2);
+  --border-zinc-strong: rgba(233, 168, 90, .42);
+  --accent: #f2bd78;
+  --accent-rgb: 242, 189, 120;
+}
+
+html[data-arven-theme="dark"] body[data-route="synoai"] .workspace-main,
+html[data-arven-theme="dark"] body[data-route="analytics"] .workspace-main,
+html[data-arven-theme="dark"] body[data-route="shop"] .workspace-main,
+html[data-arven-theme="obsidian"] body[data-route="synoai"] .workspace-main,
+html[data-arven-theme="obsidian"] body[data-route="analytics"] .workspace-main,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .workspace-main,
+html[data-arven-theme="dark"] body[data-route="synoai"] .syno-studio-section,
+html[data-arven-theme="dark"] body[data-route="analytics"] .analytics-section,
+html[data-arven-theme="dark"] body[data-route="shop"] :is(.pricing-section, .hardware-section),
+html[data-arven-theme="obsidian"] body[data-route="synoai"] .syno-studio-section,
+html[data-arven-theme="obsidian"] body[data-route="analytics"] .analytics-section,
+html[data-arven-theme="obsidian"] body[data-route="shop"] :is(.pricing-section, .hardware-section) {
+  color: var(--text-primary);
+  background: var(--bg-obsidian);
+}
+
+html[data-arven-theme="dark"] body[data-route] :is(.glass-surface, .glass-card),
+html[data-arven-theme="obsidian"] body[data-route] :is(.glass-surface, .glass-card) {
+  color: var(--text-primary);
+  background: var(--bg-card);
+  border-color: var(--border-zinc);
+  box-shadow: 0 14px 38px rgba(0, 0, 0, .24);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+html[data-arven-theme="dark"] body[data-route] .landing-navbar,
+html[data-arven-theme="obsidian"] body[data-route] .landing-navbar {
+  color: var(--text-primary);
+  background: color-mix(in srgb, var(--bg-obsidian) 94%, transparent);
+  border-color: var(--border-zinc);
+}
+
+html[data-arven-theme="dark"] body[data-route] .landing-footer,
+html[data-arven-theme="obsidian"] body[data-route] .landing-footer {
+  color: var(--text-secondary);
+  background: var(--bg-card);
+  border-color: var(--border-zinc);
+}
+
+html[data-arven-theme="light"] body[data-route="home"],
+html[data-arven-theme="light"] body[data-route="synoai"],
+html[data-arven-theme="light"] body[data-route="analytics"],
+html[data-arven-theme="light"] body[data-route="shop"] {
+  color-scheme: light;
+}
+
+html[data-arven-contrast="high"] body[data-route] {
+  --text-secondary: var(--text-primary);
+  --text-muted: var(--text-primary);
+  --border-zinc: rgba(248, 250, 252, .58);
+  --border-zinc-strong: rgba(248, 250, 252, .88);
+  --landing-muted: var(--landing-ink);
+  --landing-subtle: var(--landing-ink);
+  --landing-line: var(--border-zinc);
+  --landing-line-strong: var(--border-zinc-strong);
+}
+
+html[data-arven-theme="light"][data-arven-contrast="high"] body[data-route] {
+  --text-primary: #020617;
+  --text-secondary: #020617;
+  --text-muted: #020617;
+  --border-zinc: rgba(2, 6, 23, .58);
+  --border-zinc-strong: rgba(2, 6, 23, .9);
+  --landing-ink: #020617;
+  --landing-muted: #020617;
+  --landing-subtle: #020617;
+}
+
+html[data-arven-contrast="high"] body[data-route] :is(button, input, select, textarea, .glass-surface, .glass-card, .modal-card, .summary-card, .landing-plan-card, .landing-trust-card, .landing-step-card, .landing-cap-card, .pricing-card, .pricing-table th, .pricing-table td) {
+  border-color: var(--border-zinc-strong);
+}
+
+html[data-arven-contrast="high"] body[data-route] :is(p, label, small, th, td, .tier-desc, .section-subtitle, .landing-lead, .landing-plan-desc, .modal-subtitle, .currency-note) {
+  color: var(--text-secondary);
+}
+
+html[data-arven-contrast="high"] body[data-route] :is(button, a, input, select, textarea):focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}

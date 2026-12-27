@@ -254,14 +254,16 @@
   const themeDialog = document.getElementById('synoThemeDialog');
   const themeSelect = document.getElementById('synoThemeSelect');
   const contrastSelect = document.getElementById('synoContrastSelect');
-  function applyTheme(theme, contrast) {
+  function applyTheme(theme, contrast, persist = true) {
     const themes = ['dark', 'light', 'obsidian'];
     const contrasts = ['standard', 'high'];
     const nextTheme = themes.includes(theme) ? theme : 'dark';
     const nextContrast = contrasts.includes(contrast) ? contrast : 'standard';
     document.documentElement.dataset.arvenTheme = nextTheme;
     document.documentElement.dataset.arvenContrast = nextContrast;
-    try { localStorage.setItem('arven_theme', nextTheme); localStorage.setItem('arven_contrast', nextContrast); } catch { /* Applies for this visit. */ }
+    if (persist) {
+      try { localStorage.setItem('arven_theme', nextTheme); localStorage.setItem('arven_contrast', nextContrast); } catch { /* Applies for this visit. */ }
+    }
   }
   function openThemeDialog() {
     themeSelect.value = document.documentElement.dataset.arvenTheme || 'dark';
@@ -269,10 +271,20 @@
     themeDialog.showModal();
   }
   document.getElementById('synoThemeOpen').addEventListener('click', openThemeDialog);
+  [themeSelect, contrastSelect].forEach((select) => {
+    select.addEventListener('change', () => applyTheme(themeSelect.value, contrastSelect.value));
+  });
   document.getElementById('synoThemeSave').addEventListener('click', (event) => {
     event.preventDefault();
     applyTheme(themeSelect.value, contrastSelect.value);
     themeDialog.close();
+  });
+  window.addEventListener('storage', (event) => {
+    if (event.key === 'arven_theme' || event.key === 'arven_contrast') {
+      try {
+        applyTheme(localStorage.getItem('arven_theme') || 'dark', localStorage.getItem('arven_contrast') || 'standard', false);
+      } catch { /* Keep the current page preference if storage access is blocked. */ }
+    }
   });
   applyTheme(document.documentElement.dataset.arvenTheme, document.documentElement.dataset.arvenContrast);
 })();
