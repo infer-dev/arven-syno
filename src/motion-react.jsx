@@ -436,7 +436,7 @@ function AdminTabs({ activeFilter }) {
   );
 }
 
-function SocialAuthButtons({ loading, onProvider, onMagicLink }) {
+function SocialAuthButtons({ onProvider }) {
   const providers = [
     ['google', 'Continue with Google', 'G'],
     ['apple', 'Continue with Apple', 'A'],
@@ -461,38 +461,6 @@ function SocialAuthButtons({ loading, onProvider, onMagicLink }) {
           </motion.button>
         ))}
       </div>
-      <div className="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
-      <form
-        className="magic-link-form"
-        onSubmit={(event) => {
-          event.preventDefault();
-          const email = new FormData(event.currentTarget).get('email');
-          onMagicLink(String(email || '').trim());
-        }}
-      >
-        <label htmlFor="magicLinkEmail">Magic Link (passwordless email OTP)</label>
-        <div className="magic-link-row">
-          <input
-            id="magicLinkEmail"
-            name="email"
-            type="email"
-            inputMode="email"
-            autoComplete="email"
-            placeholder="you@shop.in"
-            required
-          />
-          <motion.button
-            type="submit"
-            className="tier-btn"
-            disabled={Boolean(loading)}
-            whileTap={{ scale: 0.97 }}
-            transition={spring}
-          >
-            {loading === 'magic-link' ? 'Sending...' : 'Send Magic Link'}
-            {loading === 'magic-link' && <span className="auth-spinner" aria-hidden="true"></span>}
-          </motion.button>
-        </div>
-      </form>
     </div>
   );
 }
@@ -623,17 +591,10 @@ function MotionApp() {
       )}
       {socialAuthTarget && createPortal(
         <SocialAuthButtons
-          loading={authLoading}
           onProvider={(provider) => {
             setAuthLoading(provider);
             window.dispatchEvent(new CustomEvent('motion:social-auth', {
               detail: { provider },
-            }));
-          }}
-          onMagicLink={(email) => {
-            setAuthLoading('magic-link');
-            window.dispatchEvent(new CustomEvent('motion:magic-link', {
-              detail: { email },
             }));
           }}
         />,

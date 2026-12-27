@@ -4296,19 +4296,6 @@ body.rail-expanded .rail-link:nth-of-type(5) {
   font-size: 0.66rem;
 }
 
-.auth-spinner {
-  width: 16px;
-  height: 16px;
-  border: 2px solid rgba(255, 255, 255, 0.24);
-  border-top-color: currentColor;
-  border-radius: 50%;
-  animation: authSpinner 0.7s linear infinite;
-}
-
-@keyframes authSpinner {
-  to { transform: rotate(360deg); }
-}
-
 @keyframes authPanelEnter {
   from {
     opacity: 0;
