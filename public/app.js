@@ -175,6 +175,21 @@
     }
   }
 
+  function formatCurrencyAmount(amount) {
+    const converted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(amount);
+    if (converted) return converted;
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency: 'INR',
+      maximumFractionDigits: 0,
+    }).format(Number(amount) || 0);
+  }
+
+  function formatPlanPrice(amount, cycle) {
+    const period = cycle === 'monthly' ? '/mo' : cycle === 'yearly' ? '/yr' : '';
+    return `${formatCurrencyAmount(amount)}${period}`;
+  }
+
   function updateCurrencyPresentation() {
     document.querySelectorAll('[data-currency-select]').forEach((select) => {
       select.value = displayCurrency;
@@ -188,39 +203,65 @@
     ['starter', 'pro', 'vip'].forEach((tier) => {
       const estimate = document.querySelector(`[data-price-converted-tier="${tier}"]`);
       const amount = PRICING_TABLE[currentBilling]?.[tier]?.numeric;
-      const converted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(amount);
+      const converted = formatCurrencyAmount(amount);
+      const price = document.querySelector(`[data-price-tier="${tier}"]`);
+      if (price && Number.isFinite(amount)) price.textContent = converted;
       if (estimate) {
-        estimate.textContent = converted ? `≈ ${converted}` : '';
-        estimate.hidden = !converted;
+        estimate.textContent = '';
+        estimate.hidden = true;
       }
 
       const landingEstimate = document.querySelector(`[data-landing-price-converted="${tier}"]`);
+      const landingPrice = document.querySelector(`[data-landing-price="${tier}"]`);
+      if (landingPrice && Number.isFinite(amount)) landingPrice.textContent = converted;
+      const modalPrice = document.querySelector(`[data-modal-price-tier="${tier}"]`);
+      if (modalPrice && Number.isFinite(amount)) modalPrice.textContent = formatPlanPrice(amount, currentBilling);
       if (landingEstimate) {
-        const landingConverted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(amount);
-        landingEstimate.textContent = landingConverted ? `≈ ${landingConverted}` : '';
-        landingEstimate.hidden = !landingConverted;
+        landingEstimate.textContent = '';
+        landingEstimate.hidden = true;
       }
     });
 
     document.querySelectorAll('[data-comparison-price]').forEach((estimate) => {
       const [tier, cycle] = String(estimate.dataset.comparisonPrice || '').split(':');
-      const amount = PRICING_TABLE[cycle]?.[tier]?.numeric;
-      const converted = displayCurrency === 'INR' || !Number.isFinite(amount)
-        ? ''
-        : formatDisplayCurrency(amount);
-      estimate.textContent = converted ? `(≈ ${converted})` : '';
-      estimate.hidden = !converted;
+      const amount = tier === 'free' ? 0 : PRICING_TABLE[cycle]?.[tier]?.numeric;
+      if (!Number.isFinite(amount)) return;
+      const cell = estimate.closest('td');
+      if (!cell) return;
+      const baseText = Array.from(cell.childNodes).find((node) => node.nodeType === Node.TEXT_NODE);
+      if (baseText) {
+        baseText.nodeValue = `${formatPlanPrice(amount, cycle)} `;
+      } else {
+        estimate.textContent = formatCurrencyAmount(amount);
+        estimate.hidden = false;
+      }
     });
 
     const checkoutEstimate = document.getElementById('checkoutConvertedAmount');
     if (checkoutEstimate) {
+      const dictionary = UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en;
+      const depositLabel = document.querySelector('[data-i18n="checkout.puckDeposit"]');
+      if (depositLabel) {
+        depositLabel.textContent = dictionary['checkout.puckDeposit'].replace(/₹\s*[\d.,\s]+/u, formatCurrencyAmount(2499));
+      }
       const planKey = PLAN_KEY_BY_NAME[normalizePlanName(shopPlanSelect.value)] || 'pro';
       const cycle = checkoutBillingSelect.value || currentBilling;
       const price = PRICING_TABLE[cycle]?.[planKey]?.numeric || 0;
       const total = price + (hardwareAddonToggle.checked ? 499 : 0);
-      const converted = displayCurrency === 'INR' ? '' : formatDisplayCurrency(total);
-      checkoutEstimate.textContent = converted ? `≈ ${converted}` : '';
-      checkoutEstimate.hidden = !converted;
+      const addonPrice = document.querySelector('.addon-price');
+      if (addonPrice) addonPrice.textContent = `+${formatCurrencyAmount(499)}`;
+      checkoutEstimate.textContent = '';
+      checkoutEstimate.hidden = true;
+      checkoutTotalAmount.textContent = formatCurrencyAmount(total);
+      const planName = normalizePlanName(shopPlanSelect.value);
+      const translatedPlanName = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)[`plan.${planKey}.name`] || planName;
+      const translatedCheckout = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)['checkout.header'];
+      summaryPlanLabel.textContent = `${translatedPlanName} (${formatPlanPrice(price, cycle)}${cycle === 'lifetime' ? ' Lifetime' : ''})`;
+      const orderPlan = document.getElementById('checkoutOrderPlan');
+      if (orderPlan) {
+        const suffix = cycle === 'lifetime' ? ` ${translatedCheckout}` : cycle === 'monthly' ? '/mo' : '/yr';
+        orderPlan.textContent = `${translatedPlanName} · ${formatCurrencyAmount(price)}${suffix}`;
+      }
     }
   }
 
