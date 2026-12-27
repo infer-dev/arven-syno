@@ -4395,8 +4395,9 @@
       }
     }, BOOT_SPLASH_DURATION_MS);
   }
-  if (new URLSearchParams(window.location.search).get('auth') === 'login' && !currentSession) {
-    window.setTimeout(() => openAuthModal('login'), 80);
+  const requestedAuthTab = new URLSearchParams(window.location.search).get('auth');
+  if (['login', 'signup'].includes(requestedAuthTab) && !currentSession) {
+    window.setTimeout(() => openAuthModal(requestedAuthTab), 80);
   }
   }
 })();
