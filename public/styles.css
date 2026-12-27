@@ -1864,6 +1864,19 @@ body.rail-collapsed .rail-nav::before {
   text-transform: uppercase;
 }
 
+.active-plan-pending-notice {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1px solid #fbbf24;
+  border-radius: 9px;
+  color: #fffbeb;
+  background: #422006;
+  font-size: .8rem;
+  font-weight: 650;
+  line-height: 1.5;
+}
+
 .active-plan-meter-head {
   margin-bottom: 8px;
   color: var(--text-secondary);
@@ -9001,6 +9014,107 @@ html[data-arven-theme="light"][data-arven-contrast="high"] body[data-route] {
   --landing-muted: #020617;
   --landing-subtle: #020617;
 }
+
+html[data-arven-theme="light"] body[data-route="shop"] :is(.pricing-card,.active-plan-card) {
+  border-color: #334155;
+  color: #0f172a;
+  background: #ffffff;
+}
+html[data-arven-theme="light"] body[data-route="shop"] :is(.pricing-card,.active-plan-card) :is(h1,h2,h3,h4,strong,p,small,li,.meta-tag,.tier-kicker,.price-amount,.price-period,.active-plan-meter-head,.active-plan-renewal) {
+  color: #0f172a;
+}
+html[data-arven-theme="light"] body[data-route="shop"] .active-plan-badge {
+  border: 1px solid #0f172a;
+  color: #ffffff;
+  background: #0f172a;
+}
+html[data-arven-theme="light"] body[data-route="shop"] .active-plan-badge.is-pending {
+  border-color: #713f12;
+  color: #422006;
+  background: #fde68a;
+}
+html[data-arven-theme="light"] body[data-route="shop"] .active-plan-pending-notice {
+  border-color: #713f12;
+  color: #422006;
+  background: #fef3c7;
+}
+html[data-arven-theme="light"] body[data-route="shop"] .billing-toggle {
+  border-color: #475569;
+  background: #ffffff;
+}
+html[data-arven-theme="light"] body[data-route="shop"] .billing-tab { color: #334155; }
+html[data-arven-theme="light"] body[data-route="shop"] .billing-tab.is-active { color: #ffffff; }
+
+html[data-arven-theme="dark"] body[data-route="shop"] :is(.pricing-card,.active-plan-card),
+html[data-arven-theme="obsidian"] body[data-route="shop"] :is(.pricing-card,.active-plan-card) {
+  border-color: #64748b;
+  color: #f8fafc;
+  background: #111827;
+}
+html[data-arven-theme="dark"] body[data-route="shop"] :is(.pricing-card,.active-plan-card) :is(h1,h2,h3,h4,strong,p,small,li,.meta-tag,.tier-kicker,.price-amount,.price-period,.active-plan-meter-head,.active-plan-renewal),
+html[data-arven-theme="obsidian"] body[data-route="shop"] :is(.pricing-card,.active-plan-card) :is(h1,h2,h3,h4,strong,p,small,li,.meta-tag,.tier-kicker,.price-amount,.price-period,.active-plan-meter-head,.active-plan-renewal) {
+  color: #f8fafc;
+}
+html[data-arven-theme="dark"] body[data-route="shop"] .active-plan-badge,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .active-plan-badge {
+  border: 1px solid #cbd5e1;
+  color: #0f172a;
+  background: #f8fafc;
+}
+html[data-arven-theme="dark"] body[data-route="shop"] .active-plan-badge.is-pending,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .active-plan-badge.is-pending {
+  border-color: #fbbf24;
+  color: #422006;
+  background: #fde68a;
+}
+html[data-arven-theme="dark"] body[data-route="shop"] .active-plan-pending-notice,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .active-plan-pending-notice {
+  border-color: #fbbf24;
+  color: #fffbeb;
+  background: #422006;
+}
+html[data-arven-theme="dark"] body[data-route="shop"] .billing-toggle,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .billing-toggle {
+  border-color: #64748b;
+  background: #111827;
+}
+html[data-arven-theme="dark"] body[data-route="shop"] .billing-tab,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .billing-tab { color: #cbd5e1; }
+html[data-arven-theme="dark"] body[data-route="shop"] .billing-active-indicator,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .billing-active-indicator {
+  background: #f8fafc;
+}
+html[data-arven-theme="dark"] body[data-route="shop"] .billing-tab.is-active,
+html[data-arven-theme="obsidian"] body[data-route="shop"] .billing-tab.is-active { color: #0f172a; }
+
+html[data-arven-theme="dark"] body[data-route="home"] #landingAuthBtn,
+html[data-arven-theme="obsidian"] body[data-route="home"] #landingAuthBtn {
+  border-color: #f8fafc;
+  color: #0f172a;
+  background: #f8fafc;
+}
+html[data-arven-theme="dark"] body[data-route="home"] #landingAuthBtn:hover,
+html[data-arven-theme="obsidian"] body[data-route="home"] #landingAuthBtn:hover { background: #e2e8f0; }
+
+html[data-arven-theme="light"] .account-popover {
+  border-color: #475569;
+  color: #0f172a;
+  background: #ffffff;
+}
+html[data-arven-theme="light"] .account-popover :is(.meta-tag,strong,.account-sub) { color: #0f172a; }
+html[data-arven-theme="light"] .account-popover .popover-action-btn {
+  border-color: #64748b;
+  color: #0f172a;
+  background: #f8fafc;
+}
+html[data-arven-theme="dark"] .account-popover,
+html[data-arven-theme="obsidian"] .account-popover {
+  border-color: #64748b;
+  color: #f8fafc;
+  background: #111827;
+}
+html[data-arven-theme="dark"] .account-popover :is(.meta-tag,strong,.account-sub),
+html[data-arven-theme="obsidian"] .account-popover :is(.meta-tag,strong,.account-sub) { color: #f8fafc; }
 
 html[data-arven-contrast="high"] body[data-route] :is(button, input, select, textarea, .glass-surface, .glass-card, .modal-card, .summary-card, .landing-plan-card, .landing-trust-card, .landing-step-card, .landing-cap-card, .pricing-card, .pricing-table th, .pricing-table td) {
   border-color: var(--border-zinc-strong);

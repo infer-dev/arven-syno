@@ -22,7 +22,7 @@ const {
   updatePendingPlanRequest,
 } = require('./lib/adminLogs');
 const { getBearerToken, requireAdminRequest, verifyAdminToken } = require('./lib/adminAuth');
-const { ensureUserPlan, consumePrompt, upsertUserPlan } = require('./lib/userPlans');
+const { ensureUserPlan, fetchPendingPurchases, consumePrompt, upsertUserPlan } = require('./lib/userPlans');
 
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
@@ -227,6 +227,17 @@ function createRequestHandler(options = {}) {
           env: options.env || process.env,
           fetchImpl: options.fetchImpl,
         });
+        let pendingOrders = [];
+        let pendingOrdersAvailable = true;
+        try {
+          pendingOrders = await fetchPendingPurchases(body.user_id, {
+            env: options.env || process.env,
+            fetchImpl: options.fetchImpl,
+          });
+        } catch (pendingError) {
+          pendingOrdersAvailable = false;
+          console.warn('[user-plan] Pending purchase state could not be checked:', pendingError.message);
+        }
         sendJson(res, 200, {
           ok: true,
           plan: plan.plan,
@@ -234,6 +245,8 @@ function createRequestHandler(options = {}) {
           promptsUsed: plan.prompts_used,
           renewsAt: plan.renews_at,
           billingCycle: plan.billing_cycle,
+          pendingOrders,
+          pendingOrdersAvailable,
           promptsRemaining:
             plan.prompt_limit < 0 ? -1 : Math.max(0, plan.prompt_limit - plan.prompts_used),
         });

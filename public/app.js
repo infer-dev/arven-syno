@@ -744,6 +744,8 @@
   const planCardArticles = Array.from(document.querySelectorAll('[data-plan-card]'));
   const activePlanStatusCard = document.getElementById('activePlanStatusCard');
   const activePlanName = document.getElementById('activePlanName');
+  const activePlanStateBadge = document.getElementById('activePlanStateBadge');
+  const activePlanPendingNotice = document.getElementById('activePlanPendingNotice');
   const activePlanLimitLeft = document.getElementById('activePlanLimitLeft');
   const activePlanProgress = document.getElementById('activePlanProgress');
   const activePlanProgressFill = document.getElementById('activePlanProgressFill');
@@ -903,6 +905,9 @@
   let freePromptsRemaining = 10;
   let currentBilling = 'monthly';
   let currentSession = loadSession();
+  let currentVerifiedPlan = null;
+  let pendingPlanOrders = [];
+  let pendingPlanUserId = '';
   let alertPreferencesAccountKey = '';
   let alertPreferences = {
     whatsappEnabled: true,
@@ -1534,11 +1539,53 @@
     ).trim();
   }
 
+  function getLocalPendingOrders(userId) {
+    if (!userId) return [];
+    try {
+      const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+      return (Array.isArray(orders) ? orders : [])
+        .filter((order) => order.userId === userId && ['pending', 'pending_verification'].includes(String(order.status || '').toLowerCase()))
+        .map((order) => ({
+          id: String(order.purchaseId || order.orderId || ''),
+          planName: String(order.plan || 'Shop Pro'),
+          billingCycle: String(order.billingCycle || ''),
+          status: String(order.status || 'pending'),
+          createdAt: String(order.createdAt || ''),
+        }));
+    } catch {
+      return [];
+    }
+  }
+
+  function reconcileLocalPendingOrders(userId, pendingOrders) {
+    if (!userId) return;
+    const pendingIds = new Set(pendingOrders.map((order) => String(order.id || '')).filter(Boolean));
+    try {
+      const orders = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
+      if (!Array.isArray(orders)) return;
+      const reconciled = orders.map((order) => {
+        const isPending = order.userId === userId && ['pending', 'pending_verification'].includes(String(order.status || '').toLowerCase());
+        if (isPending && order.purchaseId && !pendingIds.has(String(order.purchaseId))) {
+          return { ...order, status: 'resolved' };
+        }
+        return order;
+      });
+      localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(reconciled));
+    } catch { /* Supabase remains authoritative if local reconciliation is unavailable. */ }
+  }
+
   async function loadUserPlan(sessionObj = currentSession, syncBillingCycle = true) {
     const userId = sessionObj?.mode === 'user'
       ? String(sessionObj.userId || sessionObj.phone || sessionObj.email || '').trim()
       : '';
     if (!userId) return null;
+
+    if (pendingPlanUserId !== userId) {
+      currentVerifiedPlan = null;
+      pendingPlanUserId = userId;
+      pendingPlanOrders = getLocalPendingOrders(userId);
+      renderActivePlan(null, false, pendingPlanOrders);
+    }
 
     try {
       const response = await fetch('/api/user-plan', {
@@ -1552,6 +1599,7 @@
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || 'Unable to load plan');
+      if (getCurrentUserId() !== userId) return null;
       freePromptsRemaining = Number(result.promptsRemaining);
       promptsRemainingTop.textContent =
         freePromptsRemaining < 0 ? '∞' : String(freePromptsRemaining);
@@ -1559,11 +1607,20 @@
         result.plan === 'free'
           ? `${freePromptsRemaining} free prompts left`
           : `${result.plan} · ${formatPromptLimit(result.promptLimit)}`;
-      renderActivePlan(result, syncBillingCycle);
+      currentVerifiedPlan = result;
+      if (result.pendingOrdersAvailable === true && Array.isArray(result.pendingOrders)) {
+        pendingPlanOrders = result.pendingOrders;
+        pendingPlanUserId = userId;
+        reconcileLocalPendingOrders(userId, pendingPlanOrders);
+      } else {
+        pendingPlanOrders = getLocalPendingOrders(userId);
+      }
+      renderActivePlan(result, syncBillingCycle, pendingPlanOrders);
       return result;
     } catch (error) {
       speechSupportNote.textContent =
         `Plan sync note: ${error.message || 'Unable to load plan limit.'}`;
+      if (!currentVerifiedPlan) renderActivePlan(null, false, pendingPlanOrders, true);
       return null;
     }
 
@@ -1616,7 +1673,8 @@
         throw new Error(result.error || `Plan cancellation failed (${response.status})`);
       }
 
-      renderActivePlan({ plan: 'free' });
+      currentVerifiedPlan = result.plan;
+      renderActivePlan(currentVerifiedPlan, false, pendingPlanOrders);
       freePromptsRemaining = 10;
       promptsRemainingTop.textContent = '10';
       freePromptsBadge.title = '10 free prompts left';
@@ -1641,10 +1699,20 @@
 
   cancelPlanBtn.addEventListener('click', cancelActivePlan);
 
-  function renderActivePlan(planResult, syncBillingCycle = true) {
-    const planKey = PLAN_KEY_BY_NAME[planResult.plan] || '';
+  function renderActivePlan(planResult, syncBillingCycle = true, pendingOrders = pendingPlanOrders, planSyncFailed = false) {
+    const planKey = PLAN_KEY_BY_NAME[planResult?.plan] || '';
     const paidPlan = planKey && planResult.plan !== 'free';
-    activePlanStatusCard.hidden = !paidPlan;
+    const pendingOrder = pendingOrders[0] || null;
+    activePlanStatusCard.hidden = !paidPlan && !pendingOrder;
+    cancelPlanBtn.hidden = !paidPlan;
+    activePlanStateBadge.textContent = pendingOrder ? 'Pending UTR Verification' : paidPlan ? 'Active' : 'Free plan';
+    activePlanStateBadge.classList.toggle('is-pending', Boolean(pendingOrder));
+    activePlanPendingNotice.hidden = !pendingOrder;
+    if (pendingOrder) {
+      const pendingPlanName = normalizePlanName(pendingOrder.planName || 'Shop Pro');
+      const cycleLabel = String(pendingOrder.billingCycle || 'selected billing cycle');
+      activePlanPendingNotice.textContent = `${pendingPlanName} (${cycleLabel}) is awaiting UTR verification and admin approval; it is not active.`;
+    }
 
     planCardArticles.forEach((card) => {
       const cardPlanKey = card.dataset.planCard;
@@ -1666,8 +1734,16 @@
             : button.dataset.originalLabel;
     });
 
-    if (!paidPlan) return;
-    if (syncBillingCycle) {
+    if (!planResult) {
+      activePlanName.textContent = planSyncFailed ? 'Verified plan unavailable' : 'Checking verified plan';
+      activePlanLimitLeft.textContent = planSyncFailed ? 'Plan sync failed' : 'Loading verified limit';
+      activePlanRenewal.textContent = planSyncFailed ? 'Try again after reconnecting' : 'Loading renewal status';
+      activePlanProgress.setAttribute('aria-valuenow', '0');
+      activePlanProgressFill.style.width = '0%';
+      return;
+    }
+
+    if (paidPlan && syncBillingCycle) {
       const billingCycle = ['monthly', 'yearly', 'lifetime'].includes(planResult.billingCycle)
         ? planResult.billingCycle
         : planResult.renewsAt
@@ -1675,23 +1751,27 @@
           : 'lifetime';
       applyBillingCycle(billingCycle);
     }
-    const limit = Number(planResult.promptLimit);
+    const limit = Number(planResult.promptLimit ?? planResult.prompt_limit ?? 10);
     const used = Number(planResult.promptsUsed) || 0;
-    const remaining = limit < 0 ? -1 : Math.max(0, limit - used);
+    const serverRemaining = Number(planResult.promptsRemaining);
+    const remaining = Number.isFinite(serverRemaining)
+      ? serverRemaining
+      : limit < 0 ? -1 : Math.max(0, limit - used);
     const percentRemaining = limit < 0
       ? 100
       : limit > 0
         ? Math.max(0, Math.min(100, (remaining / limit) * 100))
         : 0;
 
-    activePlanName.textContent = planResult.plan;
+    activePlanName.textContent = paidPlan ? planResult.plan : 'Free';
     activePlanLimitLeft.textContent =
       remaining < 0 ? 'Unlimited prompts' : `${remaining.toLocaleString('en-IN')} prompts`;
     activePlanProgress.setAttribute('aria-valuenow', String(Math.round(percentRemaining)));
     activePlanProgressFill.style.width = `${percentRemaining}%`;
-    activePlanRenewal.textContent =
-      planResult.billingCycle === 'lifetime' || !planResult.renewsAt
-        ? 'Lifetime access · No renewal'
+    activePlanRenewal.textContent = !paidPlan
+      ? 'No renewal'
+      : planResult.billingCycle === 'lifetime' || !planResult.renewsAt
+        ? 'Lifetime access - No renewal'
         : formatRenewalDate(planResult.renewsAt);
   }
 
@@ -3531,7 +3611,10 @@
     accountPopover.hidden = true;
     authTriggerBtn.setAttribute('aria-expanded', 'false');
     pendingCheckoutOpen = false;
-    renderActivePlan({ plan: 'free' });
+    currentVerifiedPlan = null;
+    pendingPlanOrders = [];
+    pendingPlanUserId = '';
+    renderActivePlan({ plan: 'free', prompt_limit: 10, prompts_used: 0, promptsRemaining: 10 }, false, []);
     closeOnboardingModal();
     openAuthModal('login', 'You are signed out. Sign in, create an account, or continue as a guest to preview the app.');
   }
@@ -4141,9 +4224,9 @@
       return;
     }
     finishAbandonedCheckout();
-    const planKey = PLAN_KEY_BY_NAME[verifiedOnboardingDraft.plan] || 'pro';
     const cycle = checkoutBillingSelect.value || currentBilling;
-    const pricing = (PRICING_TABLE[cycle] || PRICING_TABLE.monthly)[planKey];
+    const selectedPlan = getPlanDetails(verifiedOnboardingDraft.plan, cycle);
+    const pricing = selectedPlan.pricing;
     const hasAddon = hardwareAddonToggle.checked;
     const totalAmount = pricing.numeric + (hasAddon ? 499 : 0);
     const orderId = `ARV-SYNO-${Math.floor(100000 + Math.random() * 900000)}`;
@@ -4171,13 +4254,26 @@
     try {
       const purchaseResult = await recordPurchase(orderRecord);
       purchaseSaved = true;
+      const purchaseId = String(purchaseResult.purchase?.id || orderId);
+      const userId = getCurrentUserId();
+      const localOrder = { ...orderRecord, userId, purchaseId };
+      const pendingOrder = {
+        id: purchaseId,
+        planName: orderRecord.plan,
+        billingCycle: orderRecord.billingCycle,
+        status: 'pending',
+        createdAt: orderRecord.createdAt,
+      };
+      pendingPlanOrders = [pendingOrder, ...pendingPlanOrders.filter((order) => String(order.id || '') !== purchaseId)];
+      renderActivePlan(currentVerifiedPlan, false, pendingPlanOrders);
       try {
         const existing = JSON.parse(localStorage.getItem(ORDERS_STORAGE_KEY) || '[]');
-        existing.unshift(orderRecord);
+        existing.unshift(localOrder);
         localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(existing.slice(0, 20)));
       } catch {
         // The Supabase request remains the source of truth.
       }
+      loadUserPlan(currentSession, false);
       document.getElementById('checkoutResultBadge').textContent = 'PENDING VERIFICATION · PLAN NOT ACTIVE';
       const whatsapp = purchaseResult.whatsapp || {};
       if (purchaseResult.eventStorage?.ok === false) {

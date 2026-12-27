@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=20261227d" />
+  <link rel="stylesheet" href="/styles.css?v=20261227g" />
   <script>
     try {
       document.documentElement.dataset.arvenTheme = localStorage.getItem('arven_theme') || 'dark';
@@ -958,9 +958,10 @@
               <span class="meta-tag">CURRENT PLAN</span>
               <div class="active-plan-name-row">
                 <strong id="activePlanName">Shop Pro</strong>
-                <span class="active-plan-badge">Active</span>
+                <span id="activePlanStateBadge" class="active-plan-badge">Active</span>
               </div>
             </div>
+            <p id="activePlanPendingNotice" class="active-plan-pending-notice" hidden></p>
             <div class="active-plan-meter">
               <div class="active-plan-meter-head">
                 <span>Limit Left</span>
@@ -1548,6 +1549,6 @@
   <script src="/validators.js"></script>
   <script src="/supabase-auth.js?v=20261225d"></script>
   <script src="/motion-react.js?v=20261227b"></script>
-  <script src="/app.js?v=20261227f"></script>
+  <script src="/app.js?v=20261227g"></script>
 </body>
 </html>
