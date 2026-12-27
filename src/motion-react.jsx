@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { createPortal, flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import {
@@ -175,7 +175,9 @@ function PlanCard({ planKey, planName, kicker, popular, description, price, peri
         <span className="price-converted" data-price-converted-tier={planKey} aria-live="polite"></span>
       </div>
       <ul className="tier-features">
-        {features.map((feature) => <li key={feature}>{feature}</li>)}
+        {features.map((feature, index) => (
+          <li key={feature} data-i18n={`plan.${planKey}.feature.${index + 1}`}>{feature}</li>
+        ))}
       </ul>
       <motion.button
         type="button"
@@ -466,11 +468,12 @@ function SocialAuthButtons({ onProvider }) {
   );
 }
 
-function ScrollProgress() {
+function ScrollProgress({ language }) {
   const { scrollYProgress } = useScroll();
   return (
     <motion.div
       className="motion-scroll-progress"
+      data-ui-language={language}
       aria-hidden="true"
       style={{ scaleX: scrollYProgress, transformOrigin: '0% 50%' }}
     />
@@ -478,6 +481,9 @@ function ScrollProgress() {
 }
 
 function MotionApp() {
+  const [language, setLanguage] = useState(() => {
+    try { return localStorage.getItem('arven_lang') || 'en'; } catch { return 'en'; }
+  });
   const [upsellOpen, setUpsellOpen] = useState(false);
   const [upsellPlan, setUpsellPlan] = useState('Shop Pro');
   const [cartOpen, setCartOpen] = useState(false);
@@ -492,6 +498,12 @@ function MotionApp() {
   const [activeBilling, setActiveBilling] = useState('monthly');
   const [activeAdminFilter, setActiveAdminFilter] = useState('all');
   const [authLoading, setAuthLoading] = useState('');
+
+  useEffect(() => {
+    const updateLanguage = (event) => setLanguage(event.detail?.language || 'en');
+    window.addEventListener('arven:language-change', updateLanguage);
+    return () => window.removeEventListener('arven:language-change', updateLanguage);
+  }, []);
 
   useLayoutEffect(() => {
     window.motionApp = {
@@ -562,7 +574,7 @@ function MotionApp() {
 
   return (
     <>
-      <ScrollProgress />
+      <ScrollProgress language={language} />
       {heroCtaTarget && createPortal(<HeroCtaRow />, heroCtaTarget)}
       {heroPreviewTarget && createPortal(<HeroPreviewCard />, heroPreviewTarget)}
       {billingTarget && createPortal(<BillingTabs activeBilling={activeBilling} />, billingTarget)}

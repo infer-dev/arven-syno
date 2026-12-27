@@ -1795,7 +1795,7 @@ body.rail-collapsed .rail-nav::before {
 
 .billing-tab.is-active {
   background: transparent;
-  color: var(--bg-obsidian);
+  color: #ffffff;
 }
 
 .billing-active-indicator {
@@ -1803,7 +1803,7 @@ body.rail-collapsed .rail-nav::before {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: var(--text-primary);
+  background: #0f172a;
 }
 
 .save-badge {

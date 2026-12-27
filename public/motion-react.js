@@ -37932,7 +37932,7 @@ var ArvenMotion = (() => {
                 ] }),
                 /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "price-converted", "data-price-converted-tier": planKey, "aria-live": "polite" })
               ] }),
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "tier-features", children: features.map((feature) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { children: feature }, feature)) }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("ul", { className: "tier-features", children: features.map((feature, index) => /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("li", { "data-i18n": `plan.${planKey}.feature.${index + 1}`, children: feature }, feature)) }),
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
                 motion.button,
                 {
@@ -38234,18 +38234,26 @@ var ArvenMotion = (() => {
           provider
         )) }) });
       }
-      function ScrollProgress() {
+      function ScrollProgress({ language }) {
         const { scrollYProgress } = useScroll();
         return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
           motion.div,
           {
             className: "motion-scroll-progress",
+            "data-ui-language": language,
             "aria-hidden": "true",
             style: { scaleX: scrollYProgress, transformOrigin: "0% 50%" }
           }
         );
       }
       function MotionApp() {
+        const [language, setLanguage] = (0, import_react29.useState)(() => {
+          try {
+            return localStorage.getItem("arven_lang") || "en";
+          } catch {
+            return "en";
+          }
+        });
         const [upsellOpen, setUpsellOpen] = (0, import_react29.useState)(false);
         const [upsellPlan, setUpsellPlan] = (0, import_react29.useState)("Shop Pro");
         const [cartOpen, setCartOpen] = (0, import_react29.useState)(false);
@@ -38260,6 +38268,11 @@ var ArvenMotion = (() => {
         const [activeBilling, setActiveBilling] = (0, import_react29.useState)("monthly");
         const [activeAdminFilter, setActiveAdminFilter] = (0, import_react29.useState)("all");
         const [authLoading, setAuthLoading] = (0, import_react29.useState)("");
+        (0, import_react29.useEffect)(() => {
+          const updateLanguage = (event) => setLanguage(event.detail?.language || "en");
+          window.addEventListener("arven:language-change", updateLanguage);
+          return () => window.removeEventListener("arven:language-change", updateLanguage);
+        }, []);
         (0, import_react29.useLayoutEffect)(() => {
           window.motionApp = {
             openUpsell: () => setUpsellOpen(true),
@@ -38325,7 +38338,7 @@ var ArvenMotion = (() => {
         const adminTabsTarget = document.getElementById("motionAdminTabsRoot");
         const socialAuthTarget = document.getElementById("motionSocialAuthRoot");
         return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ScrollProgress, {}),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(ScrollProgress, { language }),
           heroCtaTarget && (0, import_react_dom.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime8.jsx)(HeroCtaRow, {}), heroCtaTarget),
           heroPreviewTarget && (0, import_react_dom.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime8.jsx)(HeroPreviewCard, {}), heroPreviewTarget),
           billingTarget && (0, import_react_dom.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime8.jsx)(BillingTabs, { activeBilling }), billingTarget),

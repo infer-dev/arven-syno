@@ -44,6 +44,7 @@
 
   const UI_TRANSLATIONS = {
     en: {
+      'landing.pricing.lead': 'Start with 10 free prompts. Choose a tier below to add it to your cart and review before payment.',
       'nav.home': 'Home', 'nav.studio': 'Studio', 'nav.analytics': 'Analytics', 'nav.shop': 'Shop', 'nav.cart': 'Cart', 'nav.signIn': 'Sign in',
       'prefs.language': 'Language', 'prefs.currency': 'Display currency',
       'hero.title': 'Your business, clearly understood.', 'studio.eyebrow': 'VOICE INTELLIGENCE STUDIO', 'analytics.title': 'Business Brief & Activity', 'landing.steps': 'From business context to a useful brief.', 'landing.capabilities': 'A focused workspace for business thinking.', 'landing.pricing': 'Simple tiers. Clear limits.', 'landing.trust': 'Know what runs live. Know what doesn’t.', 'landing.faq': 'Questions, answered plainly.', 'hardware.eyebrow': 'HARDWARE (UPCOMING)', 'hardware.title': 'SYNO Hardware — Coming Soon',
@@ -58,6 +59,7 @@
       'currency.inr': 'Prices and settlement are in INR.', 'currency.loading': 'Loading reference rates…', 'currency.live': 'Approximate display only; final settlement is in INR.', 'currency.cached': 'Using a saved reference rate from {date}; estimate only. Final settlement is in INR.', 'currency.unavailable': 'Live rate unavailable. Prices are shown in INR; final settlement is in INR.',
     },
     hi: {
+      'landing.pricing.lead': '10 मुफ़्त प्रॉम्प्ट से शुरू करें। कार्ट में जोड़ने और भुगतान से पहले समीक्षा के लिए नीचे की योजना चुनें।',
       'nav.home': 'होम', 'nav.studio': 'स्टूडियो', 'nav.analytics': 'विश्लेषण', 'nav.shop': 'दुकान', 'nav.cart': 'कार्ट', 'nav.signIn': 'साइन इन',
       'prefs.language': 'भाषा', 'prefs.currency': 'दिखाई जाने वाली मुद्रा',
       'hero.title': 'आपका व्यवसाय, अब साफ़ समझ में।', 'studio.eyebrow': 'वॉइस इंटेलिजेंस स्टूडियो', 'analytics.title': 'व्यवसाय सारांश और गतिविधि', 'landing.steps': 'व्यवसाय की जानकारी से उपयोगी सारांश तक।', 'landing.capabilities': 'व्यवसाय पर सोचने के लिए केंद्रित कार्यक्षेत्र।', 'landing.pricing': 'सरल योजनाएँ। स्पष्ट सीमाएँ।', 'landing.trust': 'जानें क्या सक्रिय है और क्या नहीं।', 'landing.faq': 'सीधे और स्पष्ट जवाब।', 'hardware.eyebrow': 'हार्डवेयर (जल्द आ रहा है)', 'hardware.title': 'SYNO हार्डवेयर — जल्द आ रहा है',
@@ -72,6 +74,7 @@
       'currency.inr': 'कीमत और भुगतान INR में हैं।', 'currency.loading': 'संदर्भ दरें लोड हो रही हैं…', 'currency.live': 'केवल अनुमानित प्रदर्शन; अंतिम भुगतान INR में होगा।', 'currency.cached': '{date} की सहेजी दर से अनुमान; अंतिम भुगतान INR में होगा।', 'currency.unavailable': 'लाइव दर उपलब्ध नहीं। कीमत INR में दिखाई गई है और भुगतान INR में होगा।',
     },
     es: {
+      'landing.pricing.lead': 'Empieza con 10 consultas gratis. Elige un plan para añadirlo al carrito y revisarlo antes de pagar.',
       'nav.home': 'Inicio', 'nav.studio': 'Estudio', 'nav.analytics': 'Análisis', 'nav.shop': 'Tienda', 'nav.cart': 'Carrito', 'nav.signIn': 'Iniciar sesión',
       'prefs.language': 'Idioma', 'prefs.currency': 'Moneda de visualización',
       'hero.title': 'Tu negocio, con claridad.', 'studio.eyebrow': 'ESTUDIO DE INTELIGENCIA DE VOZ', 'analytics.title': 'Resumen y actividad del negocio', 'landing.steps': 'Del contexto del negocio a un resumen útil.', 'landing.capabilities': 'Un espacio centrado en pensar en tu negocio.', 'landing.pricing': 'Planes sencillos. Límites claros.', 'landing.trust': 'Qué está activo y qué no.', 'landing.faq': 'Respuestas claras a tus preguntas.', 'hardware.eyebrow': 'HARDWARE (PRÓXIMAMENTE)', 'hardware.title': 'Hardware SYNO — Próximamente',
@@ -86,6 +89,7 @@
       'currency.inr': 'Los precios y el pago final son en INR.', 'currency.loading': 'Cargando tasas de referencia…', 'currency.live': 'Importe aproximado; el pago final será en INR.', 'currency.cached': 'Estimación con una tasa guardada del {date}; el pago final será en INR.', 'currency.unavailable': 'Tasa en vivo no disponible. Se muestran INR y el pago final será en INR.',
     },
     fr: {
+      'landing.pricing.lead': 'Commencez avec 10 requêtes gratuites. Choisissez une offre, ajoutez-la au panier et vérifiez-la avant le paiement.',
       'nav.home': 'Accueil', 'nav.studio': 'Studio', 'nav.analytics': 'Analyses', 'nav.shop': 'Boutique', 'nav.cart': 'Panier', 'nav.signIn': 'Connexion',
       'prefs.language': 'Langue', 'prefs.currency': 'Devise affichée',
       'hero.title': 'Votre activité, en toute clarté.', 'studio.eyebrow': 'STUDIO D’INTELLIGENCE VOCALE', 'analytics.title': 'Résumé et activité du commerce', 'landing.steps': 'Du contexte commercial à un résumé utile.', 'landing.capabilities': 'Un espace dédié à la réflexion sur votre activité.', 'landing.pricing': 'Des offres simples. Des limites claires.', 'landing.trust': 'Ce qui est actif, et ce qui ne l’est pas.', 'landing.faq': 'Des réponses claires à vos questions.', 'hardware.eyebrow': 'MATÉRIEL (À VENIR)', 'hardware.title': 'Matériel SYNO — Bientôt disponible',
@@ -100,6 +104,7 @@
       'currency.inr': 'Prix et règlement en INR.', 'currency.loading': 'Chargement des taux de référence…', 'currency.live': 'Affichage indicatif ; le règlement final est en INR.', 'currency.cached': 'Estimation basée sur un taux enregistré le {date} ; règlement final en INR.', 'currency.unavailable': 'Taux en direct indisponible. Prix affichés en INR ; règlement final en INR.',
     },
     ja: {
+      'landing.pricing.lead': '無料プロンプト10件から開始。プランを選んでカートに追加し、お支払い前に確認できます。',
       'nav.home': 'ホーム', 'nav.studio': 'スタジオ', 'nav.analytics': '分析', 'nav.shop': 'ショップ', 'nav.cart': 'カート', 'nav.signIn': 'ログイン',
       'prefs.language': '言語', 'prefs.currency': '表示通貨',
       'hero.title': 'ビジネスを、明確に理解。', 'studio.eyebrow': '音声インテリジェンススタジオ', 'analytics.title': 'ビジネス概要と利用状況', 'landing.steps': 'ビジネス情報から役立つ概要へ。', 'landing.capabilities': 'ビジネスを考えるための専用ワークスペース。', 'landing.pricing': 'シンプルなプラン。明確な上限。', 'landing.trust': '稼働中の機能を明確に。', 'landing.faq': 'よくある質問に明快に回答。', 'hardware.eyebrow': 'ハードウェア（近日公開）', 'hardware.title': 'SYNOハードウェア — 近日公開',
@@ -114,6 +119,58 @@
       'currency.inr': '価格と決済はINRです。', 'currency.loading': '参考レートを読み込み中…', 'currency.live': '参考表示です。最終決済はINRです。', 'currency.cached': '{date}時点の保存レートによる概算です。最終決済はINRです。', 'currency.unavailable': '現在レートを取得できません。INRで表示し、最終決済もINRです。',
     },
   };
+
+  const PRICING_COPY_TRANSLATIONS = {
+    en: {
+      'plan.starter.feature.1': 'Basic “Hey Syno” voice & text commands', 'plan.starter.feature.2': 'English, Hindi & Hinglish reply drafts', 'plan.starter.feature.3': 'Daily morning task & order summary',
+      'plan.pro.feature.1': 'Missed-call WhatsApp auto-replies (24×7)', 'plan.pro.feature.2': 'Hinglish order-to-bill parser from voice notes', 'plan.pro.feature.3': 'Automated 9 PM Daily Hisab & udhaar log',
+      'plan.vip.feature.1': 'Priority support (WhatsApp, Gmail, SMS & calling: Phase 2)', 'plan.vip.feature.2': 'Leak Analytics & 1-click deal recovery', 'plan.vip.feature.3': 'Dedicated 1-on-1 onboarding support',
+      'landing.plan.starter.description': 'For solo shop owners and freelancers beginning with voice prompts.', 'landing.plan.pro.description': 'For busy retail counters, clinics, coaching desks, and operators.', 'landing.plan.vip.description': 'For multi-counter teams, wholesalers, and active founders.',
+      'landing.plan.starter.feature.1': '100 prompts included', 'landing.plan.starter.feature.2': 'English, Hindi & Hinglish voice/text', 'landing.plan.starter.feature.3': '4 ElevenLabs studio voices',
+      'landing.plan.pro.feature.1': '500 prompts included', 'landing.plan.pro.feature.2': 'Voice alerts & preference controls', 'landing.plan.pro.feature.3': 'Guided onboarding (WhatsApp automation: Phase 2)',
+      'landing.plan.vip.feature.1': 'Unlimited prompts', 'landing.plan.vip.feature.2': 'Priority support (WhatsApp, Gmail, SMS & calling: Phase 2)', 'landing.plan.vip.feature.3': '1-on-1 onboarding setup support',
+    },
+    hi: {
+      'plan.starter.feature.1': 'बुनियादी “Hey Syno” वॉइस और टेक्स्ट कमांड', 'plan.starter.feature.2': 'अंग्रेज़ी, हिंदी और हिंग्लिश जवाब के ड्राफ़्ट', 'plan.starter.feature.3': 'सुबह के काम और ऑर्डर का दैनिक सारांश',
+      'plan.pro.feature.1': 'मिस्ड कॉल पर WhatsApp के ऑटो-जवाब (24×7)', 'plan.pro.feature.2': 'वॉइस नोट से हिंग्लिश ऑर्डर-बिल पार्सर', 'plan.pro.feature.3': 'रात 9 बजे का दैनिक हिसाब और उधार लॉग',
+      'plan.vip.feature.1': 'प्राथमिकता सहायता (WhatsApp, Gmail, SMS और कॉल: चरण 2)', 'plan.vip.feature.2': 'लीक एनालिटिक्स और एक-क्लिक डील रिकवरी', 'plan.vip.feature.3': 'समर्पित व्यक्तिगत ऑनबोर्डिंग सहायता',
+      'landing.plan.starter.description': 'वॉइस प्रॉम्प्ट शुरू करने वाले दुकानदारों और फ्रीलांसरों के लिए।', 'landing.plan.pro.description': 'व्यस्त दुकानों, क्लिनिक और कोचिंग डेस्क के लिए।', 'landing.plan.vip.description': 'कई काउंटर वाली टीमों, थोक विक्रेताओं और संस्थापकों के लिए।',
+      'landing.plan.starter.feature.1': '100 प्रॉम्प्ट शामिल', 'landing.plan.starter.feature.2': 'अंग्रेज़ी, हिंदी और हिंग्लिश वॉइस/टेक्स्ट', 'landing.plan.starter.feature.3': '4 ElevenLabs स्टूडियो आवाज़ें',
+      'landing.plan.pro.feature.1': '500 प्रॉम्प्ट शामिल', 'landing.plan.pro.feature.2': 'वॉइस अलर्ट और पसंद के नियंत्रण', 'landing.plan.pro.feature.3': 'गाइडेड ऑनबोर्डिंग (WhatsApp ऑटोमेशन: चरण 2)',
+      'landing.plan.vip.feature.1': 'असीमित प्रॉम्प्ट', 'landing.plan.vip.feature.2': 'प्राथमिकता सहायता (WhatsApp, Gmail, SMS और कॉल: चरण 2)', 'landing.plan.vip.feature.3': 'व्यक्तिगत ऑनबोर्डिंग सेटअप सहायता',
+    },
+    es: {
+      'plan.starter.feature.1': 'Comandos básicos de voz y texto “Hey Syno”', 'plan.starter.feature.2': 'Borradores de respuesta en inglés, hindi e hinglish', 'plan.starter.feature.3': 'Resumen diario de tareas y pedidos por la mañana',
+      'plan.pro.feature.1': 'Respuestas automáticas de WhatsApp a llamadas perdidas (24×7)', 'plan.pro.feature.2': 'Conversión de notas de voz hinglish a pedidos y facturas', 'plan.pro.feature.3': 'Registro diario de cuentas y crédito a las 21:00',
+      'plan.vip.feature.1': 'Soporte prioritario (WhatsApp, Gmail, SMS y llamadas: fase 2)', 'plan.vip.feature.2': 'Analítica de fugas y recuperación de ofertas con un clic', 'plan.vip.feature.3': 'Acompañamiento de incorporación individual',
+      'landing.plan.starter.description': 'Para tiendas pequeñas y profesionales independientes que empiezan con voz.', 'landing.plan.pro.description': 'Para comercios, clínicas y centros de formación con mucho movimiento.', 'landing.plan.vip.description': 'Para equipos con varios mostradores, mayoristas y fundadores.',
+      'landing.plan.starter.feature.1': 'Incluye 100 consultas', 'landing.plan.starter.feature.2': 'Voz y texto en inglés, hindi e hinglish', 'landing.plan.starter.feature.3': '4 voces de estudio ElevenLabs',
+      'landing.plan.pro.feature.1': 'Incluye 500 consultas', 'landing.plan.pro.feature.2': 'Alertas de voz y controles de preferencias', 'landing.plan.pro.feature.3': 'Incorporación guiada (automatización WhatsApp: fase 2)',
+      'landing.plan.vip.feature.1': 'Consultas ilimitadas', 'landing.plan.vip.feature.2': 'Soporte prioritario (WhatsApp, Gmail, SMS y llamadas: fase 2)', 'landing.plan.vip.feature.3': 'Ayuda individual para la configuración inicial',
+    },
+    fr: {
+      'plan.starter.feature.1': 'Commandes vocales et texte « Hey Syno » de base', 'plan.starter.feature.2': 'Brouillons de réponse en anglais, hindi et hinglish', 'plan.starter.feature.3': 'Résumé quotidien des tâches et commandes du matin',
+      'plan.pro.feature.1': 'Réponses WhatsApp automatiques aux appels manqués (24 h/24)', 'plan.pro.feature.2': 'Conversion des notes vocales hinglish en commandes et factures', 'plan.pro.feature.3': 'Journal quotidien des comptes et crédits à 21 h',
+      'plan.vip.feature.1': 'Assistance prioritaire (WhatsApp, Gmail, SMS et appels : phase 2)', 'plan.vip.feature.2': 'Analyse des pertes et récupération des offres en un clic', 'plan.vip.feature.3': 'Accompagnement individuel dédié',
+      'landing.plan.starter.description': 'Pour les petits commerces et indépendants qui débutent avec la voix.', 'landing.plan.pro.description': 'Pour les commerces, cliniques et centres de formation très actifs.', 'landing.plan.vip.description': 'Pour les équipes à plusieurs comptoirs, grossistes et fondateurs.',
+      'landing.plan.starter.feature.1': '100 requêtes incluses', 'landing.plan.starter.feature.2': 'Voix et texte en anglais, hindi et hinglish', 'landing.plan.starter.feature.3': '4 voix de studio ElevenLabs',
+      'landing.plan.pro.feature.1': '500 requêtes incluses', 'landing.plan.pro.feature.2': 'Alertes vocales et réglages des préférences', 'landing.plan.pro.feature.3': 'Accompagnement guidé (automatisation WhatsApp : phase 2)',
+      'landing.plan.vip.feature.1': 'Requêtes illimitées', 'landing.plan.vip.feature.2': 'Assistance prioritaire (WhatsApp, Gmail, SMS et appels : phase 2)', 'landing.plan.vip.feature.3': 'Aide individuelle à la configuration',
+    },
+    ja: {
+      'plan.starter.feature.1': '基本的な「Hey Syno」音声・テキスト操作', 'plan.starter.feature.2': '英語、ヒンディー語、ヒングリッシュの返信案', 'plan.starter.feature.3': '毎朝のタスクと注文の概要',
+      'plan.pro.feature.1': '不在着信へのWhatsApp自動返信（24時間）', 'plan.pro.feature.2': '音声メモから注文・請求書への変換', 'plan.pro.feature.3': '毎日21時の売上・掛売り記録',
+      'plan.vip.feature.1': '優先サポート（WhatsApp、Gmail、SMS、通話：フェーズ2）', 'plan.vip.feature.2': '漏れ分析とワンクリック案件回収', 'plan.vip.feature.3': '専任の個別導入サポート',
+      'landing.plan.starter.description': '音声プロンプトを始める個人店やフリーランス向け。', 'landing.plan.pro.description': '忙しい小売店、クリニック、スクール向け。', 'landing.plan.vip.description': '複数カウンターのチーム、卸売業者、創業者向け。',
+      'landing.plan.starter.feature.1': '100件のプロンプトを含む', 'landing.plan.starter.feature.2': '英語、ヒンディー語、ヒングリッシュの音声・テキスト', 'landing.plan.starter.feature.3': 'ElevenLabsスタジオ音声4種類',
+      'landing.plan.pro.feature.1': '500件のプロンプトを含む', 'landing.plan.pro.feature.2': '音声通知と設定管理', 'landing.plan.pro.feature.3': '導入ガイド（WhatsApp自動化：フェーズ2）',
+      'landing.plan.vip.feature.1': 'プロンプト無制限', 'landing.plan.vip.feature.2': '優先サポート（WhatsApp、Gmail、SMS、通話：フェーズ2）', 'landing.plan.vip.feature.3': '個別の導入設定サポート',
+    },
+  };
+
+  Object.entries(PRICING_COPY_TRANSLATIONS).forEach(([language, entries]) => {
+    Object.assign(UI_TRANSLATIONS[language], entries);
+  });
 
   Object.values(UI_TRANSLATIONS).forEach((dictionary) => {
     dictionary['checkout.total'] = 'Checkout Total';
@@ -143,6 +200,15 @@
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       const key = element.dataset.i18n;
       const value = dictionary[key] || UI_TRANSLATIONS.en[key];
+      if (!dictionary[key]) {
+        element.dataset.i18nMissing = uiLanguage;
+        if (element.dataset.i18nMissingLogged !== uiLanguage) {
+          console.warn(`[i18n] Missing ${uiLanguage} translation for "${key}"; showing English fallback.`);
+          element.dataset.i18nMissingLogged = uiLanguage;
+        }
+      } else {
+        delete element.dataset.i18nMissing;
+      }
       if (value && element.textContent !== value) element.textContent = value;
     });
     document.querySelectorAll('[data-language-select]').forEach((select) => {
@@ -169,11 +235,12 @@
   function formatDisplayCurrency(amount) {
     const rate = Number(exchangeRates[displayCurrency]);
     if (!Number.isFinite(rate) || rate <= 0 || displayCurrency === 'INR') return '';
-    const fractionDigits = displayCurrency === 'JPY' ? 0 : 2;
+    const fractionDigits = 0;
     try {
       return new Intl.NumberFormat(uiLanguage, {
         style: 'currency',
         currency: displayCurrency,
+        minimumFractionDigits: fractionDigits,
         maximumFractionDigits: fractionDigits,
       }).format(Number(amount) * rate);
     } catch {
@@ -331,6 +398,7 @@
     select.addEventListener('change', () => {
       uiLanguage = UI_TRANSLATIONS[select.value] ? select.value : 'en';
       try { localStorage.setItem(LANGUAGE_STORAGE_KEY, uiLanguage); } catch { /* Language stays active for this page. */ }
+      window.dispatchEvent(new CustomEvent('arven:language-change', { detail: { language: uiLanguage } }));
       translatePage();
       updateCurrencyPresentation();
     });
