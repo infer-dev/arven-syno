@@ -9521,6 +9521,120 @@ html[data-arven-theme="light"] body[data-route="home"] #landing-pricing {
     #f1f5f9;
 }
 
+/* Mobile viewport and touch-target pass (375px / 390px). */
+@media (max-width: 600px) {
+  html,
+  body,
+  body[data-route] {
+    min-width: 0;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  body[data-route] :is(.page-shell, .workspace-main, .landing-container, .container, .pricing-section, .analytics-section, .hardware-section) {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  body[data-route] :is(.landing-compare-wrap, .analytics-table-wrap) {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-x pan-y;
+  }
+
+  body[data-route="shop"] .billing-toggle,
+  body[data-route="home"] .landing-billing-switch {
+    width: 100%;
+    max-width: calc(100vw - 32px);
+    margin-inline: auto;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+
+  body[data-route="shop"] .billing-tab,
+  body[data-route="home"] .landing-billing-btn {
+    min-height: 44px;
+    flex: 0 0 auto;
+    white-space: nowrap;
+  }
+
+  body[data-route="home"] :is(.landing-nav-pill, .landing-menu-toggle, #landingAuthBtn, #landingCartBtn) {
+    min-height: 44px;
+  }
+
+  body[data-route="home"] .landing-menu-toggle {
+    width: 44px;
+    height: 44px;
+    flex-basis: 44px;
+  }
+
+  body[data-route] .mobile-rail-trigger {
+    min-height: 44px;
+  }
+
+  body[data-route="home"] .mobile-locale-row select,
+  body[data-route="home"] .mobile-locale-row .theme-prefs-trigger {
+    min-height: 44px;
+  }
+
+  body[data-route="analytics"] .analytics-filter,
+  body[data-route="analytics"] .analytics-table th button {
+    min-height: 44px;
+  }
+
+  #onboardingModal .modal-card-wide {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100dvh - 16px);
+    padding-bottom: max(16px, env(safe-area-inset-bottom));
+  }
+
+  #onboardingModal .form-grid-2,
+  #onboardingModal .modal-actions-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #onboardingModal .modal-actions-split {
+    position: sticky;
+    bottom: -1px;
+    z-index: 3;
+    padding: 10px 0 max(8px, env(safe-area-inset-bottom));
+    background: var(--surface-card, var(--bg-card));
+  }
+
+  #onboardingModal .modal-actions-split button,
+  #onboardingModal .payment-box input,
+  #onboardingModal .checkout-currency-picker select {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 430px) {
+  body[data-route="home"] .landing-nav-inner {
+    gap: 5px;
+    padding-inline: 8px;
+  }
+
+  body[data-route="home"] .landing-brand {
+    font-size: .76rem;
+  }
+
+  body[data-route="home"] #landingAuthBtn {
+    width: 48px;
+    min-width: 48px;
+    padding-inline: 3px;
+  }
+
+  body[data-route="home"] #landingCartBtn {
+    min-width: 44px;
+  }
+}
+
 html[data-arven-theme="dark"] body[data-route="home"] #landing-pricing .landing-plan-card,
 html[data-arven-theme="obsidian"] body[data-route="home"] #landing-pricing .landing-plan-card {
   background: linear-gradient(155deg, #1b2027, #15181e);

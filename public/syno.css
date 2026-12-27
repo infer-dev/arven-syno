@@ -92,16 +92,20 @@
   .syno-hero-panel { grid-template-columns: 1fr; gap: 4px; padding: 26px 21px 14px; }
   .syno-visualizer { width: min(70vw,260px); }
   .syno-desk-grid { grid-template-columns: 1fr; }
-  .syno-chat-panel { min-height: 480px; }
+  .syno-chat-panel { min-height: min(62dvh,480px); max-height: calc(100dvh - 96px); }
+  .syno-messages { min-height: 0; flex: 1 1 auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; }
   .syno-voice-panel { order: -1; }
+  .syno-nav-button { min-height: 44px; }
+  .syno-primary-button,.syno-secondary-button { min-height: 44px; }
 }
 @media (max-width: 420px) {
   .syno-2070-brand { font-size: .68rem; letter-spacing: .07em; }
   .syno-2070-brand small { font-size: .46rem; }
-  .syno-nav-button { min-height: 36px; padding: 7px 9px; font-size: .68rem; }
+  .syno-nav-button { min-height: 44px; padding: 7px 9px; font-size: .68rem; }
   .syno-composer-footer { align-items: flex-start; flex-direction: column; }
   .syno-composer-footer > div { width: 100%; }
-  .syno-composer-footer button { flex: 1; }
+  .syno-composer-footer button { min-height: 44px; flex: 1; }
+  .syno-composer textarea { min-height: 64px; font-size: 16px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .syno-visualizer-ring,.syno-visualizer-core,.syno-voice-wave.is-speaking i { animation: none !important; }
