@@ -317,22 +317,37 @@
       if (depositLabel) {
         depositLabel.textContent = dictionary['checkout.puckDeposit'].replace(/₹\s*[\d.,\s]+/u, formatCurrencyAmount(2499));
       }
-      const planKey = PLAN_KEY_BY_NAME[normalizePlanName(shopPlanSelect.value)] || 'pro';
       const cycle = checkoutBillingSelect.value || currentBilling;
-      const price = PRICING_TABLE[cycle]?.[planKey]?.numeric || 0;
+      const planName = normalizePlanName(shopPlanSelect.value);
+      const selectedPlan = getPlanDetails(planName, cycle);
+      const { planKey, pricing } = selectedPlan;
+      const price = pricing.numeric;
       const total = price + (hardwareAddonToggle.checked ? 499 : 0);
       const addonPrice = document.querySelector('.addon-price');
       if (addonPrice) addonPrice.textContent = `+${formatCurrencyAmount(499)}`;
       checkoutEstimate.textContent = '';
       checkoutEstimate.hidden = true;
       checkoutTotalAmount.textContent = formatCurrencyAmount(total);
-      const planName = normalizePlanName(shopPlanSelect.value);
       const translatedPlanName = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)[`plan.${planKey}.name`] || planName;
       const translatedCheckout = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)['checkout.header'];
-      summaryPlanLabel.textContent = `${translatedPlanName} (${formatPlanPrice(price, cycle)}${cycle === 'lifetime' ? ' Lifetime' : ''})`;
+      const cycleLabel = selectedPlan.billingCycle === 'lifetime'
+        ? ` ${dictionary['billing.lifetime']}`
+        : '';
+      summaryPlanLabel.textContent = `${translatedPlanName} (${formatPlanPrice(price, selectedPlan.billingCycle)}${cycleLabel})`;
+      summaryPromptLimit.textContent = selectedPlan.promptLimitLabel;
+      const featureList = document.getElementById('summaryPlanFeatures');
+      if (featureList) {
+        featureList.replaceChildren(...selectedPlan.features.map((feature) => {
+          const item = document.createElement('li');
+          item.textContent = feature;
+          return item;
+        }));
+      }
       const orderPlan = document.getElementById('checkoutOrderPlan');
       if (orderPlan) {
-        const suffix = cycle === 'lifetime' ? ` ${translatedCheckout}` : cycle === 'monthly' ? '/mo' : '/yr';
+        const suffix = selectedPlan.billingCycle === 'lifetime'
+          ? ` ${dictionary['billing.lifetime']}`
+          : selectedPlan.billingCycle === 'monthly' ? '/mo' : '/yr';
         orderPlan.textContent = `${translatedPlanName} · ${formatCurrencyAmount(price)}${suffix}`;
       }
     }
@@ -434,9 +449,21 @@
     'business-vip': 'Business VIP',
   };
   const PLAN_FEATURES = {
-    starter: ['100 prompts per billing cycle', 'English, Hindi & Hinglish voice and text', 'Four SYNO studio voices'],
-    pro: ['500 prompts per billing cycle', 'Voice alerts and preference controls', 'Priority onboarding review'],
-    vip: ['Unlimited prompts', 'Team and multi-counter plan tier', 'Onboarding setup support'],
+    monthly: {
+      starter: ['100 prompts per month', 'English, Hindi & Hinglish voice and text', 'Four SYNO studio voices'],
+      pro: ['500 prompts per month', 'Voice alerts and preference controls', 'Priority onboarding review'],
+      vip: ['Unlimited prompts per month', 'Team and multi-counter plan tier', 'Onboarding setup support'],
+    },
+    yearly: {
+      starter: ['100 prompts per year', 'English, Hindi & Hinglish voice and text', 'Four SYNO studio voices'],
+      pro: ['500 prompts per year', 'Voice alerts and preference controls', 'Priority onboarding review'],
+      vip: ['Unlimited prompts per year', 'Team and multi-counter plan tier', 'Onboarding setup support'],
+    },
+    lifetime: {
+      starter: ['Lifetime plan access', '100 prompts total', 'English, Hindi & Hinglish voice and text', 'Four SYNO studio voices'],
+      pro: ['Lifetime plan access', '500 prompts total', 'Voice alerts and preference controls', 'Priority onboarding review'],
+      vip: ['Lifetime plan access', 'Unlimited prompts', 'Team and multi-counter plan tier', 'Onboarding setup support'],
+    },
   };
 
   function normalizePlanName(value) {
@@ -459,12 +486,19 @@
 
   function getPlanDetails(planName, cycle = currentBilling) {
     const planKey = PLAN_KEY_BY_NAME[planName] || 'pro';
-    const pricing = (PRICING_TABLE[cycle] || PRICING_TABLE.monthly)[planKey];
+    const billingCycle = PRICING_TABLE[cycle] ? cycle : 'monthly';
+    const pricing = PRICING_TABLE[billingCycle][planKey];
+    const promptLimit = PLAN_PROMPT_LIMITS[planKey];
     return {
       planKey,
-      planName,
+      planName: PLAN_KEY_BY_NAME[planName] ? planName : 'Shop Pro',
+      billingCycle,
       pricing,
-      promptLimit: PLAN_PROMPT_LIMITS[planKey],
+      features: PLAN_FEATURES[billingCycle][planKey],
+      promptLimit,
+      promptLimitLabel: billingCycle === 'lifetime'
+        ? promptLimit < 0 ? 'Unlimited prompts' : `${promptLimit.toLocaleString('en-IN')} prompts total (Lifetime)`
+        : `${formatPromptLimit(promptLimit)} ${billingCycle === 'yearly' ? 'per year' : 'per month'}`,
     };
   }
 
@@ -2855,7 +2889,7 @@
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       link.textContent = 'Open WhatsApp preview';
-      element.append(link);
+      element.append(document.createTextNode(' '), link);
     }
     element.hidden = false;
   }
@@ -3694,35 +3728,19 @@
   function updateCheckoutTotals() {
     const planName = normalizePlanName(shopPlanSelect.value);
     shopPlanSelect.value = planName;
-    const planKey = PLAN_KEY_BY_NAME[planName] || 'pro';
     const cycle = checkoutBillingSelect.value || currentBilling;
+    const selectedPlan = getPlanDetails(planName, cycle);
+    const { planKey, pricing } = selectedPlan;
     const launchDiscountBadge = document.getElementById('checkoutLaunchDiscountBadge');
     if (launchDiscountBadge) launchDiscountBadge.hidden = cycle === 'lifetime';
-    const pricing = (PRICING_TABLE[cycle] || PRICING_TABLE.monthly)[planKey];
     const addonCost = hardwareAddonToggle.checked ? 499 : 0;
     const total = pricing.numeric + addonCost;
     const translatedPlanName = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)[`plan.${planKey}.name`] || planName;
     const translatedCheckout = (UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en)['checkout.header'];
 
     const title = document.getElementById('modalTitle');
-    const featureList = document.getElementById('summaryPlanFeatures');
     if (title) title.textContent = `${translatedPlanName} ${translatedCheckout}`;
-    if (featureList) {
-      featureList.replaceChildren(...PLAN_FEATURES[planKey].map((feature) => {
-        const item = document.createElement('li');
-        item.textContent = feature;
-        return item;
-      }));
-    }
-
-    summaryPlanLabel.textContent = `${translatedPlanName} (${pricing.amount}${
-      pricing.period === 'Lifetime' ? ' Lifetime' : pricing.period
-    })`;
-    summaryPromptLimit.textContent = formatPromptLimit(PLAN_PROMPT_LIMITS[planKey]);
     checkoutTotalAmount.textContent = `₹${total.toLocaleString('en-IN')}`;
-    const orderPlan = document.getElementById('checkoutOrderPlan');
-    if (orderPlan) orderPlan.textContent = `${translatedPlanName} · ${pricing.amount}${pricing.period === 'Lifetime' ? ` ${translatedCheckout}` : pricing.period}`;
-    updateCurrencyPresentation();
     updateCurrencyPresentation();
   }
 
