@@ -9014,3 +9014,74 @@ html[data-arven-contrast="high"] body[data-route] :is(button, a, input, select, 
   outline: 3px solid var(--accent);
   outline-offset: 2px;
 }
+
+.launch-offer-banner {
+  width: 100%;
+  margin: 18px 0;
+  padding: 15px 18px;
+  border: 2px solid #111827;
+  border-radius: 12px;
+  color: #111827;
+  background: #ffd84d;
+  box-shadow: 0 8px 24px rgba(17, 24, 39, .2);
+  font-size: .92rem;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.checkout-launch-offer {
+  margin: 0 0 18px;
+}
+
+.launch-discount-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  padding: 4px 8px;
+  border: 1px solid #713f12;
+  border-radius: var(--radius-pill);
+  color: #422006;
+  background: #fde68a;
+  font-size: .65rem;
+  font-weight: 800;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.launch-discount-badge[hidden] {
+  display: none;
+}
+
+.billing-tab .launch-discount-badge {
+  position: relative;
+  z-index: 1;
+}
+
+.landing-billing-btn .launch-discount-badge {
+  margin-left: 5px;
+  vertical-align: middle;
+}
+
+.summary-plan-controls #checkoutLaunchDiscountBadge {
+  align-self: flex-start;
+}
+
+.analytics-mode-badge.is-demo {
+  border: 2px solid #713f12;
+  color: #422006;
+  background: #fde68a;
+  font-weight: 800;
+}
+
+@media (max-width: 760px) {
+  .launch-offer-banner {
+    padding: 13px 14px;
+    font-size: .82rem;
+  }
+
+  .landing-billing-btn .launch-discount-badge {
+    display: block;
+    margin: 5px 0 0;
+  }
+}

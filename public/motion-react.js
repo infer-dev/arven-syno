@@ -37898,6 +37898,7 @@ var ArvenMotion = (() => {
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "data-i18n": `billing.${cycle}`, children: label }),
+              cycle !== "lifetime" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "launch-discount-badge", children: "50% Launch Off (First 150)" }),
               cycle === "yearly" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "save-badge", "data-i18n": "billing.save25", children: "Save 25%" })
             ]
           },
@@ -38005,9 +38006,9 @@ var ArvenMotion = (() => {
                   period: "/mo",
                   buttonLabel: "Go Business VIP",
                   features: [
-                    "Full WhatsApp + Gmail + Call workflows",
+                    "Priority support (WhatsApp, Gmail, SMS & calling: Phase 2)",
                     "Leak Analytics & 1-click deal recovery",
-                    "Dedicated 1-on-1 WhatsApp onboarding setup"
+                    "Dedicated 1-on-1 onboarding support"
                   ]
                 }
               )
@@ -38105,6 +38106,79 @@ var ArvenMotion = (() => {
           "cart"
         ) });
       }
+      function UpsellModal({ open, planName, onClose }) {
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(AnimatePresence, { children: open && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+          motion.div,
+          {
+            id: "planUpsellModal",
+            className: "modal-backdrop",
+            role: "dialog",
+            "aria-modal": "true",
+            "aria-labelledby": "planUpsellTitle",
+            initial: { opacity: 0 },
+            animate: { opacity: 1 },
+            exit: { opacity: 0 },
+            transition: { duration: 0.18 },
+            onClick: (event) => {
+              if (event.target === event.currentTarget) onClose();
+            },
+            children: /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+              motion.div,
+              {
+                className: "modal-card plan-upsell-card glass-surface",
+                initial: { opacity: 0, scale: 0.96, y: 12 },
+                animate: { opacity: 1, scale: 1, y: 0 },
+                exit: { opacity: 0, scale: 0.97, y: 8 },
+                transition: spring2,
+                children: [
+                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "meta-tag", children: "PLAN CHECKOUT" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { id: "planUpsellTitle", className: "modal-title", children: "Before you checkout, would you like to:" }),
+                  /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("p", { className: "plan-upsell-selected", children: [
+                    "Selected: ",
+                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("strong", { id: "planUpsellSelectedPlan", children: planName })
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "plan-upsell-actions", children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+                      motion.button,
+                      {
+                        type: "button",
+                        id: "planUpsellUpgradeBtn",
+                        className: "submit-btn full-width",
+                        whileTap: { scale: 0.96 },
+                        onClick: () => dispatch("motion:upsell-upgrade"),
+                        children: "Upgrade Plan"
+                      }
+                    ),
+                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+                      motion.button,
+                      {
+                        type: "button",
+                        id: "planUpsellHardwareBtn",
+                        className: "tier-btn full-width",
+                        whileTap: { scale: 0.96 },
+                        onClick: () => dispatch("motion:upsell-hardware"),
+                        children: "Prebook Our Hardware"
+                      }
+                    )
+                  ] }),
+                  /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+                    motion.button,
+                    {
+                      type: "button",
+                      id: "planUpsellContinueBtn",
+                      className: "text-action-link plan-upsell-continue",
+                      whileTap: { scale: 0.96 },
+                      onClick: () => dispatch("motion:upsell-continue"),
+                      children: "Continue with selected plan only"
+                    }
+                  )
+                ]
+              }
+            )
+          },
+          "upsell"
+        ) });
+      }
       function AdminTabs({ activeFilter }) {
         const filters = [
           ["all", "All"],
@@ -38136,31 +38210,29 @@ var ArvenMotion = (() => {
           filter2
         )) });
       }
-      function SocialAuthButtons({ loading, onProvider }) {
+      function SocialAuthButtons({ onProvider }) {
         const providers = [
           ["google", "Continue with Google", "G"],
           ["apple", "Continue with Apple", "A"],
           ["github", "Continue with GitHub", "GH"]
         ];
-        return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "social-auth-block", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "social-auth-buttons", children: providers.map(([provider, label, mark]) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
-            motion.button,
-            {
-              type: "button",
-              className: `social-auth-btn social-auth-${provider}`,
-              disabled: true,
-              "aria-label": `${label} \u2014 coming soon`,
-              transition: spring2,
-              onClick: () => onProvider(provider),
-              children: [
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "social-auth-mark", "aria-hidden": "true", children: mark }),
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: label }),
-                /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { className: "oauth-coming-soon", children: "Coming soon" })
-              ]
-            },
-            provider
-          )) }),
-        ] });
+        return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "social-auth-block", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "social-auth-buttons", children: providers.map(([provider, label, mark]) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
+          motion.button,
+          {
+            type: "button",
+            className: `social-auth-btn social-auth-${provider}`,
+            disabled: true,
+            "aria-label": `${label} \u2014 coming soon`,
+            transition: spring2,
+            onClick: () => onProvider(provider),
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "social-auth-mark", "aria-hidden": "true", children: mark }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { children: label }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { className: "oauth-coming-soon", children: "Coming soon" })
+            ]
+          },
+          provider
+        )) }) });
       }
       function ScrollProgress() {
         const { scrollYProgress } = useScroll();
@@ -38174,6 +38246,8 @@ var ArvenMotion = (() => {
         );
       }
       function MotionApp() {
+        const [upsellOpen, setUpsellOpen] = (0, import_react29.useState)(false);
+        const [upsellPlan, setUpsellPlan] = (0, import_react29.useState)("Shop Pro");
         const [cartOpen, setCartOpen] = (0, import_react29.useState)(false);
         const [cart, setCart] = (0, import_react29.useState)({
           planName: "Shop Pro",
@@ -38188,6 +38262,9 @@ var ArvenMotion = (() => {
         const [authLoading, setAuthLoading] = (0, import_react29.useState)("");
         (0, import_react29.useLayoutEffect)(() => {
           window.motionApp = {
+            openUpsell: () => setUpsellOpen(true),
+            closeUpsell: () => setUpsellOpen(false),
+            setUpsellPlan,
             openCart: () => setCartOpen(true),
             closeCart: () => setCartOpen(false),
             setCart,
@@ -38244,6 +38321,7 @@ var ArvenMotion = (() => {
         const pricingTarget = document.getElementById("motionPricingGridRoot");
         const mobileNavTarget = document.getElementById("motionMobileNavRoot");
         const cartTarget = document.getElementById("motionCartRoot");
+        const upsellTarget = document.getElementById("motionUpsellRoot");
         const adminTabsTarget = document.getElementById("motionAdminTabsRoot");
         const socialAuthTarget = document.getElementById("motionSocialAuthRoot");
         return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
@@ -38260,6 +38338,20 @@ var ArvenMotion = (() => {
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(CartDrawer, { open: cartOpen, cart, onClose: () => setCartOpen(false) }),
             cartTarget
           ),
+          upsellTarget && (0, import_react_dom.createPortal)(
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
+              UpsellModal,
+              {
+                open: upsellOpen,
+                planName: upsellPlan,
+                onClose: () => {
+                  setUpsellOpen(false);
+                  dispatch("motion:upsell-close");
+                }
+              }
+            ),
+            upsellTarget
+          ),
           adminTabsTarget && (0, import_react_dom.createPortal)(
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(AdminTabs, { activeFilter: activeAdminFilter }),
             adminTabsTarget
@@ -38268,7 +38360,6 @@ var ArvenMotion = (() => {
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
               SocialAuthButtons,
               {
-                loading: authLoading,
                 onProvider: (provider) => {
                   setAuthLoading(provider);
                   window.dispatchEvent(new CustomEvent("motion:social-auth", {

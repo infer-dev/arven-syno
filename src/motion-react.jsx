@@ -140,6 +140,7 @@ function BillingTabs({ activeBilling }) {
             />
           )}
           <span data-i18n={`billing.${cycle}`}>{label}</span>
+          {cycle !== 'lifetime' && <span className="launch-discount-badge">50% Launch Off (First 150)</span>}
           {cycle === 'yearly' && <span className="save-badge" data-i18n="billing.save25">Save 25%</span>}
         </motion.button>
       ))}
@@ -238,9 +239,9 @@ function PricingGrid() {
         period="/mo"
         buttonLabel="Go Business VIP"
         features={[
-          'Full WhatsApp + Gmail + Call workflows',
+          'Priority support (WhatsApp, Gmail, SMS & calling: Phase 2)',
           'Leak Analytics & 1-click deal recovery',
-          'Dedicated 1-on-1 WhatsApp onboarding setup',
+          'Dedicated 1-on-1 onboarding support',
         ]}
       />
     </motion.div>

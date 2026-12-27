@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=20261227a" />
+  <link rel="stylesheet" href="/styles.css?v=20261227b" />
   <script>
     try {
       document.documentElement.dataset.arvenTheme = localStorage.getItem('arven_theme') || 'dark';
@@ -514,7 +514,7 @@
               <h2 id="analyticsTitle" class="section-title" data-i18n="analytics.title">Business Brief &amp; Activity</h2>
               <p id="analyticsShopOverview" class="analytics-overview"></p>
             </div>
-            <span id="analyticsModeBadge" class="analytics-mode-badge">SAMPLE DEMO DATA</span>
+            <span id="analyticsModeBadge" class="analytics-mode-badge is-demo">Demo Data</span>
           </div>
 
           <div id="analyticsDemoCta" class="analytics-demo-cta" hidden>
@@ -704,9 +704,10 @@
             <p class="landing-lead">
               Start with 10 free prompts. Choose a tier below to add it to your cart and review before payment.
             </p>
+            <div class="launch-offer-banner" role="note">Launch Offer: First 50 users get Shop Pro Yearly FREE · First 150 customers get 50% OFF all Monthly &amp; Yearly plans (Lifetime excluded).</div>
             <div class="landing-billing-switch" role="tablist" aria-label="Landing billing cycle">
-              <button type="button" class="landing-billing-btn is-active" data-landing-billing="monthly" role="tab" aria-selected="true">Monthly</button>
-              <button type="button" class="landing-billing-btn" data-landing-billing="yearly" role="tab" aria-selected="false">Yearly <small>Save 25%</small></button>
+              <button type="button" class="landing-billing-btn is-active" data-landing-billing="monthly" role="tab" aria-selected="true">Monthly <small class="launch-discount-badge">50% Launch Off (First 150)</small></button>
+              <button type="button" class="landing-billing-btn" data-landing-billing="yearly" role="tab" aria-selected="false">Yearly <small>Save 25%</small><small class="launch-discount-badge">50% Launch Off (First 150)</small></button>
               <button type="button" class="landing-billing-btn" data-landing-billing="lifetime" role="tab" aria-selected="false">Lifetime</button>
             </div>
           </div>
@@ -744,7 +745,7 @@
               <ul class="landing-plan-list">
                 <li>500 prompts included</li>
                 <li>Voice alerts &amp; preference controls</li>
-                <li>Priority WhatsApp onboarding review</li>
+                <li>Guided onboarding (WhatsApp automation: Phase 2)</li>
               </ul>
               <button type="button" class="landing-plan-btn is-primary" data-landing-select-plan="Shop Pro">Start Shop Pro</button>
             </article>
@@ -760,7 +761,7 @@
               </div>
               <ul class="landing-plan-list">
                 <li>Unlimited prompts</li>
-                <li>Full alert channel routing</li>
+                <li>Priority support (WhatsApp, Gmail, SMS &amp; calling: Phase 2)</li>
                 <li>1-on-1 onboarding setup support</li>
               </ul>
               <button type="button" class="landing-plan-btn" data-landing-select-plan="Business VIP">Go Business VIP</button>
@@ -940,6 +941,7 @@
             <p class="section-subtitle" data-i18n="pricing.subtitle">
               Start free with 10 voice prompts. Select a plan below to complete verified onboarding &amp; checkout.
             </p>
+            <div class="launch-offer-banner" role="note">Launch Offer: First 50 users get Shop Pro Yearly FREE · First 150 customers get 50% OFF all Monthly &amp; Yearly plans (Lifetime excluded).</div>
             <div class="pricing-locale-controls">
               <label class="locale-field"><span data-i18n="prefs.language">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
               <label class="locale-field"><span data-i18n="prefs.currency">Display currency</span><select data-currency-select aria-label="Display currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label>
@@ -1007,8 +1009,8 @@
       <section id="hardware" class="hardware-section reveal-item" data-page="shop">
         <div class="container">
           <div class="section-header-centered">
-            <span class="section-eyebrow" data-i18n="hardware.eyebrow">HARDWARE (UPCOMING)</span>
-            <h2 class="section-title" data-i18n="hardware.title">SYNO Hardware — Coming Soon</h2>
+            <span class="section-eyebrow" data-i18n="hardware.eyebrow">Planned · Hardware Incoming</span>
+            <h2 class="section-title" data-i18n="hardware.title">SYNO Hardware</h2>
             <p class="section-subtitle">
               Purpose-built monochrome counter and founder hardware designed to bring always-on “Hey Syno” intelligence to noisy shops without touching a phone.
             </p>
@@ -1018,7 +1020,7 @@
             <article class="hardware-card glass-card tilt-card" data-tilt-card>
               <div class="tilt-glare" aria-hidden="true"></div>
               <div class="hardware-card-top">
-                <span class="waitlist-badge float-badge">Coming Soon · Pre-Launch Waitlist</span>
+                <span class="waitlist-badge float-badge">Planned · Hardware Incoming</span>
                 <div class="hardware-visual" aria-hidden="true">
                   <div class="hw-puck-ring float-slow">
                     <div class="hw-puck-core"></div>
@@ -1026,7 +1028,6 @@
                 </div>
                 <h3 class="hw-title">SYNO Counter Voice Puck</h3>
                 <p class="hw-sub">Missed-Call &amp; Hisab Desk Unit</p>
-                <div class="hw-price">Est. ₹2,499 – ₹2,999</div>
               </div>
               <ul class="hw-specs">
                 <li>Far-field dual-mic array tuned for busy counter chatter</li>
@@ -1045,15 +1046,13 @@
             <article class="hardware-card glass-card tilt-card" data-tilt-card>
               <div class="tilt-glare" aria-hidden="true"></div>
               <div class="hardware-card-top">
-                <span class="waitlist-badge float-badge">Coming Soon · Pre-Launch Waitlist</span>
+                <span class="waitlist-badge float-badge">Planned · Hardware Incoming</span>
                 <div class="hardware-visual" aria-hidden="true">
                   <div class="hw-hub-slab float-slow">
-                    <span>₹28,450</span>
                   </div>
                 </div>
                 <h3 class="hw-title">SYNO Desk Pro Hub</h3>
                 <p class="hw-sub">Counter Billing &amp; UPI Voice Display</p>
-                <div class="hw-price">Est. ₹4,999 – ₹5,999</div>
               </div>
               <ul class="hw-specs">
                 <li>High-contrast monochrome e-ink strip for live udhaar &amp; totals</li>
@@ -1072,7 +1071,7 @@
             <article class="hardware-card glass-card tilt-card" data-tilt-card>
               <div class="tilt-glare" aria-hidden="true"></div>
               <div class="hardware-card-top">
-                <span class="waitlist-badge float-badge">Coming Soon · Pre-Launch Waitlist</span>
+                <span class="waitlist-badge float-badge">Planned · Hardware Incoming</span>
                 <div class="hardware-visual" aria-hidden="true">
                   <div class="hw-clip-bar float-slow">
                     <span class="hw-clip-dot"></span>
@@ -1080,7 +1079,6 @@
                 </div>
                 <h3 class="hw-title">SYNO Pocket Founder Clip</h3>
                 <p class="hw-sub">On-the-Go Voice Memory &amp; CRM Clip</p>
-                <div class="hw-price">Est. ₹1,799 – ₹2,199</div>
               </div>
               <ul class="hw-specs">
                 <li>28g magnetic collar clip with 1-tap encrypted voice capture</li>
@@ -1100,10 +1098,10 @@
           <!-- Hardware Pre-Launch Waitlist Notify Form -->
           <div class="waitlist-panel glass-surface" id="waitlistPanel">
             <div class="waitlist-copy">
-              <span class="meta-tag">PRIORITY HARDWARE WAITLIST</span>
-              <h3 class="waitlist-title">Reserve early Bharat batch pricing</h3>
+              <span class="meta-tag">PLANNED · HARDWARE INCOMING</span>
+              <h3 class="waitlist-title">Hardware updates</h3>
               <p class="waitlist-sub">
-                Get notified first when hardware pre-orders open. Verified entries: <strong id="waitlistCountBadge">0</strong> saved on this device.
+                Get notified when hardware availability is announced. Verified entries: <strong id="waitlistCountBadge">0</strong> saved on this device.
               </p>
             </div>
             <form id="hardwareWaitlistForm" class="waitlist-form" novalidate>
@@ -1111,9 +1109,9 @@
                 <label class="field-group">
                   <span>Hardware Unit</span>
                   <select id="hwProductSelect">
-                    <option value="SYNO Counter Voice Puck">SYNO Counter Voice Puck (Est. ₹2,499–₹2,999)</option>
-                    <option value="SYNO Desk Pro Hub">SYNO Desk Pro Hub (Est. ₹4,999–₹5,999)</option>
-                    <option value="SYNO Pocket Founder Clip">SYNO Pocket Founder Clip (Est. ₹1,799–₹2,199)</option>
+                    <option value="SYNO Counter Voice Puck">SYNO Counter Voice Puck — Planned</option>
+                    <option value="SYNO Desk Pro Hub">SYNO Desk Pro Hub — Planned</option>
+                    <option value="SYNO Pocket Founder Clip">SYNO Pocket Founder Clip — Planned</option>
                   </select>
                 </label>
                 <label class="field-group">
@@ -1256,6 +1254,8 @@
         </button>
       </div>
 
+      <div class="launch-offer-banner checkout-launch-offer" role="note">Launch Offer: First 50 users get Shop Pro Yearly FREE · First 150 customers get 50% OFF all Monthly &amp; Yearly plans (Lifetime excluded).</div>
+
       <!-- Step Progress Pills -->
       <div class="step-pills" aria-label="Checkout progress">
         <span class="step-pill is-active" data-step-pill="1" data-i18n="checkout.stepShop">1. Shop Details</span>
@@ -1361,6 +1361,7 @@
               <option value="yearly" data-i18n="billing.yearly">Yearly</option>
               <option value="lifetime" data-i18n="billing.lifetime">Lifetime Founder Deal</option>
               </select>
+              <span id="checkoutLaunchDiscountBadge" class="launch-discount-badge">50% Launch Off (First 150)</span>
             </div>
           </div>
           <div class="summary-row summary-row-features">
@@ -1405,7 +1406,7 @@
         </label>
 
         <div class="total-bar">
-          <span data-i18n="checkout.total">Test Checkout Total</span>
+          <span data-i18n="checkout.total">Checkout Total</span>
           <strong id="checkoutTotalAmount">₹499</strong>
           <strong id="checkoutConvertedAmount" class="checkout-converted" hidden></strong>
           <span class="checkout-currency-picker"><label for="checkoutCurrencySelect" data-i18n="prefs.currency">Display currency</label><select id="checkoutCurrencySelect" data-currency-select aria-label="Display currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></span>
@@ -1491,7 +1492,7 @@
         <article class="plans-hardware-tier"><h4>Starter / Solo</h4><strong data-modal-price-tier="starter">₹99 / month</strong><p>100 prompts, multilingual voice and text, four SYNO voices.</p><button type="button" class="tier-btn" data-modal-plan="starter">Select Starter</button></article>
         <article class="plans-hardware-tier is-featured"><h4>Shop Pro</h4><strong data-modal-price-tier="pro">₹499 / month</strong><p>500 prompts, voice preferences and priority onboarding review.</p><button type="button" class="submit-btn" data-modal-plan="pro">Select Pro</button></article>
         <article class="plans-hardware-tier"><h4>Business VIP</h4><strong data-modal-price-tier="vip">₹1,499 / month</strong><p>Unlimited prompts and onboarding setup support.</p><button type="button" class="tier-btn" data-modal-plan="enterprise">Select Business VIP</button></article>
-        <article class="plans-hardware-tier hardware-incoming-card"><span class="status-chip is-planned">Hardware Incoming</span><h4>SYNO Counter Voice Puck</h4><p>Hardware is in preparation. Availability, pricing and fulfilment details are not confirmed.</p></article>
+        <article class="plans-hardware-tier hardware-incoming-card"><span class="status-chip is-planned">Planned · Hardware Incoming</span><h4>SYNO Counter Voice Puck</h4><p>Hardware is not available yet. Details will be announced later.</p></article>
       </div>
     </div>
   </div>
@@ -1546,7 +1547,7 @@
   <div id="motionRoot"></div>
   <script src="/validators.js"></script>
   <script src="/supabase-auth.js?v=20261225d"></script>
-  <script src="/motion-react.js?v=20261226a"></script>
-  <script src="/app.js?v=20261227b"></script>
+  <script src="/motion-react.js?v=20261227a"></script>
+  <script src="/app.js?v=20261227c"></script>
 </body>
 </html>

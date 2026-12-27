@@ -115,6 +115,12 @@
     },
   };
 
+  Object.values(UI_TRANSLATIONS).forEach((dictionary) => {
+    dictionary['checkout.total'] = 'Checkout Total';
+    dictionary['hardware.eyebrow'] = 'Planned · Hardware Incoming';
+    dictionary['hardware.title'] = 'SYNO Hardware';
+  });
+
   const LANGUAGE_STORAGE_KEY = 'arven_lang';
   const CURRENCY_STORAGE_KEY = 'arven_currency';
   const RATE_STORAGE_KEY = 'arven_currency_rates';
@@ -1792,7 +1798,7 @@
       (Number(data.voiceCounts[key]) || 0) > (Number(data.voiceCounts[top]) || 0) ? key : top, '');
     const savedMinutes = data.totalQueries * 3;
 
-    analyticsModeBadge.textContent = isDemo ? 'SAMPLE DEMO DATA' : 'LIVE SESSION METRICS';
+    analyticsModeBadge.textContent = isDemo ? 'Demo Data' : 'Live Session Metrics';
     analyticsModeBadge.classList.toggle('is-demo', isDemo);
     analyticsDemoCta.hidden = !isDemo;
     analyticsShopOverview.textContent = isDemo
@@ -3617,6 +3623,8 @@
     shopPlanSelect.value = planName;
     const planKey = PLAN_KEY_BY_NAME[planName] || 'pro';
     const cycle = checkoutBillingSelect.value || currentBilling;
+    const launchDiscountBadge = document.getElementById('checkoutLaunchDiscountBadge');
+    if (launchDiscountBadge) launchDiscountBadge.hidden = cycle === 'lifetime';
     const pricing = (PRICING_TABLE[cycle] || PRICING_TABLE.monthly)[planKey];
     const addonCost = hardwareAddonToggle.checked ? 499 : 0;
     const total = pricing.numeric + addonCost;
