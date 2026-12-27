@@ -146,3 +146,26 @@ html[data-arven-contrast="high"] .syno-2070-body :is(button, a, textarea, select
   outline: 3px solid currentColor;
   outline-offset: 2px;
 }
+
+html[data-arven-theme="light"] .syno-2070-body :is(.syno-message-assistant,.syno-message-user) {
+  border-color: #475569;
+  color: #0f172a;
+}
+html[data-arven-theme="light"] .syno-2070-body .syno-message-assistant { background: #e2e8f0; }
+html[data-arven-theme="light"] .syno-2070-body .syno-message-user { border-color: #0f766e; color: #042f2e; background: #ccfbf1; }
+html[data-arven-theme="light"] .syno-2070-body .syno-message span { color: #5b21b6; }
+html[data-arven-theme="light"] .syno-2070-body :is(.syno-nav-status,.syno-hero-meta,.syno-orbit-label,.syno-live-pill,.syno-composer-footer,.syno-disclaimer,.syno-voice-select-label) { color: #334155; }
+html[data-arven-theme="light"] .syno-2070-body .syno-live-pill { border-color: #047857; }
+html[data-arven-theme="light"] .syno-2070-body .syno-gate p { color: #334155; }
+html[data-arven-theme="light"][data-arven-contrast="high"] .syno-2070-body :is(.syno-message-assistant,.syno-message-user,.syno-message p,.syno-message span,.syno-nav-status,.syno-hero-meta,.syno-orbit-label,.syno-live-pill,.syno-composer-footer,.syno-disclaimer,.syno-voice-select-label) { color: #020617; }
+
+.syno-guest-demo { margin-top: 22px; padding-top: 18px; border-top: 1px solid rgba(148,163,184,.35); }
+.syno-guest-status { margin: 0 0 12px !important; font-size: .82rem; font-weight: 650; }
+.syno-guest-questions { display: grid; gap: 8px; }
+.syno-guest-questions .syno-secondary-button { width: 100%; text-align: left; }
+.syno-guest-questions .syno-secondary-button:disabled { opacity: .5; }
+.syno-guest-replies { display: grid; gap: 8px; margin-top: 14px; text-align: left; }
+.syno-guest-replies .syno-message { width: 100%; max-width: 100%; margin: 0; }
+html[data-arven-theme="light"] .syno-guest-demo { border-color: #64748b; }
+html[data-arven-theme="light"] .syno-guest-replies .syno-message-assistant { background: #e2e8f0; }
+html[data-arven-theme="light"] .syno-guest-replies .syno-message-user { background: #ccfbf1; }

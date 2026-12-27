@@ -2812,8 +2812,13 @@
   }
 
   function showAppToast(message, href = '', tone = 'info') {
+    const toastKey = `${tone}|${href}|${message}`;
+    Array.from(appToastRegion.children).forEach((existingToast) => {
+      if (existingToast.dataset.toastKey === toastKey) existingToast.remove();
+    });
     const toast = document.createElement('div');
     toast.className = `app-toast is-${tone}`;
+    toast.dataset.toastKey = toastKey;
     toast.setAttribute('role', 'status');
     const copy = document.createElement('span');
     copy.textContent = message;

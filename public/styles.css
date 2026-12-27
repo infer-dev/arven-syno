@@ -9074,6 +9074,54 @@ html[data-arven-contrast="high"] body[data-route] :is(button, a, input, select, 
   font-weight: 800;
 }
 
+/* Keep repeated notifications and compact status badges legible in every theme. */
+.app-toast {
+  border-color: #64748b;
+  color: #f8fafc;
+  background: #0f172a;
+}
+
+.app-toast.is-warning {
+  border-color: #fbbf24;
+  color: #fffbeb;
+  background: #422006;
+}
+
+.app-toast.is-error {
+  border-color: #f87171;
+  color: #fff1f2;
+  background: #450a0a;
+}
+
+.app-toast a { color: #bae6fd; }
+.toast-dismiss { color: #f8fafc; }
+.toast-dismiss:hover { color: #ffffff; background: #334155; }
+.toast-dismiss:focus-visible { outline: 2px solid #ffffff; outline-offset: 2px; }
+
+body[data-route] :is(.event-badge, .active-plan-badge, .popular-badge, .waitlist-badge) {
+  border-color: #64748b;
+  color: #f8fafc;
+  background: #0f172a;
+}
+
+body[data-route] .analytics-mode-badge {
+  border-color: #64748b;
+  color: #f8fafc;
+  background: #0f172a;
+}
+
+body[data-route] .analytics-mode-badge.is-demo {
+  border-color: #fbbf24;
+  color: #fffbeb;
+  background: #422006;
+}
+
+body[data-route="home"] .landing-popular-pill {
+  border: 1px solid #475569;
+  color: #f8fafc;
+  background: #0f172a;
+}
+
 @media (max-width: 760px) {
   .launch-offer-banner {
     padding: 13px 14px;

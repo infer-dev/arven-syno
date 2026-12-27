@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#05070c">
   <title>SYNO Voice Desk · A.R.V.E.N.</title>
-  <link rel="stylesheet" href="/styles.css?v=20261227a">
-  <link rel="stylesheet" href="/syno.css?v=20261227b">
+  <link rel="stylesheet" href="/styles.css?v=20261227d">
+  <link rel="stylesheet" href="/syno.css?v=20261227c">
   <script>
     try {
       document.documentElement.dataset.arvenTheme = localStorage.getItem('arven_theme') || 'dark';
@@ -42,8 +42,17 @@
     <section id="synoGate" class="syno-gate" hidden>
       <span class="syno-overline">SECURE VOICE WORKSPACE</span>
       <h2>Sign in to launch SYNO</h2>
-      <p>Your voice desk is ready when you are.</p>
+      <p>Your full voice desk unlocks after login. Try up to three quick demo questions first.</p>
       <a href="/?auth=login" class="syno-primary-button">Sign in to continue</a>
+      <div class="syno-guest-demo">
+        <p id="synoGuestStatus" class="syno-guest-status" role="status" aria-live="polite">3 demo questions available.</p>
+        <div class="syno-guest-questions" aria-label="Quick demo questions">
+          <button type="button" class="syno-secondary-button" data-syno-guest-question="focus">What should I focus on today?</button>
+          <button type="button" class="syno-secondary-button" data-syno-guest-question="sales">How can I follow up on pending sales?</button>
+          <button type="button" class="syno-secondary-button" data-syno-guest-question="orders">How should I organize today's orders?</button>
+        </div>
+        <div id="synoGuestReplies" class="syno-guest-replies" role="log" aria-live="polite"></div>
+      </div>
     </section>
 
     <section id="synoDesk" class="syno-desk-grid" aria-label="SYNO chat and voice desk" hidden>
@@ -79,6 +88,6 @@
   </dialog>
   <p id="synoError" class="syno-error-toast" role="alert" aria-live="assertive" hidden></p>
   <audio id="synoSharedAudio" preload="none" playsinline aria-hidden="true"></audio>
-  <script src="/syno.js?v=20261227c"></script>
+  <script src="/syno.js?v=20261227d"></script>
 </body>
 </html>

@@ -27,6 +27,51 @@
   gate.hidden = isSignedIn;
   desk.hidden = !isSignedIn;
 
+  if (!isSignedIn) {
+    const guestQuestionButtons = Array.from(gate.querySelectorAll('[data-syno-guest-question]'));
+    const guestStatus = document.getElementById('synoGuestStatus');
+    const guestReplies = document.getElementById('synoGuestReplies');
+    const guestStorageKey = 'arven_syno_guest_questions';
+    const guestAnswers = {
+      focus: 'Demo reply: Review today’s top priority, pending customer follow-ups, and the next action for each.',
+      sales: 'Demo reply: List pending sales by customer, note the last contact, and schedule one clear follow-up.',
+      orders: 'Demo reply: Group today’s orders by urgency, confirm each item, and track what still needs attention.',
+    };
+    let usedGuestQuestions = [];
+    try {
+      const saved = JSON.parse(localStorage.getItem(guestStorageKey) || '[]');
+      if (Array.isArray(saved)) usedGuestQuestions = saved.filter((key) => Object.hasOwn(guestAnswers, key)).slice(0, 3);
+    } catch { /* A fresh in-memory guest allowance remains available. */ }
+
+    function updateGuestGate() {
+      const remaining = Math.max(0, 3 - usedGuestQuestions.length);
+      guestQuestionButtons.forEach((button) => {
+        button.disabled = remaining === 0 || usedGuestQuestions.includes(button.dataset.synoGuestQuestion);
+      });
+      guestStatus.textContent = remaining
+        ? `${remaining} demo question${remaining === 1 ? '' : 's'} available. Sign in to continue with full SYNO.`
+        : 'Demo limit reached. Sign in to continue with SYNO.';
+    }
+
+    guestQuestionButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        const key = button.dataset.synoGuestQuestion;
+        if (!Object.hasOwn(guestAnswers, key) || usedGuestQuestions.includes(key) || usedGuestQuestions.length >= 3) return;
+        usedGuestQuestions.push(key);
+        try { localStorage.setItem(guestStorageKey, JSON.stringify(usedGuestQuestions)); } catch { /* This tab still enforces the allowance. */ }
+        const question = document.createElement('article');
+        question.className = 'syno-message syno-message-user';
+        question.textContent = button.textContent.trim();
+        const answer = document.createElement('article');
+        answer.className = 'syno-message syno-message-assistant';
+        answer.textContent = guestAnswers[key];
+        guestReplies.append(question, answer);
+        updateGuestGate();
+      });
+    });
+    updateGuestGate();
+  }
+
   function setError(message) {
     errorToast.textContent = message;
     errorToast.hidden = !message;
