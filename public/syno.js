@@ -17,9 +17,7 @@
   const voiceWave = document.getElementById('synoVoiceWave');
   const visualizer = document.getElementById('synoVisualizer');
   const errorToast = document.getElementById('synoError');
-  let recorder = null;
-  let recordingStream = null;
-  let recordedChunks = [];
+  let recognition = null;
   let isBusy = false;
   let audioObjectUrl = '';
   let silentAudioUrl = '';
@@ -123,11 +121,36 @@
       await audio.play();
       voiceCaption.textContent = 'SYNO is speaking.';
     } catch (error) {
+      if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function') {
+        try {
+          stopAudio();
+          window.speechSynthesis.cancel();
+          const utterance = new SpeechSynthesisUtterance(text);
+          utterance.lang = navigator.language || 'en-IN';
+          utterance.onend = () => {
+            voiceWave.classList.remove('is-speaking');
+            visualizer.classList.remove('is-speaking');
+            voiceCaption.textContent = 'Voice reply complete.';
+          };
+          utterance.onerror = (event) => {
+            voiceWave.classList.remove('is-speaking');
+            visualizer.classList.remove('is-speaking');
+            const message = `Browser voice playback failed${event.error ? `: ${event.error}` : '.'}`;
+            voiceCaption.textContent = message;
+            setError(message);
+          };
+          window.speechSynthesis.speak(utterance);
+          const message = `Server voice unavailable (${error?.message || 'request failed'}); using browser voice.`;
+          voiceCaption.textContent = message;
+          setError(message);
+          return;
+        } catch (fallbackError) {
+          error = fallbackError;
+        }
+      }
       voiceWave.classList.remove('is-speaking');
       visualizer.classList.remove('is-speaking');
-      const message = error?.name === 'NotAllowedError'
-        ? 'Playback was blocked by the browser. Tap the voice desk and try again.'
-        : `Voice playback failed: ${error?.message || 'Please try again.'}`;
+      const message = `Voice playback failed: ${error?.message || 'Please try again.'}`;
       voiceCaption.textContent = message;
       setError(message);
     }
@@ -147,41 +170,25 @@
     setError(voiceCaption.textContent);
   });
 
-  async function sendTurn({ message = '', audioBlob = null } = {}) {
-    if (isBusy || (!message.trim() && !audioBlob)) return;
+  async function sendTurn({ message = '' } = {}) {
+    if (isBusy || !message.trim()) return;
     isBusy = true;
     sendButton.disabled = true;
     micButton.disabled = true;
     status.textContent = 'SYNO is thinking…';
-    if (message.trim()) addMessage('user', message.trim());
-    else addMessage('user', 'Voice message sent');
+    addMessage('user', message.trim());
     const history = Array.from(messages.querySelectorAll('.syno-message')).slice(-12).map((item) => ({
       role: item.classList.contains('syno-message-user') ? 'user' : 'model',
       text: item.querySelector('p')?.textContent || '',
     }));
     try {
-      let request;
-      if (audioBlob) {
-        const formData = new FormData();
-        formData.append('audio', audioBlob, 'syno-voice.webm');
-        formData.append('history', JSON.stringify(history.slice(0, -1)));
-        formData.append('user_id', userId);
-        if (message.trim()) formData.append('message', message.trim());
-        request = { method: 'POST', body: formData };
-      } else {
-        request = {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ message: message.trim(), history: history.slice(0, -1), user_id: userId }),
-        };
-      }
-      const response = await fetch('/api/chat', request);
+      const response = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message: message.trim(), history: history.slice(0, -1), user_id: userId }),
+      });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || `SYNO request failed (${response.status}).`);
-      if (audioBlob && result.transcript) {
-        const lastUser = messages.lastElementChild?.querySelector('p');
-        if (lastUser) lastUser.textContent = result.transcript;
-      }
       addMessage('assistant', result.reply || 'I could not prepare a reply. Please try again.');
       status.textContent = `${result.languageDetected || 'SYNO'} · response ready`;
       await playReply(result.spokenSummary || result.reply || '');
@@ -210,36 +217,54 @@
     }
   });
 
-  micButton.addEventListener('click', async () => {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRecognition) {
+    recognition = new SpeechRecognition();
+    recognition.continuous = false;
+    recognition.interimResults = false;
+    recognition.lang = navigator.language || 'en-IN';
+    recognition.onstart = () => {
+      micButton.textContent = 'Stop listening';
+      status.textContent = 'Listening - speak now.';
+    };
+    recognition.onresult = (event) => {
+      const transcript = Array.from(event.results || [])
+        .map((result) => result[0]?.transcript || '')
+        .join(' ')
+        .trim();
+      if (!transcript) {
+        setError('Speech was not recognized. Please try again or type your message.');
+        return;
+      }
+      input.value = transcript;
+      sendTurn({ message: transcript });
+      input.value = '';
+    };
+    recognition.onerror = (event) => {
+      const reason = event.error === 'not-allowed' || event.error === 'service-not-allowed'
+        ? 'Microphone permission was denied. Allow microphone access or type your message.'
+        : event.error === 'no-speech'
+          ? 'No speech was detected. Please try again.'
+          : `Speech recognition failed${event.error ? `: ${event.error}` : '.'}`;
+      setError(reason);
+    };
+    recognition.onend = () => {
+      micButton.textContent = 'Use voice';
+      if (!isBusy) status.textContent = 'Private workspace - ready';
+    };
+  }
+
+  micButton.addEventListener('click', () => {
     unlockAudioFromGesture();
-    if (recorder && recorder.state === 'recording') {
-      recorder.stop();
-      return;
-    }
-    if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === 'undefined') {
-      setError('Voice recording is unavailable in this browser. You can still type to SYNO.');
+    if (!recognition) {
+      setError('Speech recognition is not supported in this browser. You can still type to SYNO.');
       return;
     }
     try {
-      recordingStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const mimeType = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'].find((type) => MediaRecorder.isTypeSupported(type));
-      recorder = mimeType ? new MediaRecorder(recordingStream, { mimeType }) : new MediaRecorder(recordingStream);
-      recordedChunks = [];
-      recorder.ondataavailable = (event) => { if (event.data?.size) recordedChunks.push(event.data); };
-      recorder.onstop = () => {
-        const blob = new Blob(recordedChunks, { type: recorder.mimeType || 'audio/webm' });
-        recordingStream?.getTracks().forEach((track) => track.stop());
-        recordingStream = null;
-        micButton.textContent = 'Use voice';
-        if (blob.size) sendTurn({ audioBlob: blob });
-      };
-      recorder.start();
-      micButton.textContent = 'Stop recording';
-      status.textContent = 'Listening… tap Stop recording when finished.';
+      if (micButton.textContent === 'Stop listening') recognition.stop();
+      else recognition.start();
     } catch (error) {
-      recordingStream?.getTracks().forEach((track) => track.stop());
-      recordingStream = null;
-      setError(error?.message || 'Microphone access could not be started.');
+      setError(error?.message || 'Speech recognition could not be started. Check microphone permission.');
     }
   });
 

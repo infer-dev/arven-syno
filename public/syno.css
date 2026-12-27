@@ -35,21 +35,21 @@
 .syno-orbit-label { position: absolute; z-index: 2; color: #94a3b8; font: 600 .52rem ui-monospace,monospace; letter-spacing: .12em; }
 .syno-orbit-label-a { top: 13%; left: 4%; }
 .syno-orbit-label-b { right: -1%; bottom: 18%; }
-.syno-desk-grid { display: grid; grid-template-columns: minmax(0,1.55fr) minmax(270px,.7fr); gap: 18px; margin-top: 18px; }
+.syno-desk-grid { min-width: 0; max-width: 100%; overflow-x: clip; display: grid; grid-template-columns: minmax(0,1.55fr) minmax(270px,.7fr); gap: 18px; margin-top: 18px; }
 .syno-chat-panel,.syno-voice-panel,.syno-gate { min-width: 0; border: 1px solid rgba(203,213,225,.13); border-radius: 20px; background: rgba(12,18,29,.78); box-shadow: 0 20px 60px rgba(0,0,0,.18), inset 0 1px rgba(255,255,255,.035); backdrop-filter: blur(18px); }
-.syno-chat-panel { display: flex; min-height: 550px; flex-direction: column; padding: clamp(18px,3vw,28px); }
+.syno-chat-panel { min-width: 0; max-width: 100%; overflow-x: clip; display: flex; min-height: 550px; flex-direction: column; padding: clamp(18px,3vw,28px); }
 .syno-voice-panel { align-self: start; padding: clamp(18px,3vw,26px); }
 .syno-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .syno-panel-heading h2,.syno-gate h2 { margin: 6px 0 0; color: #f8fafc; font-size: 1.15rem; letter-spacing: -.025em; }
 .syno-live-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 9px; border: 1px solid rgba(66,230,193,.22); border-radius: 999px; color: #99f6e4; font: 700 .58rem ui-monospace,monospace; letter-spacing: .1em; }
 .syno-live-pill i { width: 6px; height: 6px; }
-.syno-messages { display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 300px; max-height: 470px; overflow: auto; padding: 22px 2px; }
+.syno-messages { min-width: 0; max-width: 100%; overflow-x: clip; display: flex; flex: 1; flex-direction: column; gap: 12px; min-height: 300px; max-height: 470px; overflow: auto; padding: 22px 2px; }
 .syno-message { width: fit-content; max-width: min(88%,650px); padding: 13px 15px; border: 1px solid rgba(203,213,225,.13); border-radius: 14px; color: #e2e8f0; background: rgba(30,41,59,.54); }
 .syno-message-user { align-self: flex-end; border-color: rgba(94,234,212,.23); background: rgba(13,148,136,.12); }
 .syno-message span { color: #a78bfa; font: 700 .56rem ui-monospace,monospace; letter-spacing: .12em; }
 .syno-message p { margin: 7px 0 0; font-size: .9rem; line-height: 1.65; overflow-wrap: anywhere; }
-.syno-composer { padding: 10px; border: 1px solid rgba(203,213,225,.15); border-radius: 15px; background: rgba(2,6,23,.68); }
-.syno-composer textarea { display: block; width: 100%; min-height: 56px; resize: vertical; border: 0; outline: 0; color: #f8fafc; background: transparent; font: inherit; font-size: .9rem; }
+.syno-composer { min-width: 0; max-width: 100%; overflow-x: clip; padding: 10px; border: 1px solid rgba(203,213,225,.15); border-radius: 15px; background: rgba(2,6,23,.68); }
+.syno-composer textarea { display: block; min-width: 0; max-width: 100%; width: 100%; overflow-x: clip; min-height: 56px; resize: vertical; border: 0; outline: 0; color: #f8fafc; background: transparent; font: inherit; font-size: .9rem; }
 .syno-composer textarea::placeholder { color: #94a3b8; }
 .syno-composer-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #94a3b8; font-size: .68rem; }
 .syno-composer-footer > div { display: flex; gap: 7px; }
