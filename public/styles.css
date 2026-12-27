@@ -9269,8 +9269,8 @@ body[data-route="home"] .landing-popular-pill {
   --toast-surface: #0f172a;
   --toast-text: #f8fafc;
   --toast-border: #64748b;
-  --billing-selected-surface: #f8fafc;
-  --billing-selected-text: #0f172a;
+  --billing-selected-surface: #0b0f17;
+  --billing-selected-text: #f8fafc;
   --text-primary: var(--color-text-primary);
   --text-secondary: var(--color-text-secondary);
   --text-muted: var(--color-text-muted);
@@ -9297,8 +9297,8 @@ html[data-arven-theme="light"] {
   --toast-surface: #ffffff;
   --toast-text: #0f172a;
   --toast-border: #475569;
-  --billing-selected-surface: #0f172a;
-  --billing-selected-text: #ffffff;
+  --billing-selected-surface: #0b0f17;
+  --billing-selected-text: #f8fafc;
 }
 
 html[data-arven-theme="obsidian"] {
@@ -9323,8 +9323,8 @@ html[data-arven-theme="light"][data-arven-contrast="high"] {
   --border-default: #334155;
   --border-strong: #020617;
   --placeholder-color: #334155;
-  --billing-selected-surface: #020617;
-  --billing-selected-text: #ffffff;
+  --billing-selected-surface: #0b0f17;
+  --billing-selected-text: #f8fafc;
 }
 
 html[data-arven-theme] body[data-route] {
@@ -9460,4 +9460,43 @@ html[data-arven-theme] body[data-route] .icon-btn {
   color: var(--color-text-primary);
   background-color: var(--surface-elevated);
   border-color: var(--border-default);
+}
+
+html[data-arven-theme] body[data-route="shop"] .billing-toggle,
+html[data-arven-theme] body[data-route="home"] .landing-billing-switch {
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  width: max-content;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: thin;
+}
+
+html[data-arven-theme] body[data-route="shop"] .billing-tab,
+html[data-arven-theme] body[data-route="home"] .landing-billing-btn {
+  flex: 0 0 auto;
+  white-space: nowrap;
+}
+
+html[data-arven-theme] body[data-route="shop"] .billing-active-indicator,
+html[data-arven-theme] body[data-route="shop"] .billing-tab.is-active,
+html[data-arven-theme] body[data-route="home"] .landing-billing-btn.is-active {
+  color: #f8fafc;
+  background-color: #0b0f17;
+}
+
+html[data-arven-theme] body[data-route] .launch-discount-badge {
+  flex: 0 0 auto;
+  color: #111827;
+  background-color: #fde68a;
+  white-space: nowrap;
+}
+
+html[data-arven-theme] body[data-route="home"] .landing-billing-switch .launch-discount-badge {
+  display: inline-flex;
+  margin: 0;
 }
