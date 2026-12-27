@@ -766,7 +766,6 @@
   const tryTenPromptsLink = document.getElementById('tryTenPromptsLink');
   const freePromptsBadge = document.getElementById('freePromptsBadge');
   const whatsappOnboardingBtn = document.getElementById('whatsappOnboardingBtn');
-  const tierSelectButtons = Array.from(document.querySelectorAll('[data-select-plan]'));
   const planCardArticles = Array.from(document.querySelectorAll('[data-plan-card]'));
   const activePlanStatusCard = document.getElementById('activePlanStatusCard');
   const activePlanName = document.getElementById('activePlanName');
@@ -3158,7 +3157,9 @@
     }
   }
 
-  saveAlertPrefsBtn.addEventListener('click', saveAlertPreferences);
+  if (saveAlertPrefsBtn) {
+    saveAlertPrefsBtn.addEventListener('click', saveAlertPreferences);
+  }
 
   async function triggerWhatsAppAlert(payload, statusElement = null) {
     const eventType = String(payload.eventType || '').toLowerCase();
@@ -3990,8 +3991,12 @@
   });
 
   whatsappOnboardingBtn.addEventListener('click', () => addPlanToCart('Shop Pro'));
-  tierSelectButtons.forEach((btn) => {
-    btn.addEventListener('click', () => addPlanToCart(btn.dataset.selectPlan));
+  // Pricing cards are rendered and replaced by React during route and locale
+  // updates. Delegate from document so every current/future plan button works.
+  document.addEventListener('click', (event) => {
+    const target = event.target;
+    const button = target instanceof Element ? target.closest('[data-select-plan]') : null;
+    if (button) addPlanToCart(button.dataset.selectPlan);
   });
   mobileCartBtn.addEventListener('click', () => {
     if (cartPlan) {
