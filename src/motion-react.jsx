@@ -139,7 +139,7 @@ function BillingTabs({ activeBilling }) {
             />
           )}
           <span data-i18n={`billing.${cycle}`}>{label}</span>
-          {cycle !== 'lifetime' && <span className="launch-discount-badge">50% Launch Off (First 150)</span>}
+          {cycle !== 'lifetime' && <span className="launch-discount-badge" data-i18n="launch.discount">50% Launch Off (First 150)</span>}
           {cycle === 'yearly' && <span className="save-badge" data-i18n="billing.save25">Save 25%</span>}
         </motion.button>
       ))}

@@ -37897,7 +37897,7 @@ var ArvenMotion = (() => {
                 }
               ),
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "data-i18n": `billing.${cycle}`, children: label }),
-              cycle !== "lifetime" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "launch-discount-badge", children: "50% Launch Off (First 150)" }),
+              cycle !== "lifetime" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "launch-discount-badge", "data-i18n": "launch.discount", children: "50% Launch Off (First 150)" }),
               cycle === "yearly" && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "save-badge", "data-i18n": "billing.save25", children: "Save 25%" })
             ]
           },

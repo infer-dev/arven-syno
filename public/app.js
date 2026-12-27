@@ -55,7 +55,7 @@
       'plan.vip.name': 'Business VIP', 'plan.vip.kicker': 'TOP TIER', 'plan.vip.description': 'For multi-counter teams and high-volume businesses.', 'plan.vip.button': 'Choose Business VIP',
       'auth.title': 'Welcome to your voice desk', 'auth.intro': 'Sign in or create an account to unlock live testing. You can also explore the app in demo preview.', 'auth.login': 'Login', 'auth.signUp': 'Sign Up', 'auth.emailOrPhone': 'Email or 10-Digit Mobile', 'auth.password': 'Password', 'auth.signInAction': 'Sign In to ARVEN', 'auth.owner': 'Owner / Full Name', 'auth.shopName': 'Shop / Business Name', 'auth.mobile': '10-Digit Indian Mobile', 'auth.createAccount': 'Create Shop Account', 'auth.guest': 'Continue as Guest (Demo Preview)',
       'legal.terms': 'Terms & Conditions', 'legal.privacy': 'Privacy Policy', 'legal.plans': 'Plans & Billing',
-      'checkout.header': 'Checkout', 'checkout.stepShop': '1. Shop Details', 'checkout.stepSummary': '2. Order Summary', 'checkout.stepSetup': '3. WhatsApp Setup', 'checkout.planBilling': 'Plan & Billing', 'checkout.included': 'Included with this tier', 'checkout.orderTier': 'Order tier', 'checkout.ownerShop': 'Owner & Shop', 'checkout.verifiedWhatsapp': 'Verified WhatsApp', 'checkout.categoryLocation': 'Category & Location', 'checkout.voiceLanguage': 'SYNO Voice & Language', 'checkout.promptLimit': 'Prompt Limit', 'checkout.optionalPuck': 'Optional: Reserve SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Priority pre-launch hardware deposit (applied toward ₹2,499 unit)', 'checkout.total': 'Test Checkout Total', 'checkout.paymentInstructions': 'PAYMENT INSTRUCTIONS',
+      'checkout.header': 'Checkout', 'checkout.stepShop': '1. Shop Details', 'checkout.stepSummary': '2. Order Summary', 'checkout.stepSetup': '3. WhatsApp Setup', 'checkout.planBilling': 'Plan & Billing', 'checkout.included': 'Included with this tier', 'checkout.orderTier': 'Order tier', 'checkout.ownerShop': 'Owner & Shop', 'checkout.verifiedWhatsapp': 'Verified WhatsApp', 'checkout.categoryLocation': 'Category & Location', 'checkout.voiceLanguage': 'SYNO Voice & Language', 'checkout.promptLimit': 'Prompt Limit', 'checkout.optionalPuck': 'Optional: Reserve SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Priority pre-launch hardware deposit (applied toward ₹2,499 unit)', 'checkout.total': 'Checkout Total', 'checkout.paymentInstructions': 'PAYMENT INSTRUCTIONS',
       'currency.inr': 'Prices and settlement are in INR.', 'currency.loading': 'Loading reference rates…', 'currency.live': 'Approximate display only; final settlement is in INR.', 'currency.cached': 'Using a saved reference rate from {date}; estimate only. Final settlement is in INR.', 'currency.unavailable': 'Live rate unavailable. Prices are shown in INR; final settlement is in INR.',
     },
     hi: {
@@ -85,7 +85,7 @@
       'plan.vip.name': 'Empresa VIP', 'plan.vip.kicker': 'PLAN AVANZADO', 'plan.vip.description': 'Para equipos con varios mostradores y negocios de gran volumen.', 'plan.vip.button': 'Elegir Empresa VIP',
       'auth.title': 'Bienvenido a tu escritorio de voz', 'auth.intro': 'Inicia sesión o crea una cuenta para activar las pruebas. También puedes explorar la vista de demostración.', 'auth.login': 'Iniciar sesión', 'auth.signUp': 'Registrarse', 'auth.emailOrPhone': 'Correo o móvil de 10 dígitos', 'auth.password': 'Contraseña', 'auth.signInAction': 'Entrar en ARVEN', 'auth.owner': 'Propietario / Nombre completo', 'auth.shopName': 'Nombre de la tienda / negocio', 'auth.mobile': 'Móvil indio de 10 dígitos', 'auth.createAccount': 'Crear cuenta de tienda', 'auth.guest': 'Continuar como invitado (demo)',
       'legal.terms': 'Términos y condiciones', 'legal.privacy': 'Política de privacidad', 'legal.plans': 'Planes y facturación',
-      'checkout.header': 'Pago', 'checkout.stepShop': '1. Datos de la tienda', 'checkout.stepSummary': '2. Resumen del pedido', 'checkout.stepSetup': '3. Configuración de WhatsApp', 'checkout.planBilling': 'Plan y facturación', 'checkout.included': 'Incluido en este plan', 'checkout.orderTier': 'Plan del pedido', 'checkout.ownerShop': 'Propietario y tienda', 'checkout.verifiedWhatsapp': 'WhatsApp verificado', 'checkout.categoryLocation': 'Categoría y ubicación', 'checkout.voiceLanguage': 'Voz e idioma de SYNO', 'checkout.promptLimit': 'Límite de indicaciones', 'checkout.optionalPuck': 'Opcional: reservar SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Depósito prioritario de hardware (se descuenta de la unidad de ₹2.499)', 'checkout.total': 'Total de prueba', 'checkout.paymentInstructions': 'INSTRUCCIONES DE PAGO',
+      'checkout.header': 'Pago', 'checkout.stepShop': '1. Datos de la tienda', 'checkout.stepSummary': '2. Resumen del pedido', 'checkout.stepSetup': '3. Configuración de WhatsApp', 'checkout.planBilling': 'Plan y facturación', 'checkout.included': 'Incluido en este plan', 'checkout.orderTier': 'Plan del pedido', 'checkout.ownerShop': 'Propietario y tienda', 'checkout.verifiedWhatsapp': 'WhatsApp verificado', 'checkout.categoryLocation': 'Categoría y ubicación', 'checkout.voiceLanguage': 'Voz e idioma de SYNO', 'checkout.promptLimit': 'Límite de indicaciones', 'checkout.optionalPuck': 'Opcional: reservar SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Depósito prioritario de hardware (se descuenta de la unidad de ₹2.499)', 'checkout.total': 'Total del pedido', 'checkout.paymentInstructions': 'INSTRUCCIONES DE PAGO',
       'currency.inr': 'Los precios y el pago final son en INR.', 'currency.loading': 'Cargando tasas de referencia…', 'currency.live': 'Importe aproximado; el pago final será en INR.', 'currency.cached': 'Estimación con una tasa guardada del {date}; el pago final será en INR.', 'currency.unavailable': 'Tasa en vivo no disponible. Se muestran INR y el pago final será en INR.',
     },
     fr: {
@@ -100,7 +100,7 @@
       'plan.vip.name': 'Business VIP', 'plan.vip.kicker': 'OFFRE AVANCÉE', 'plan.vip.description': 'Pour les équipes multi-comptoirs et les entreprises à fort volume.', 'plan.vip.button': 'Choisir Business VIP',
       'auth.title': 'Bienvenue sur votre bureau vocal', 'auth.intro': 'Connectez-vous ou créez un compte pour activer les essais. Vous pouvez aussi découvrir la démo.', 'auth.login': 'Connexion', 'auth.signUp': 'Créer un compte', 'auth.emailOrPhone': 'E-mail ou mobile à 10 chiffres', 'auth.password': 'Mot de passe', 'auth.signInAction': 'Se connecter à ARVEN', 'auth.owner': 'Responsable / Nom complet', 'auth.shopName': 'Nom du commerce', 'auth.mobile': 'Mobile indien à 10 chiffres', 'auth.createAccount': 'Créer le compte commerce', 'auth.guest': 'Continuer en invité (démo)',
       'legal.terms': 'Conditions générales', 'legal.privacy': 'Politique de confidentialité', 'legal.plans': 'Offres et facturation',
-      'checkout.header': 'Paiement', 'checkout.stepShop': '1. Détails du commerce', 'checkout.stepSummary': '2. Récapitulatif', 'checkout.stepSetup': '3. Configuration WhatsApp', 'checkout.planBilling': 'Offre et facturation', 'checkout.included': 'Inclus dans cette offre', 'checkout.orderTier': 'Offre commandée', 'checkout.ownerShop': 'Responsable et commerce', 'checkout.verifiedWhatsapp': 'WhatsApp vérifié', 'checkout.categoryLocation': 'Catégorie et lieu', 'checkout.voiceLanguage': 'Voix et langue SYNO', 'checkout.promptLimit': 'Limite de requêtes', 'checkout.optionalPuck': 'En option : réserver le SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Dépôt matériel prioritaire (déduit de l’unité à ₹2 499)', 'checkout.total': 'Total du test', 'checkout.paymentInstructions': 'INSTRUCTIONS DE PAIEMENT',
+      'checkout.header': 'Paiement', 'checkout.stepShop': '1. Détails du commerce', 'checkout.stepSummary': '2. Récapitulatif', 'checkout.stepSetup': '3. Configuration WhatsApp', 'checkout.planBilling': 'Offre et facturation', 'checkout.included': 'Inclus dans cette offre', 'checkout.orderTier': 'Offre commandée', 'checkout.ownerShop': 'Responsable et commerce', 'checkout.verifiedWhatsapp': 'WhatsApp vérifié', 'checkout.categoryLocation': 'Catégorie et lieu', 'checkout.voiceLanguage': 'Voix et langue SYNO', 'checkout.promptLimit': 'Limite de requêtes', 'checkout.optionalPuck': 'En option : réserver le SYNO Counter Voice Puck', 'checkout.puckDeposit': 'Dépôt matériel prioritaire (déduit de l’unité à ₹2 499)', 'checkout.total': 'Total de la commande', 'checkout.paymentInstructions': 'INSTRUCTIONS DE PAIEMENT',
       'currency.inr': 'Prix et règlement en INR.', 'currency.loading': 'Chargement des taux de référence…', 'currency.live': 'Affichage indicatif ; le règlement final est en INR.', 'currency.cached': 'Estimation basée sur un taux enregistré le {date} ; règlement final en INR.', 'currency.unavailable': 'Taux en direct indisponible. Prix affichés en INR ; règlement final en INR.',
     },
     ja: {
@@ -115,7 +115,7 @@
       'plan.vip.name': 'ビジネス VIP', 'plan.vip.kicker': '上位プラン', 'plan.vip.description': '複数カウンターや大規模な事業向け。', 'plan.vip.button': 'ビジネス VIPを選択',
       'auth.title': 'ボイスデスクへようこそ', 'auth.intro': 'ログインまたはアカウントを作成してライブテストを利用できます。デモもお試しいただけます。', 'auth.login': 'ログイン', 'auth.signUp': '新規登録', 'auth.emailOrPhone': 'メールまたは10桁の携帯番号', 'auth.password': 'パスワード', 'auth.signInAction': 'ARVENにログイン', 'auth.owner': 'オーナー／氏名', 'auth.shopName': '店舗／事業名', 'auth.mobile': 'インドの10桁携帯番号', 'auth.createAccount': '店舗アカウントを作成', 'auth.guest': 'ゲストとして続ける（デモ）',
       'legal.terms': '利用規約', 'legal.privacy': 'プライバシーポリシー', 'legal.plans': 'プランと請求',
-      'checkout.header': 'チェックアウト', 'checkout.stepShop': '1. 店舗情報', 'checkout.stepSummary': '2. 注文内容', 'checkout.stepSetup': '3. WhatsApp設定', 'checkout.planBilling': 'プランと請求', 'checkout.included': 'プランに含まれる内容', 'checkout.orderTier': '注文プラン', 'checkout.ownerShop': 'オーナーと店舗', 'checkout.verifiedWhatsapp': '確認済みWhatsApp', 'checkout.categoryLocation': '業種と場所', 'checkout.voiceLanguage': 'SYNOの音声と言語', 'checkout.promptLimit': 'プロンプト上限', 'checkout.optionalPuck': 'オプション：SYNO Counter Voice Puckを予約', 'checkout.puckDeposit': '優先ハードウェア予約金（₹2,499の本体価格に充当）', 'checkout.total': 'テスト注文合計', 'checkout.paymentInstructions': 'お支払い方法',
+      'checkout.header': 'チェックアウト', 'checkout.stepShop': '1. 店舗情報', 'checkout.stepSummary': '2. 注文内容', 'checkout.stepSetup': '3. WhatsApp設定', 'checkout.planBilling': 'プランと請求', 'checkout.included': 'プランに含まれる内容', 'checkout.orderTier': '注文プラン', 'checkout.ownerShop': 'オーナーと店舗', 'checkout.verifiedWhatsapp': '確認済みWhatsApp', 'checkout.categoryLocation': '業種と場所', 'checkout.voiceLanguage': 'SYNOの音声と言語', 'checkout.promptLimit': 'プロンプト上限', 'checkout.optionalPuck': 'オプション：SYNO Counter Voice Puckを予約', 'checkout.puckDeposit': '優先ハードウェア予約金（₹2,499の本体価格に充当）', 'checkout.total': '注文合計', 'checkout.paymentInstructions': 'お支払い方法',
       'currency.inr': '価格と決済はINRです。', 'currency.loading': '参考レートを読み込み中…', 'currency.live': '参考表示です。最終決済はINRです。', 'currency.cached': '{date}時点の保存レートによる概算です。最終決済はINRです。', 'currency.unavailable': '現在レートを取得できません。INRで表示し、最終決済もINRです。',
     },
   };
@@ -172,8 +172,34 @@
     Object.assign(UI_TRANSLATIONS[language], entries);
   });
 
+  const LAUNCH_COPY_TRANSLATIONS = {
+    en: {
+      'launch.offer': 'Launch Offer: First 50 users get Shop Pro Yearly FREE · First 150 customers get 50% OFF all Monthly & Yearly plans (Lifetime excluded).',
+      'launch.discount': '50% Launch Off (First 150)',
+    },
+    hi: {
+      'launch.offer': 'लॉन्च ऑफ़र: पहले 50 यूज़र्स को Shop Pro Yearly मुफ़्त · पहले 150 ग्राहकों को Monthly और Yearly प्लान पर 50% छूट (Lifetime शामिल नहीं)।',
+      'launch.discount': '50% लॉन्च छूट (पहले 150)',
+    },
+    es: {
+      'launch.offer': 'Oferta de lanzamiento: los primeros 50 usuarios reciben Shop Pro anual GRATIS · los primeros 150 clientes obtienen 50% de descuento en planes mensuales y anuales (Lifetime excluido).',
+      'launch.discount': '50% de descuento (primeros 150)',
+    },
+    fr: {
+      'launch.offer': 'Offre de lancement : les 50 premiers utilisateurs reçoivent Shop Pro annuel GRATUITEMENT · les 150 premiers clients ont 50 % de réduction sur les offres mensuelles et annuelles (Lifetime exclu).',
+      'launch.discount': '50 % de réduction (150 premiers)',
+    },
+    ja: {
+      'launch.offer': '開始特典：先着50名様はShop Pro年間プラン無料 · 先着150名様は月間・年間プランが50%割引（Lifetimeは対象外）。',
+      'launch.discount': '50%割引（先着150名）',
+    },
+  };
+
+  Object.entries(LAUNCH_COPY_TRANSLATIONS).forEach(([language, entries]) => {
+    Object.assign(UI_TRANSLATIONS[language], entries);
+  });
+
   Object.values(UI_TRANSLATIONS).forEach((dictionary) => {
-    dictionary['checkout.total'] = 'Checkout Total';
     dictionary['hardware.eyebrow'] = 'Planned · Hardware Incoming';
     dictionary['hardware.title'] = 'SYNO Hardware';
   });

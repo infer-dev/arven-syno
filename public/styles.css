@@ -9500,3 +9500,36 @@ html[data-arven-theme] body[data-route="home"] .landing-billing-switch .launch-d
   display: inline-flex;
   margin: 0;
 }
+
+/* Keep the landing document scrollable after splash and modal transitions. */
+body[data-route="home"] {
+  overflow-y: auto;
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+
+html[data-arven-theme="dark"] body[data-route="home"] #landing-pricing,
+html[data-arven-theme="obsidian"] body[data-route="home"] #landing-pricing {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .11), transparent 56%),
+    linear-gradient(180deg, #11151b, #0c0e12 68%);
+}
+
+html[data-arven-theme="light"] body[data-route="home"] #landing-pricing {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(var(--accent-rgb), .08), transparent 56%),
+    #f1f5f9;
+}
+
+html[data-arven-theme="dark"] body[data-route="home"] #landing-pricing .landing-plan-card,
+html[data-arven-theme="obsidian"] body[data-route="home"] #landing-pricing .landing-plan-card {
+  background: linear-gradient(155deg, #1b2027, #15181e);
+  border-color: color-mix(in srgb, var(--accent) 24%, #64748b);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, .26);
+}
+
+html[data-arven-theme="dark"] body[data-route="home"] #landing-pricing .landing-plan-card.is-featured,
+html[data-arven-theme="obsidian"] body[data-route="home"] #landing-pricing .landing-plan-card.is-featured {
+  border-color: var(--accent);
+  box-shadow: 0 18px 46px rgba(var(--accent-rgb), .12);
+}

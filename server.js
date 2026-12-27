@@ -46,6 +46,15 @@ function sendJson(res, statusCode, data) {
   res.end(body);
 }
 
+function publicServiceError(error, fallback) {
+  const message = String(error && error.message ? error.message : '').trim();
+  if (!message) return fallback;
+  if (/(?:GEMINI(?:_API_KEY)?|ELEVENLAB(?:S)?(?:_API_KEY)?|WHATSAPP_[A-Z0-9_]+|SUPABASE_[A-Z0-9_]+|ALERT_[A-Z0-9_]+|ADMIN_PASSWORD|\.env|server environment)/i.test(message)) {
+    return fallback;
+  }
+  return message;
+}
+
 function readRawBody(req, maxBytes = 15 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     let size = 0;
@@ -213,7 +222,7 @@ function createRequestHandler(options = {}) {
         const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
         sendJson(res, status, {
           ok: false,
-          error: err && err.message ? err.message : 'Unable to process chat request.',
+          error: publicServiceError(err, 'SYNO chat is temporarily unavailable. Please try again.'),
         });
       }
       return;
@@ -374,7 +383,7 @@ function createRequestHandler(options = {}) {
         const status = err && Number.isInteger(err.statusCode) ? err.statusCode : 500;
         sendJson(res, status, {
           ok: false,
-          error: err && err.message ? err.message : 'Unable to synthesize speech.',
+          error: publicServiceError(err, 'Voice playback is unavailable right now. Please try again.'),
         });
       }
       return;
