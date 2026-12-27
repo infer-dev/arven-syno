@@ -729,7 +729,10 @@ function createRequestHandler(options = {}) {
         serveStaticFile('/roadmap.html', res, { noStore: true });
       } else if (pathname === '/syno') {
         serveStaticFile('/syno.html', res, { noStore: true });
-      } else if (['/', '/synoai', '/studio', '/analytics', '/shop', '/cart', '/checkout'].includes(pathname)) {
+      } else if (pathname === '/studio' || pathname === '/synoai') {
+        res.writeHead(302, { Location: '/syno', 'Cache-Control': 'no-store' });
+        res.end();
+      } else if (['/', '/analytics', '/shop', '/cart', '/checkout'].includes(pathname)) {
         serveStaticFile('/index.html', res, { noStore: true });
       } else if (pathname === '/admin.html') {
         res.writeHead(302, { Location: '/admin', 'Cache-Control': 'no-store' });

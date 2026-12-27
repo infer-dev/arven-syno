@@ -23,8 +23,6 @@
     (() => {
       const routeByPath = {
         '/': 'home',
-        '/synoai': 'synoai',
-        '/studio': 'synoai',
         '/analytics': 'analytics',
         '/shop': 'shop',
         '/cart': 'shop',
@@ -123,12 +121,12 @@
         </svg>
         <span class="rail-label">Home</span>
       </a>
-      <a href="/studio" class="rail-link" data-route-link data-route="synoai" title="SYNO AI Studio">
+      <a href="/syno" class="rail-link" title="SYNO Voice Desk">
         <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M12 2.5 14.8 9l6.7 3-6.7 3-2.8 6.5L9.2 15 2.5 12l6.7-3L12 2.5Z" />
           <path d="m18.5 2 .8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8.8-2.2Z" />
         </svg>
-        <span class="rail-label">SYNO AI Studio</span>
+        <span class="rail-label">SYNO Voice Desk</span>
       </a>
       <a href="/analytics" class="rail-link" data-route-link data-route="analytics" title="Analytics & Dashboard">
         <svg class="rail-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -161,7 +159,7 @@
         <span class="rail-label">Voice Reply: <strong id="voiceReplyState">ON</strong></span>
       </button>
 
-      <a href="/studio" id="freePromptsBadge" class="rail-prompt-badge" data-route-link title="10 Free Voice Prompts">
+      <a href="/syno" id="freePromptsBadge" class="rail-prompt-badge" title="10 Free Voice Prompts">
         <span class="rail-prompt-count" id="promptsRemainingTop">10</span>
         <span class="rail-label">Free Prompts Left</span>
       </a>
@@ -231,7 +229,6 @@
         <nav class="landing-nav-links" aria-label="Landing navigation">
           <a href="/" data-route-link data-i18n="nav.home">Home</a>
           <a href="/syno">SYNO</a>
-          <a href="/studio" data-route-link data-i18n="nav.studio">Studio</a>
           <a href="/analytics" data-route-link data-i18n="nav.analytics">Analytics</a>
           <a href="/shop" data-route-link data-i18n="nav.shop">Shop</a>
           <a href="/roadmap">Roadmap</a>
@@ -281,7 +278,6 @@
         </div>
         <a href="/" data-route-link data-landing-menu-link data-i18n="nav.home">Home</a>
         <a href="/syno" data-landing-menu-link>SYNO Voice Desk</a>
-        <a href="/studio" data-route-link data-landing-menu-link data-i18n="nav.studio">SYNO AI Studio</a>
         <a href="/analytics" data-route-link data-landing-menu-link data-i18n="nav.analytics">Analytics</a>
         <a href="/shop" data-route-link data-landing-menu-link data-i18n="nav.shop">Plan Store &amp; Shop</a>
         <a href="/roadmap" data-landing-menu-link>Roadmap</a>
@@ -301,172 +297,6 @@
             <div id="motionHeroPreviewRoot"></div>
             <a id="synoPreviewCta" class="hero-route-cta is-primary syno-preview-cta" href="/syno">Sign in to launch SYNO</a>
           </div>
-        </div>
-      </section>
-
-      <section id="syno-ai" class="syno-studio-section reveal-item" data-page="synoai" aria-labelledby="synoStudioTitle">
-        <div class="container syno-studio-container">
-          <div class="syno-studio-topline">
-              <span class="section-eyebrow" data-i18n="studio.eyebrow">VOICE INTELLIGENCE STUDIO</span>
-            <span class="studio-status"><span class="studio-status-dot"></span> SYSTEM READY</span>
-          </div>
-          <label class="studio-voice-picker" for="voiceSelect">
-            <span>Active Voice</span>
-            <select id="voiceSelect" class="voice-select" aria-label="Choose SYNO AI voice">
-              <option value="pro">SYNO Pro</option>
-              <option value="tara">SYNO Tara</option>
-              <option value="kabir">SYNO Kabir</option>
-              <option value="ananya">SYNO Ananya</option>
-            </select>
-          </label>
-          <div class="syno-studio-hero">
-            <div class="studio-orb-wrap" id="studioOrbWrap">
-              <span class="studio-orb-halo"></span>
-              <span class="studio-orb-ring studio-orb-ring-outer"></span>
-              <span class="studio-orb-ring studio-orb-ring-inner"></span>
-              <div class="studio-orb-core" role="img" aria-label="SYNO AI active voice waveform">
-                <span class="studio-orb-glint"></span>
-                <svg class="syno-mark" width="68" height="68" viewBox="0 0 64 64" fill="none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="synoBrassCore" x1="10" y1="13" x2="54" y2="51" gradientUnits="userSpaceOnUse">
-                      <stop stop-color="#F5C16C" />
-                      <stop offset=".52" stop-color="#E59A2B" />
-                      <stop offset="1" stop-color="#A86414" />
-                    </linearGradient>
-                  </defs>
-                  <g class="syno-mark-orbit" stroke="url(#synoBrassCore)" stroke-width="1.5">
-                    <path d="M49 18a22 22 0 0 1 4 25" />
-                    <path d="M15 46a22 22 0 0 1 0-28" />
-                    <path d="M20 12a22 22 0 0 1 25 3" />
-                    <path d="M44 52a22 22 0 0 1-25-1" />
-                  </g>
-                  <path d="M12 32h10l4-8 7 17 6-13 4 4h9" stroke="url(#synoBrassCore)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-                  <circle cx="32" cy="32" r="2" fill="#FFF2D8" />
-                </svg>
-                <span class="studio-orb-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-              </div>
-            </div>
-            <div class="syno-studio-copy">
-              <span class="studio-kicker">A.R.V.E.N · COGNITIVE VOICE LAYER</span>
-              <h2 id="synoStudioTitle">Meet <span>SYNO AI</span></h2>
-              <p>Your voice-first business copilot. Ask in English, Hindi, or Hinglish and turn counter conversations into clear next steps.</p>
-              <div class="studio-voice-readout">
-                <span class="studio-voice-indicator" aria-hidden="true"></span>
-                <span id="studioVoiceLabel">SYNO PRO</span>
-                <span class="studio-readout-divider">/</span>
-                <span id="studioActivityLabel">Ready to listen</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="studio-console glass-surface">
-            <div class="studio-console-top">
-              <span class="studio-console-label"><span class="studio-live-dot"></span> PRIVATE VOICE CHANNEL</span>
-              <span class="studio-console-hint">EN · HI · HINGLISH</span>
-            </div>
-            <form id="studioPromptForm" class="studio-prompt-form">
-              <label class="visually-hidden" for="studioPromptInput">Ask SYNO AI a question</label>
-              <textarea id="studioPromptInput" rows="2" placeholder="Ask SYNO anything about your business…" maxlength="1200"></textarea>
-              <div class="studio-composer-actions">
-                <span class="studio-input-hint">Press Enter to send · Shift + Enter for a new line</span>
-                <div class="studio-action-group">
-                  <button type="button" id="studioMicBtn" class="studio-icon-btn" aria-label="Start voice recording" title="Use microphone">
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
-                      <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
-                      <line x1="12" x2="12" y1="19" y2="22" />
-                    </svg>
-                  </button>
-                  <button type="submit" class="studio-send-btn">
-                    <span>Run prompt</span>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                      <path d="M5 12h14M13 6l6 6-6 6" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </form>
-            <div class="studio-starter-row" aria-label="Starter prompts">
-              <span class="studio-starter-label">TRY A STARTER</span>
-              <button type="button" class="studio-starter-chip" data-studio-prompt="Help me create a concise business brief. Ask me what you need to know about my business, customers, products, and goals.">Create a business brief</button>
-              <button type="button" class="studio-starter-chip" data-studio-prompt="Summarize this business brief into key facts, audience, needs, and next questions: [paste brief]">Summarize a brief</button>
-              <button type="button" class="studio-starter-chip" data-studio-prompt="Draft clear, friendly copy for my business based on this context. Give me a version I can review and copy: [describe what you need]">Draft business copy</button>
-            </div>
-            <label class="switch-control glass-surface studio-handsfree-control" for="handsFreeToggle">
-              <input type="checkbox" id="handsFreeToggle" />
-              <span class="switch-track" aria-hidden="true">
-                <span class="switch-thumb"></span>
-              </span>
-              <span class="switch-label-group">
-                <span class="switch-title">Hands-Free Shop Mode</span>
-                <span class="switch-hint">Speak and pause to send · microphone access required</span>
-              </span>
-            </label>
-            <p class="studio-transcript" id="liveTranscriptText" role="status" aria-live="polite" hidden></p>
-            <p class="speech-support-note" id="speechSupportNote" role="status" aria-live="polite"></p>
-          </div>
-          <div class="studio-demo-lock" id="studioDemoLock" hidden>
-            <span>Guest Demo · Live prompts and voice tests are locked.</span>
-            <button type="button" class="studio-unlock-btn" data-studio-auth>Login / Sign Up to unlock</button>
-          </div>
-          <section class="automation-settings glass-surface" aria-labelledby="automationSettingsTitle">
-            <div class="automation-settings-header">
-              <div>
-                <span class="section-eyebrow">PERSONALIZE YOUR WORKFLOW</span>
-                <h3 id="automationSettingsTitle">External channels — Phase 2</h3>
-                <p>External messaging and call workflows are planned and are not active in this preview.</p>
-              </div>
-              <span id="alertPrefsStorageBadge" class="automation-storage-badge">LOCAL</span>
-            </div>
-            <p class="automation-phase-note">Phase 2 / Planned — Gmail and WhatsApp alerts are not active in this preview.</p>
-            <fieldset id="alertPrefsFields" class="automation-prefs-fields" disabled>
-              <legend class="visually-hidden">Alert channels and event preferences</legend>
-              <div class="automation-channel-grid">
-                <label class="automation-toggle" for="alertWhatsappToggle">
-                  <span class="automation-toggle-copy">
-                    <strong>WhatsApp Alerts</strong>
-                    <small>Send through /api/notify with a wa.me preview link.</small>
-                  </span>
-                  <input id="alertWhatsappToggle" type="checkbox" checked />
-                  <span class="automation-switch" aria-hidden="true"></span>
-                </label>
-                <label class="automation-toggle" for="alertEmailToggle">
-                  <span class="automation-toggle-copy">
-                    <strong>Gmail / Email Alerts</strong>
-                    <small>Deliver account and store updates to your inbox.</small>
-                  </span>
-                  <input id="alertEmailToggle" type="checkbox" />
-                  <span class="automation-switch" aria-hidden="true"></span>
-                </label>
-              </div>
-              <div class="automation-contact-grid">
-                <label class="automation-field" for="alertWhatsappPhone">
-                  <span>WhatsApp number</span>
-                  <input id="alertWhatsappPhone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+91 98765 43210" />
-                </label>
-                <label class="automation-field" for="alertEmailAddress">
-                  <span>Gmail / Email address</span>
-                  <input id="alertEmailAddress" type="email" inputmode="email" autocomplete="email" placeholder="name@example.com" />
-                </label>
-              </div>
-              <div class="automation-event-list" aria-label="Alert events">
-                <span class="automation-event-heading">TRIGGER EVENTS</span>
-                <label><input id="alertEventAccount" type="checkbox" checked /><span>On Login / Sign Up</span></label>
-                <label><input id="alertEventPurchase" type="checkbox" checked /><span>On Purchase</span></label>
-                <label><input id="alertEventAbandoned" type="checkbox" checked /><span>On Abandoned Cart</span></label>
-              </div>
-              <div class="automation-settings-actions">
-                <p id="alertPrefsStatus" class="automation-settings-status" role="status" aria-live="polite">
-                  Settings are saved on this device until Supabase sync is configured.
-                </p>
-                <button id="saveAlertPrefs" class="studio-send-btn" type="button">Save Alert Settings</button>
-              </div>
-            </fieldset>
-            <div id="automationAuthPrompt" class="automation-auth-prompt" hidden>
-              <span>Sign in to manage alerts for your account.</span>
-              <button type="button" class="studio-unlock-btn" data-studio-auth>Login / Sign Up</button>
-            </div>
-          </section>
         </div>
       </section>
 
@@ -925,7 +755,7 @@
             <details class="landing-faq-item">
               <summary>Does voice recording work in Brave and mobile browsers?</summary>
               <p>
-                Yes. SYNO AI Studio records audio via the standard browser <code>MediaRecorder</code> API instead of relying on Google's cloud speech service, so English, Hindi, and Hinglish voice clips work in Brave, Chrome, and modern mobile browsers once microphone permission is granted.
+                Yes. SYNO Voice Desk records audio via the standard browser <code>MediaRecorder</code> API instead of relying on Google's cloud speech service, so English, Hindi, and Hinglish voice clips work in Brave, Chrome, and modern mobile browsers once microphone permission is granted.
               </p>
             </details>
           </div>
@@ -993,7 +823,7 @@
 
           <!-- Try 10 Prompts Free + Verified Onboarding CTA -->
           <div class="pricing-footer-bar">
-            <a href="/studio" id="tryTenPromptsLink" class="text-action-link" data-route-link>
+            <a href="/syno" id="tryTenPromptsLink" class="text-action-link">
               Try 10 Prompts Free <span aria-hidden="true">→</span>
             </a>
             <button type="button" id="whatsappOnboardingBtn" class="whatsapp-cta-btn">
@@ -1143,7 +973,7 @@
           <span>Powered by SYNO AI · Business discovery and in-app drafting</span>
         </div>
         <div class="landing-footer-links" aria-label="Footer quick links">
-          <a href="/studio" data-route-link>SYNO AI Studio</a>
+          <a href="/syno">SYNO Voice Desk</a>
           <a href="/shop" data-route-link>Plan Store</a>
           <a href="/roadmap">Roadmap</a>
           <a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/plans-policy">Plans &amp; Billing</a>

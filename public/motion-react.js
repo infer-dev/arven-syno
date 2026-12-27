@@ -37783,9 +37783,8 @@ var ArvenMotion = (() => {
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
             motion.a,
             {
-              href: "/studio",
+              href: "/syno",
               className: "hero-route-cta is-primary",
-              "data-route-link": true,
               whileHover: { y: -4, scale: 1.035 },
               whileTap: { scale: 0.98 },
               transition: spring2,
@@ -38026,7 +38025,7 @@ var ArvenMotion = (() => {
             animate: { opacity: 1, y: 0 },
             transition: spring2,
             children: [
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(motion.a, { href: "/studio", "data-route-link": true, whileTap: { scale: 0.96 }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(motion.a, { href: "/syno", whileTap: { scale: 0.96 }, children: [
                 /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { "aria-hidden": "true", children: "\u2726" }),
                 /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("small", { children: "Chat" })
               ] }),

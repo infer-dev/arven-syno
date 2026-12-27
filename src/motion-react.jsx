@@ -23,9 +23,8 @@ function HeroCtaRow() {
   return (
     <div className="hero-cta-row">
       <motion.a
-        href="/studio"
+        href="/syno"
         className="hero-route-cta is-primary"
-        data-route-link
         whileHover={{ y: -4, scale: 1.035 }}
         whileTap={{ scale: 0.98 }}
         transition={spring}
@@ -259,7 +258,7 @@ function MobileNav({ cartCount, cartBump }) {
       animate={{ opacity: 1, y: 0 }}
       transition={spring}
     >
-      <motion.a href="/studio" data-route-link whileTap={{ scale: 0.96 }}>
+      <motion.a href="/syno" whileTap={{ scale: 0.96 }}>
         <span aria-hidden="true">✦</span><small>Chat</small>
       </motion.a>
       <motion.a href="/shop" data-route-link whileTap={{ scale: 0.96 }}>

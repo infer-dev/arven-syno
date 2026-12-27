@@ -1033,7 +1033,7 @@
     }
     isSpeaking = false;
     waveBars.classList.remove('is-speaking');
-    studioOrbWrap.classList.remove('is-speaking');
+    studioOrbWrap?.classList.remove('is-speaking');
   }
 
   function getSilentAudioUrl() {
@@ -1101,7 +1101,7 @@
     stopAudioPlayback();
 
     if (!voiceRepliesEnabled || !cleanText) {
-      studioActivityLabel.textContent = 'Reply playback off';
+      if (studioActivityLabel) studioActivityLabel.textContent = 'Reply playback off';
       return;
     }
 
@@ -1112,14 +1112,14 @@
       if (playbackErrorNotified) return;
       playbackErrorNotified = true;
       const detail = message || 'This browser could not play the audio.';
-      studioActivityLabel.textContent = 'Voice playback failed';
-      speechSupportNote.textContent = `Voice playback failed: ${detail}`;
+      if (studioActivityLabel) studioActivityLabel.textContent = 'Voice playback failed';
+      if (speechSupportNote) speechSupportNote.textContent = `Voice playback failed: ${detail}`;
       showAppToast(`Voice playback failed: ${detail}`, '', 'warning');
     };
 
     try {
       waveBars.classList.add('is-speaking');
-      studioActivityLabel.textContent = 'Preparing voice reply';
+      if (studioActivityLabel) studioActivityLabel.textContent = 'Preparing voice reply';
       const res = await fetch('/api/speak', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -1157,8 +1157,8 @@
       audio.onplay = () => {
         isSpeaking = true;
         waveBars.classList.add('is-speaking');
-        studioOrbWrap.classList.add('is-speaking');
-        studioActivityLabel.textContent = 'Speaking now';
+        studioOrbWrap?.classList.add('is-speaking');
+        if (studioActivityLabel) studioActivityLabel.textContent = 'Speaking now';
         if (!playbackCounted) {
           playbackCounted = true;
           recordAnalyticsVoiceReply(analyticsOwnerKey, selectedVoiceKey);
@@ -1168,8 +1168,8 @@
       const finish = () => {
         isSpeaking = false;
         waveBars.classList.remove('is-speaking');
-        studioOrbWrap.classList.remove('is-speaking');
-        studioActivityLabel.textContent = 'Ready to listen';
+        studioOrbWrap?.classList.remove('is-speaking');
+        if (studioActivityLabel) studioActivityLabel.textContent = 'Ready to listen';
         if (currentAudioUrl === objectUrl) {
           URL.revokeObjectURL(objectUrl);
           currentAudioUrl = null;
@@ -1187,7 +1187,7 @@
       if (err && err.name === 'AbortError') return;
       isSpeaking = false;
       waveBars.classList.remove('is-speaking');
-      studioOrbWrap.classList.remove('is-speaking');
+      studioOrbWrap?.classList.remove('is-speaking');
       reportPlaybackError(err && err.message);
     }
   }
@@ -1618,7 +1618,7 @@
       renderActivePlan(result, syncBillingCycle, pendingPlanOrders);
       return result;
     } catch (error) {
-      speechSupportNote.textContent =
+      if (speechSupportNote) speechSupportNote.textContent =
         `Plan sync note: ${error.message || 'Unable to load plan limit.'}`;
       if (!currentVerifiedPlan) renderActivePlan(null, false, pendingPlanOrders, true);
       return null;
@@ -2093,7 +2093,7 @@
 
     isSubmitting = true;
     stopAudioPlayback();
-    speechSupportNote.textContent = '';
+    if (speechSupportNote) speechSupportNote.textContent = '';
 
     if (cleanText) {
       demoChips.forEach((chip) => {
@@ -2170,8 +2170,8 @@
       decrementFreePrompt(body.promptUsage);
 
       if (audioBlob && body.transcript) {
-        liveTranscriptText.hidden = false;
-        liveTranscriptText.textContent = `“${body.transcript}”`;
+        if (liveTranscriptText) liveTranscriptText.hidden = false;
+        if (liveTranscriptText) liveTranscriptText.textContent = `“${body.transcript}”`;
       }
 
       chatHistory.push({ role: 'user', text: userTurnText });
@@ -2225,15 +2225,15 @@
 
   function updateMicVisuals() {
     const active = isRecordingSingle || isHandsFreeActive;
-    studioOrbWrap.classList.toggle('is-listening', active);
-    studioMicBtn.setAttribute('aria-pressed', String(active));
-    studioMicBtn.setAttribute('aria-label', active ? 'Stop voice recording' : 'Start voice recording');
+    studioOrbWrap?.classList.toggle('is-listening', active);
+    studioMicBtn?.setAttribute('aria-pressed', String(active));
+    studioMicBtn?.setAttribute('aria-label', active ? 'Stop voice recording' : 'Start voice recording');
     if (isHandsFreeActive) {
-      studioActivityLabel.textContent = vadRecordingActive ? 'Capturing voice' : 'Hands-Free listening';
+      if (studioActivityLabel) studioActivityLabel.textContent = vadRecordingActive ? 'Capturing voice' : 'Hands-Free listening';
     } else if (isRecordingSingle) {
-      studioActivityLabel.textContent = 'Listening to your voice';
+      if (studioActivityLabel) studioActivityLabel.textContent = 'Listening to your voice';
     } else if (!isSpeaking) {
-      studioActivityLabel.textContent = hasLiveAccess() ? 'Ready to listen' : 'Demo preview · locked';
+      if (studioActivityLabel) studioActivityLabel.textContent = hasLiveAccess() ? 'Ready to listen' : 'Demo preview · locked';
     }
   }
 
@@ -2261,7 +2261,7 @@
   async function startSingleRecording() {
     if (!requireLiveAccess('microphone recording and live voice tests')) return;
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
-      speechSupportNote.textContent =
+      if (speechSupportNote) speechSupportNote.textContent =
         'Microphone recording is not supported in this browser context. Type your prompt below.';
       return;
     }
@@ -2273,7 +2273,7 @@
 
     primeAudioPlaybackFromGesture();
     stopAudioPlayback();
-    speechSupportNote.textContent = '';
+    if (speechSupportNote) speechSupportNote.textContent = '';
 
     try {
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
@@ -2297,21 +2297,21 @@
         updateMicVisuals();
 
         if (!chunks.length || elapsedMs < 350) {
-          liveTranscriptText.hidden = true;
-          speechSupportNote.textContent = 'Recording was too short. Hold/speak a bit longer and tap again.';
+          if (liveTranscriptText) liveTranscriptText.hidden = true;
+          if (speechSupportNote) speechSupportNote.textContent = 'Recording was too short. Hold/speak a bit longer and tap again.';
           return;
         }
 
         const audioBlob = new Blob(chunks, { type: recMime });
-        liveTranscriptText.hidden = false;
-        liveTranscriptText.textContent = 'Sending voice clip to SYNO AI...';
+        if (liveTranscriptText) liveTranscriptText.hidden = false;
+        if (liveTranscriptText) liveTranscriptText.textContent = 'Sending voice clip to SYNO AI...';
         submitToChat({ audioBlob });
       };
 
       recordingStartedAt = Date.now();
       isRecordingSingle = true;
-      liveTranscriptText.hidden = false;
-      liveTranscriptText.textContent = 'Recording 0:00 · Tap microphone when done';
+      if (liveTranscriptText) liveTranscriptText.hidden = false;
+      if (liveTranscriptText) liveTranscriptText.textContent = 'Recording 0:00 · Tap microphone when done';
       updateMicVisuals();
 
       mediaRecorder.start(250);
@@ -2320,7 +2320,7 @@
         const secs = Math.floor((Date.now() - recordingStartedAt) / 1000);
         const mm = Math.floor(secs / 60);
         const ss = String(secs % 60).padStart(2, '0');
-        liveTranscriptText.textContent = `Recording ${mm}:${ss} · Tap microphone to send`;
+        if (liveTranscriptText) liveTranscriptText.textContent = `Recording ${mm}:${ss} · Tap microphone to send`;
         if (secs >= 30 && mediaRecorder && mediaRecorder.state === 'recording') {
           mediaRecorder.stop();
         }
@@ -2329,7 +2329,7 @@
       isRecordingSingle = false;
       releaseActiveStream();
       updateMicVisuals();
-      speechSupportNote.textContent =
+      if (speechSupportNote) speechSupportNote.textContent =
         err && err.name === 'NotAllowedError'
           ? 'Microphone permission denied. Allow mic access in Brave/browser settings to speak.'
           : `Microphone error: ${err && err.message ? err.message : 'Unable to start recording'}`;
@@ -2354,7 +2354,7 @@
     }
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || typeof MediaRecorder === 'undefined') {
       handsFreeToggle.checked = false;
-      speechSupportNote.textContent = 'Hands-Free audio mode requires microphone & MediaRecorder support.';
+      if (speechSupportNote) speechSupportNote.textContent = 'Hands-Free audio mode requires microphone & MediaRecorder support.';
       return;
     }
 
@@ -2370,9 +2370,9 @@
       activeStream = stream;
       isHandsFreeActive = true;
       vadRecordingActive = false;
-      liveTranscriptText.hidden = false;
-      liveTranscriptText.textContent = 'Hands-Free ready · Speak naturally';
-      speechSupportNote.textContent =
+      if (liveTranscriptText) liveTranscriptText.hidden = false;
+      if (liveTranscriptText) liveTranscriptText.textContent = 'Hands-Free ready · Speak naturally';
+      if (speechSupportNote) speechSupportNote.textContent =
         'Hands-Free Shop Mode active (Brave-compatible audio capture). Pause 1.2s after speaking to send.';
       updateMicVisuals();
 
@@ -2409,7 +2409,7 @@
           }
 
           const audioBlob = new Blob(chunks, { type: recMime });
-          liveTranscriptText.textContent = 'Processing voice clip...';
+          if (liveTranscriptText) liveTranscriptText.textContent = 'Processing voice clip...';
           submitToChat({ audioBlob });
         };
 
@@ -2460,7 +2460,7 @@
       handsFreeToggle.checked = false;
       releaseActiveStream();
       updateMicVisuals();
-      speechSupportNote.textContent =
+      if (speechSupportNote) speechSupportNote.textContent =
         err && err.name === 'NotAllowedError'
           ? 'Microphone permission denied. Allow mic access to enable Hands-Free Shop Mode.'
           : `Hands-Free error: ${err && err.message ? err.message : 'Unable to access mic'}`;
@@ -2478,16 +2478,14 @@
       }
     }
     releaseActiveStream();
-    liveTranscriptText.hidden = true;
-    speechSupportNote.textContent = '';
+    if (liveTranscriptText) liveTranscriptText.hidden = true;
+    if (speechSupportNote) speechSupportNote.textContent = '';
     updateMicVisuals();
   }
 
   // Event Wiring
   const ROUTE_PATHS = {
     home: '/',
-    synoai: '/synoai',
-    studio: '/studio',
     analytics: '/analytics',
     shop: '/shop',
     cart: '/cart',
@@ -2502,7 +2500,7 @@
 
   function renderRoute(pathname) {
     const route = getRouteForPath(pathname);
-    const viewRoute = ['cart', 'checkout'].includes(route) ? 'shop' : route === 'studio' ? 'synoai' : route;
+    const viewRoute = ['cart', 'checkout'].includes(route) ? 'shop' : route;
     const previousViewRoute = document.body.dataset.route;
     document.body.dataset.route = viewRoute;
     document.querySelectorAll('[data-page]').forEach((page) => {
@@ -2600,10 +2598,6 @@
     setRailExpanded(!event.matches);
   });
 
-  voiceSelect.addEventListener('change', (e) => {
-    saveVoiceKey(e.target.value);
-  });
-
   async function refreshVoiceAvailability() {
     if (!voiceSelect) return;
     try {
@@ -2635,40 +2629,6 @@
   }
   refreshVoiceAvailability();
 
-  studioPromptForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    const prompt = studioPromptInput.value.trim();
-    if (!prompt) {
-      studioPromptInput.focus();
-      return;
-    }
-    if (!hasLiveAccess()) {
-      requireLiveAccess('live SYNO AI studio prompts');
-      return;
-    }
-    submitToChat({ message: prompt });
-    studioPromptInput.value = '';
-  });
-
-  studioPromptInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter' && !event.shiftKey) {
-      event.preventDefault();
-      studioPromptForm.requestSubmit();
-    }
-  });
-
-  studioStarterChips.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      studioPromptInput.value = chip.dataset.studioPrompt || '';
-      if (hasLiveAccess()) {
-        studioPromptForm.requestSubmit();
-      } else {
-        studioPromptInput.focus();
-        requireLiveAccess('live SYNO AI studio prompts');
-      }
-    });
-  });
-
   heroPreviewChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       const prompt = chip.dataset.heroPreview || '';
@@ -2677,35 +2637,12 @@
     });
   });
 
-  heroPreviewForm.addEventListener('submit', (event) => {
-    event.preventDefault();
-    runHeroPreview(heroPreviewInput.value);
-  });
-
-  studioMicBtn.addEventListener('click', () => {
-    if (isHandsFreeActive) {
-      handsFreeToggle.checked = false;
-      stopHandsFreeMode();
-      return;
-    }
-    if (isRecordingSingle) {
-      stopSingleRecording();
-    } else {
-      startSingleRecording();
-    }
-  });
-
-  handsFreeToggle.addEventListener('change', (e) => {
-    if (e.target.checked) {
-      if (!requireLiveAccess('Hands-Free live voice testing')) {
-        handsFreeToggle.checked = false;
-        return;
-      }
-      startHandsFreeMode();
-    } else {
-      stopHandsFreeMode();
-    }
-  });
+  if (heroPreviewForm) {
+    heroPreviewForm.addEventListener('submit', (event) => {
+      event.preventDefault();
+      runHeroPreview(heroPreviewInput.value);
+    });
+  }
 
   demoChips.forEach((chip) => {
     chip.addEventListener('click', () => {
@@ -2830,16 +2767,12 @@
 
   function renderAuthHeader() {
     updateAutomationAccess();
-    if (synoPreviewCta) {
-      synoPreviewCta.textContent = currentSession?.mode === 'user'
-        ? 'Open SYNO Studio'
-        : 'Sign in to launch SYNO';
-    }
-    studioDemoLock.hidden = hasLiveAccess();
+    if (synoPreviewCta) synoPreviewCta.textContent = 'Open SYNO';
+    if (studioDemoLock) studioDemoLock.hidden = hasLiveAccess();
     if (!hasLiveAccess() && !isRecordingSingle && !isHandsFreeActive && !isSpeaking) {
-      studioActivityLabel.textContent = 'Demo preview · locked';
+      if (studioActivityLabel) studioActivityLabel.textContent = 'Demo preview · locked';
     } else if (hasLiveAccess() && !isRecordingSingle && !isHandsFreeActive && !isSpeaking) {
-      studioActivityLabel.textContent = 'Ready to listen';
+      if (studioActivityLabel) studioActivityLabel.textContent = 'Ready to listen';
     }
     if (!currentSession) {
       authStatusDot.classList.remove('active');
@@ -3579,14 +3512,6 @@
       applyThemePreferences(readPreference('arven_theme', 'dark'), readPreference('arven_contrast', 'standard'), false);
     }
   });
-  if (synoPreviewCta) {
-    synoPreviewCta.addEventListener('click', (event) => {
-      if (currentSession?.mode === 'user') return;
-      event.preventDefault();
-      openAuthModal('login', 'Sign in to launch the full SYNO Voice Desk.');
-    });
-  }
-
   authTriggerBtn.addEventListener('click', (e) => {
     e.stopPropagation();
     if (!currentSession) {
