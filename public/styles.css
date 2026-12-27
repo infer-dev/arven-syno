@@ -4446,7 +4446,7 @@ body.rail-expanded .rail-link:nth-of-type(5) {
 }
 
 .input-invalid {
-  border-color: #d4d4d8 !important;
+  border-color: var(--border-strong) !important;
 }
 
 .checkout-step-view {
@@ -4746,6 +4746,10 @@ body.rail-expanded .rail-link:nth-of-type(5) {
     animation-delay: 0ms;
   }
 }
+
+
+
+
 
 /* Hard-disable the legacy rail shell at every route, including script failures. */
 #leftRail,
@@ -9246,4 +9250,214 @@ body[data-route="home"] .landing-popular-pill {
     display: block;
     margin: 5px 0 0;
   }
+}
+
+/* Semantic contrast tokens shared by every route and component. */
+:root {
+  --color-text-primary: #f8fafc;
+  --color-text-secondary: #cbd5e1;
+  --color-text-muted: #a8b4c5;
+  --surface-page: #0c0e12;
+  --surface-card: #15181e;
+  --surface-elevated: #1c2027;
+  --surface-input: #0b1220;
+  --border-default: #64748b;
+  --border-strong: #94a3b8;
+  --placeholder-color: #a8b4c5;
+  --pill-surface: #1e293b;
+  --pill-text: #f8fafc;
+  --toast-surface: #0f172a;
+  --toast-text: #f8fafc;
+  --toast-border: #64748b;
+  --billing-selected-surface: #f8fafc;
+  --billing-selected-text: #0f172a;
+  --text-primary: var(--color-text-primary);
+  --text-secondary: var(--color-text-secondary);
+  --text-muted: var(--color-text-muted);
+  --bg-obsidian: var(--surface-page);
+  --bg-card: var(--surface-card);
+  --bg-elevated: var(--surface-elevated);
+  --border-zinc: var(--border-default);
+  --border-zinc-strong: var(--border-strong);
+}
+
+html[data-arven-theme="light"] {
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #334155;
+  --color-text-muted: #475569;
+  --surface-page: #f1f5f9;
+  --surface-card: #ffffff;
+  --surface-elevated: #e2e8f0;
+  --surface-input: #f8fafc;
+  --border-default: #64748b;
+  --border-strong: #334155;
+  --placeholder-color: #475569;
+  --pill-surface: #e2e8f0;
+  --pill-text: #0f172a;
+  --toast-surface: #ffffff;
+  --toast-text: #0f172a;
+  --toast-border: #475569;
+  --billing-selected-surface: #0f172a;
+  --billing-selected-text: #ffffff;
+}
+
+html[data-arven-theme="obsidian"] {
+  --surface-page: #030712;
+  --surface-card: #0b1220;
+  --surface-elevated: #111827;
+  --surface-input: #030712;
+}
+
+html[data-arven-contrast="high"] {
+  --color-text-secondary: #f8fafc;
+  --color-text-muted: #e2e8f0;
+  --border-default: #cbd5e1;
+  --border-strong: #f8fafc;
+  --placeholder-color: #e2e8f0;
+}
+
+html[data-arven-theme="light"][data-arven-contrast="high"] {
+  --color-text-primary: #020617;
+  --color-text-secondary: #020617;
+  --color-text-muted: #1e293b;
+  --border-default: #334155;
+  --border-strong: #020617;
+  --placeholder-color: #334155;
+  --billing-selected-surface: #020617;
+  --billing-selected-text: #ffffff;
+}
+
+html[data-arven-theme] body[data-route] {
+  --landing-ink: var(--color-text-primary);
+  --landing-muted: var(--color-text-secondary);
+  --landing-subtle: var(--color-text-muted);
+  --landing-line: var(--border-default);
+  --landing-line-strong: var(--border-strong);
+  color: var(--color-text-primary);
+  background-color: var(--surface-page);
+}
+
+html[data-arven-theme] body[data-route] :is(.glass-surface, .glass-card, .modal-card, .summary-card, .pricing-card, .active-plan-card, .analytics-panel, .analytics-kpi, .account-popover, .dropdown-menu, .landing-nav-pill, .landing-plan-card, .landing-trust-card, .landing-step-card, .landing-cap-card) {
+  color: var(--color-text-primary);
+  background: var(--surface-card);
+  border-color: var(--border-default);
+}
+
+html[data-arven-theme] body[data-route] :is(.glass-surface, .glass-card, .modal-card, .summary-card, .pricing-card, .active-plan-card, .analytics-panel, .analytics-kpi, .account-popover, .landing-plan-card, .landing-trust-card, .landing-step-card, .landing-cap-card) :is(h1, h2, h3, h4, strong, label, legend, .analytics-kpi-value, .price-amount, .tier-name) {
+  color: var(--color-text-primary);
+}
+
+html[data-arven-theme] body[data-route] :is(.glass-surface, .glass-card, .modal-card, .summary-card, .pricing-card, .active-plan-card, .analytics-panel, .analytics-kpi, .account-popover, .landing-plan-card, .landing-trust-card, .landing-step-card, .landing-cap-card) :is(p, small, li, th, td, .meta-tag, .tier-desc, .tier-kicker, .price-period, .analytics-kpi-label, .analytics-kpi-foot, .analytics-activity-count, .account-sub, .modal-subtitle, .currency-note, .summary-row > span) {
+  color: var(--color-text-secondary);
+}
+
+html[data-arven-theme] body[data-route] :is(input, select, textarea, .mini-select, #analyticsSearch) {
+  color: var(--color-text-primary);
+  background-color: var(--surface-input);
+  border-color: var(--border-default);
+  color-scheme: inherit;
+}
+
+html[data-arven-theme] body[data-route] :is(input, textarea)::placeholder {
+  color: var(--placeholder-color);
+  opacity: 1;
+}
+
+html[data-arven-theme] body[data-route] :is(.event-badge, .active-plan-badge, .popular-badge, .waitlist-badge, .analytics-mode-badge, .status-chip, .analytics-status, .analytics-status-pill) {
+  border-color: var(--border-strong);
+  color: var(--pill-text);
+  background-color: var(--pill-surface);
+}
+
+html[data-arven-theme] body[data-route] .app-toast {
+  border-color: var(--toast-border);
+  color: var(--toast-text);
+  background-color: var(--toast-surface);
+}
+
+html[data-arven-theme] body[data-route] .app-toast :is(.toast-message, .toast-title, .toast-dismiss) {
+  color: var(--toast-text);
+}
+
+html[data-arven-theme] body[data-route] .app-toast .toast-dismiss:hover {
+  color: var(--toast-text);
+  background-color: var(--surface-elevated);
+}
+
+html[data-arven-theme] body[data-route="shop"] .billing-toggle {
+  color: var(--color-text-secondary);
+  background: var(--surface-card);
+  border-color: var(--border-default);
+}
+
+html[data-arven-theme] body[data-route="shop"] .billing-tab {
+  color: var(--color-text-secondary);
+}
+
+html[data-arven-theme] body[data-route="shop"] .billing-active-indicator {
+  background: var(--billing-selected-surface);
+}
+
+html[data-arven-theme] body[data-route="shop"] .billing-tab.is-active {
+  color: var(--billing-selected-text);
+}
+
+html[data-arven-theme] body[data-route] :is(.pricing-table th, .pricing-table td, .analytics-table th, .analytics-table td) {
+  color: var(--color-text-secondary);
+  border-color: var(--border-default);
+}
+
+html[data-arven-theme] body[data-route] :is(.analytics-table th, .pricing-table th) {
+  color: var(--color-text-primary);
+  background-color: var(--surface-elevated);
+}
+
+html[data-arven-theme] body[data-route] .active-plan-badge.is-pending,
+html[data-arven-theme] body[data-route] .launch-discount-badge,
+html[data-arven-theme] body[data-route] .analytics-mode-badge.is-demo {
+  border-color: #713f12;
+  color: #422006;
+  background-color: #fde68a;
+}
+
+html[data-arven-theme] body[data-route] .active-plan-pending-notice {
+  border-color: #a16207;
+  color: #422006;
+  background-color: #fef3c7;
+}
+
+html[data-arven-theme] body[data-route] .launch-offer-banner {
+  border-color: #713f12;
+  color: #111827;
+  background: #ffd84d;
+}
+
+html[data-arven-theme] body[data-route] .analytics-status.is-success {
+  border-color: #166534;
+  color: #14532d;
+  background-color: #dcfce7;
+}
+
+html[data-arven-theme] body[data-route] .analytics-status.is-failed {
+  border-color: #991b1b;
+  color: #7f1d1d;
+  background-color: #fee2e2;
+}
+
+html[data-arven-theme] body[data-route] .landing-nav-pill {
+  color: var(--color-text-primary);
+  background-color: var(--surface-elevated);
+  border-color: var(--border-default);
+}
+
+html[data-arven-theme] body[data-route] .landing-nav-pill.is-solid {
+  color: var(--surface-page);
+  background-color: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+}
+
+html[data-arven-theme] body[data-route] .icon-btn {
+  color: var(--color-text-primary);
+  background-color: var(--surface-elevated);
+  border-color: var(--border-default);
 }

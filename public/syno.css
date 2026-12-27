@@ -169,3 +169,133 @@ html[data-arven-theme="light"][data-arven-contrast="high"] .syno-2070-body :is(.
 html[data-arven-theme="light"] .syno-guest-demo { border-color: #64748b; }
 html[data-arven-theme="light"] .syno-guest-replies .syno-message-assistant { background: #e2e8f0; }
 html[data-arven-theme="light"] .syno-guest-replies .syno-message-user { background: #ccfbf1; }
+
+/* The dedicated voice desk follows the same semantic palette as the main app. */
+.syno-2070-body {
+  --syno-text-primary: #f8fafc;
+  --syno-text-secondary: #cbd5e1;
+  --syno-text-muted: #a8b4c5;
+  --syno-surface-page: #05070c;
+  --syno-surface-card: #0c121d;
+  --syno-surface-raised: #111827;
+  --syno-surface-input: #020617;
+  --syno-border: #64748b;
+  --syno-placeholder: #a8b4c5;
+  --syno-toast: #450a0a;
+  --syno-toast-text: #fff1f2;
+  --syno-live-text: #99f6e4;
+  color: var(--syno-text-primary);
+  background-color: var(--syno-surface-page);
+}
+
+html[data-arven-theme="light"] .syno-2070-body {
+  --syno-text-primary: #0f172a;
+  --syno-text-secondary: #334155;
+  --syno-text-muted: #475569;
+  --syno-surface-page: #f1f5f9;
+  --syno-surface-card: #ffffff;
+  --syno-surface-raised: #e2e8f0;
+  --syno-surface-input: #f8fafc;
+  --syno-border: #64748b;
+  --syno-placeholder: #475569;
+  --syno-toast: #450a0a;
+  --syno-toast-text: #fff1f2;
+  --syno-live-text: #065f46;
+}
+
+html[data-arven-theme="obsidian"] .syno-2070-body {
+  --syno-surface-page: #030712;
+  --syno-surface-card: #0b1220;
+  --syno-surface-raised: #111827;
+  --syno-surface-input: #030712;
+}
+
+html[data-arven-contrast="high"] .syno-2070-body {
+  --syno-text-secondary: #f8fafc;
+  --syno-text-muted: #e2e8f0;
+  --syno-border: #cbd5e1;
+  --syno-placeholder: #e2e8f0;
+}
+
+html[data-arven-theme="light"][data-arven-contrast="high"] .syno-2070-body {
+  --syno-text-primary: #020617;
+  --syno-text-secondary: #020617;
+  --syno-text-muted: #1e293b;
+  --syno-border: #334155;
+  --syno-placeholder: #334155;
+  --syno-live-text: #020617;
+}
+
+.syno-2070-body :is(.syno-2070-nav, .syno-hero-panel, .syno-chat-panel, .syno-voice-panel, .syno-gate, .syno-theme-dialog) {
+  color: var(--syno-text-primary);
+  border-color: var(--syno-border);
+  background-color: var(--syno-surface-card);
+}
+
+.syno-2070-body :is(.syno-hero-copy h1, .syno-panel-heading h2, .syno-gate h2, .syno-theme-dialog h2, .syno-message, .syno-composer textarea, .syno-nav-button, .syno-dialog-close) {
+  color: var(--syno-text-primary);
+}
+
+.syno-2070-body :is(.syno-hero-copy p, .syno-gate p, .syno-message p, .syno-voice-caption, .syno-disclaimer, .syno-nav-status, .syno-hero-meta, .syno-orbit-label, .syno-composer-footer, .syno-voice-select-label, .syno-theme-form > label) {
+  color: var(--syno-text-secondary);
+}
+
+.syno-2070-body :is(.syno-chat-panel, .syno-voice-panel, .syno-gate, .syno-theme-dialog) {
+  background-color: var(--syno-surface-card);
+}
+
+.syno-2070-body :is(.syno-message-assistant, .syno-message-user, .syno-composer, .syno-nav-button, .syno-dialog-close, .syno-theme-form select) {
+  color: var(--syno-text-primary);
+  border-color: var(--syno-border);
+  background-color: var(--syno-surface-raised);
+}
+
+.syno-2070-body :is(.syno-composer textarea, .syno-theme-form select) {
+  color: var(--syno-text-primary);
+  background-color: var(--syno-surface-input);
+}
+
+.syno-2070-body :is(.syno-composer textarea, .syno-theme-form select)::placeholder {
+  color: var(--syno-placeholder);
+  opacity: 1;
+}
+
+html[data-arven-contrast="high"] .syno-2070-body :is(.syno-composer textarea, .syno-theme-form select)::placeholder {
+  color: var(--syno-placeholder);
+}
+
+.syno-2070-body .syno-message span {
+  color: #a78bfa;
+}
+
+.syno-2070-body .syno-live-pill {
+  color: var(--syno-live-text);
+  border-color: #047857;
+  background-color: var(--syno-surface-raised);
+}
+
+.syno-2070-body .syno-error-toast {
+  color: var(--syno-toast-text);
+  background-color: var(--syno-toast);
+}
+
+html[data-arven-theme="light"] .syno-2070-body .syno-message-assistant {
+  color: #0f172a;
+  border-color: #64748b;
+  background-color: #e2e8f0;
+}
+
+html[data-arven-theme="light"] .syno-2070-body .syno-message-user {
+  color: #042f2e;
+  border-color: #0f766e;
+  background-color: #ccfbf1;
+}
+
+html[data-arven-contrast="high"] .syno-2070-body :is(.syno-live-pill, .syno-message span) {
+  color: var(--syno-text-primary);
+}
+
+.syno-2070-body :is(button, a, textarea, select):focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
