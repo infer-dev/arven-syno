@@ -204,7 +204,49 @@
     dictionary['hardware.title'] = 'SYNO Hardware';
   });
 
-  const LANGUAGE_STORAGE_KEY = 'arven_lang';
+  UI_TRANSLATIONS.hinglish = {
+    ...UI_TRANSLATIONS.en,
+    'landing.pricing.lead': '10 free prompts se start karein. Plan choose karke cart mein add karein aur payment se pehle review karein.',
+    'nav.home': 'Home', 'nav.analytics': 'Analytics', 'nav.shop': 'Shop', 'nav.cart': 'Cart', 'nav.signIn': 'Sign in',
+    'prefs.language': 'Language', 'prefs.currency': 'Display currency',
+    'hero.title': 'Aapka business, ab clearly samjha gaya.',
+    'analytics.title': 'Business Brief aur Activity',
+    'landing.steps': 'Business context se useful brief tak.',
+    'landing.capabilities': 'Business thinking ke liye focused workspace.',
+    'landing.pricing': 'Simple plans. Clear limits.',
+    'landing.trust': 'Kya live hai aur kya nahi, clearly jaanein.',
+    'landing.faq': 'Aapke sawaal, seedhe jawaab.',
+    'pricing.eyebrow': 'CLEAR BHARAT PRICING',
+    'pricing.title': 'Har shop counter ke liye simple plans.',
+    'pricing.subtitle': '10 free voice prompts se start karein. Verified onboarding aur checkout ke liye plan select karein.',
+    'pricing.compare': 'Plans aur hardware compare karein', 'pricing.popular': 'Sabse popular',
+    'billing.monthly': 'Monthly', 'billing.yearly': 'Yearly', 'billing.lifetime': 'Lifetime Founder Deal', 'billing.save25': '25% bachat',
+    'plan.starter.kicker': 'STARTER PLAN', 'plan.starter.description': 'Solo shop owners aur freelancers ke liye jo voice prompts se shuru kar rahe hain.', 'plan.starter.button': 'Starter chunein',
+    'plan.pro.kicker': 'MOST POPULAR', 'plan.pro.description': 'Growing shops ke liye jinhe voice, analytics aur control chahiye.', 'plan.pro.button': 'Pro chunein',
+    'plan.vip.kicker': 'TOP TIER', 'plan.vip.description': 'Multi-counter teams aur high-volume businesses ke liye.', 'plan.vip.button': 'Business VIP chunein',
+    'plan.starter.feature.1': '100 prompts included', 'plan.starter.feature.2': 'English, Hindi aur Hinglish voice/text', 'plan.starter.feature.3': '4 ElevenLabs studio voices',
+    'plan.pro.feature.1': '500 prompts included', 'plan.pro.feature.2': 'Voice alerts aur preference controls', 'plan.pro.feature.3': 'Guided onboarding (WhatsApp automation: Phase 2)',
+    'plan.vip.feature.1': 'Unlimited prompts', 'plan.vip.feature.2': 'Priority support (WhatsApp, Gmail, SMS aur calling: Phase 2)', 'plan.vip.feature.3': '1-on-1 onboarding setup support',
+    'landing.plan.starter.description': 'Solo shop owners aur freelancers ke liye jo voice prompts se shuru kar rahe hain.',
+    'landing.plan.pro.description': 'Growing shops ke liye jinhe voice, analytics aur control chahiye.',
+    'landing.plan.vip.description': 'Multi-counter teams aur high-volume businesses ke liye.',
+    'landing.plan.starter.feature.1': '100 prompts included', 'landing.plan.starter.feature.2': 'English, Hindi aur Hinglish voice/text', 'landing.plan.starter.feature.3': '4 ElevenLabs studio voices',
+    'landing.plan.pro.feature.1': '500 prompts included', 'landing.plan.pro.feature.2': 'Voice alerts aur preference controls', 'landing.plan.pro.feature.3': 'Guided onboarding (WhatsApp automation: Phase 2)',
+    'landing.plan.vip.feature.1': 'Unlimited prompts', 'landing.plan.vip.feature.2': 'Priority support (WhatsApp, Gmail, SMS aur calling: Phase 2)', 'landing.plan.vip.feature.3': '1-on-1 onboarding setup support',
+    'auth.title': 'Aapke voice desk mein welcome', 'auth.intro': 'Live access ke liye sign in karein ya account banayein. Demo preview bhi explore kar sakte hain.',
+    'auth.login': 'Login', 'auth.signUp': 'Sign Up', 'auth.emailOrPhone': 'Email ya 10-digit mobile', 'auth.password': 'Password',
+    'auth.signInAction': 'ARVEN mein sign in karein', 'auth.owner': 'Owner ka naam', 'auth.shopName': 'Shop / business ka naam',
+    'auth.mobile': '10-digit Indian mobile', 'auth.createAccount': 'Shop account banayein', 'auth.guest': 'Guest demo ke roop mein continue karein',
+    'checkout.header': 'Checkout', 'checkout.stepShop': '1. Shop details', 'checkout.stepSummary': '2. Order summary',
+    'checkout.stepSetup': '3. WhatsApp setup', 'checkout.planBilling': 'Plan aur billing', 'checkout.included': 'Is tier mein included',
+    'checkout.orderTier': 'Order tier', 'checkout.ownerShop': 'Owner aur shop', 'checkout.verifiedWhatsapp': 'Verified WhatsApp',
+    'checkout.categoryLocation': 'Category aur location', 'checkout.voiceLanguage': 'SYNO voice aur language',
+    'checkout.promptLimit': 'Prompt limit', 'checkout.total': 'Checkout total', 'checkout.paymentInstructions': 'PAYMENT INSTRUCTIONS',
+    'launch.offer': 'Launch Offer: Pehle 50 users ko Shop Pro Yearly FREE · Pehle 150 customers ko Monthly aur Yearly plans par 50% OFF (Lifetime excluded).',
+    'launch.discount': '50% Launch Off (First 150)',
+  };
+
+  const LANGUAGE_STORAGE_KEY = window.ArvenLocale?.key || 'arven_lang';
   const CURRENCY_STORAGE_KEY = 'arven_currency';
   const RATE_STORAGE_KEY = 'arven_currency_rates';
   const CURRENCIES = ['INR', 'USD', 'JPY', 'EUR', 'GBP'];
@@ -212,7 +254,7 @@
   function readPreference(key, fallback) {
     try { return localStorage.getItem(key) || fallback; } catch { return fallback; }
   }
-  let uiLanguage = readPreference(LANGUAGE_STORAGE_KEY, 'en');
+  let uiLanguage = window.ArvenLocale?.get() || readPreference(LANGUAGE_STORAGE_KEY, 'en');
   if (!UI_TRANSLATIONS[uiLanguage]) uiLanguage = 'en';
   let displayCurrency = readPreference(CURRENCY_STORAGE_KEY, 'INR');
   if (!CURRENCIES.includes(displayCurrency)) displayCurrency = 'INR';
@@ -222,7 +264,7 @@
 
   function translatePage() {
     const dictionary = UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en;
-    document.documentElement.lang = uiLanguage;
+    document.documentElement.lang = uiLanguage === 'hinglish' ? 'hi-Latn' : uiLanguage;
     document.querySelectorAll('[data-i18n]').forEach((element) => {
       const key = element.dataset.i18n;
       const value = dictionary[key] || UI_TRANSLATIONS.en[key];
@@ -251,7 +293,7 @@
     }
     if (exchangeRateMode === 'cached' && Number(exchangeRates[displayCurrency]) > 0) {
       const formattedDate = exchangeRateDate
-        ? new Date(exchangeRateDate).toLocaleDateString(uiLanguage)
+        ? new Date(exchangeRateDate).toLocaleDateString(uiLanguage === 'hinglish' ? 'hi-IN' : uiLanguage)
         : '';
       return dictionary['currency.cached'].replace('{date}', formattedDate);
     }
@@ -263,7 +305,7 @@
     if (!Number.isFinite(rate) || rate <= 0 || displayCurrency === 'INR') return '';
     const fractionDigits = 0;
     try {
-      return new Intl.NumberFormat(uiLanguage, {
+      return new Intl.NumberFormat(uiLanguage === 'hinglish' ? 'hi-IN' : uiLanguage, {
         style: 'currency',
         currency: displayCurrency,
         minimumFractionDigits: fractionDigits,
@@ -360,12 +402,13 @@
         ? ` ${dictionary['billing.lifetime']}`
         : '';
       summaryPlanLabel.textContent = `${translatedPlanName} (${formatPlanPrice(price, selectedPlan.billingCycle)}${cycleLabel})`;
-      summaryPromptLimit.textContent = selectedPlan.promptLimitLabel;
+      summaryPromptLimit.textContent = getLocalizedPromptLimit(selectedPlan, dictionary);
       const featureList = document.getElementById('summaryPlanFeatures');
       if (featureList) {
-        featureList.replaceChildren(...selectedPlan.features.map((feature) => {
+        featureList.replaceChildren(...selectedPlan.features.map((feature, index) => {
           const item = document.createElement('li');
-          item.textContent = feature;
+          const featureKey = `landing.plan.${planKey}.feature.${index + 1}`;
+          item.textContent = dictionary[featureKey] || feature;
           return item;
         }));
       }
@@ -435,14 +478,11 @@
     }
   }
 
-  document.querySelectorAll('[data-language-select]').forEach((select) => {
-    select.addEventListener('change', () => {
-      uiLanguage = UI_TRANSLATIONS[select.value] ? select.value : 'en';
-      try { localStorage.setItem(LANGUAGE_STORAGE_KEY, uiLanguage); } catch { /* Language stays active for this page. */ }
-      window.dispatchEvent(new CustomEvent('arven:language-change', { detail: { language: uiLanguage } }));
-      translatePage();
-      updateCurrencyPresentation();
-    });
+  window.addEventListener('arven:language-change', (event) => {
+    const nextLanguage = window.ArvenLocale?.normalize(event.detail?.language || '') || event.detail?.language || 'en';
+    uiLanguage = UI_TRANSLATIONS[nextLanguage] ? nextLanguage : 'en';
+    translatePage();
+    updateCurrencyPresentation();
   });
   document.querySelectorAll('[data-currency-select]').forEach((select) => {
     select.addEventListener('change', () => {
@@ -452,9 +492,8 @@
     });
   });
   translatePage();
-  const pricingTranslationRoot = document.getElementById('motionPricingGridRoot');
-  if (pricingTranslationRoot && typeof MutationObserver === 'function') {
-    new MutationObserver(() => translatePage()).observe(pricingTranslationRoot, {
+  if (document.body && typeof MutationObserver === 'function') {
+    new MutationObserver(() => translatePage()).observe(document.body, {
       childList: true,
       subtree: true,
     });
@@ -526,6 +565,19 @@
         ? promptLimit < 0 ? 'Unlimited prompts' : `${promptLimit.toLocaleString('en-IN')} prompts total (Lifetime)`
         : `${formatPromptLimit(promptLimit)} ${billingCycle === 'yearly' ? 'per year' : 'per month'}`,
     };
+  }
+
+  function getLocalizedPromptLimit(plan, dictionary = UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en) {
+    if (plan.promptLimit < 0) return uiLanguage === 'hi' ? 'असीमित प्रॉम्प्ट' : 'Unlimited prompts';
+    const count = plan.promptLimit.toLocaleString(uiLanguage === 'hinglish' ? 'hi-IN' : uiLanguage === 'hi' ? 'hi-IN' : 'en-IN');
+    if (plan.billingCycle === 'lifetime') {
+      const totalLabel = uiLanguage === 'hi' ? '{count} प्रॉम्प्ट कुल (लाइफटाइम)' : '{count} prompts total (Lifetime)';
+      return totalLabel.replace('{count}', count);
+    }
+    const period = plan.billingCycle === 'yearly'
+      ? (uiLanguage === 'hi' ? 'प्रति वर्ष' : 'per year')
+      : (uiLanguage === 'hi' ? 'प्रति माह' : 'per month');
+    return `${count} ${uiLanguage === 'hi' ? 'प्रॉम्प्ट' : 'prompts'} ${period}`;
   }
 
   async function initializeSupabaseAuth(signal) {
@@ -2150,6 +2202,7 @@
             : 'webm';
         formData.append('audio', audioBlob, `syno-voice.${ext}`);
         formData.append('history', JSON.stringify(chatHistory.slice(-12)));
+        formData.append('language', uiLanguage);
         const userId = getCurrentUserId();
         if (userId) formData.append('user_id', userId);
         if (cleanText) formData.append('message', cleanText);
@@ -2165,6 +2218,7 @@
             message: cleanText,
             history: chatHistory.slice(-12),
             user_id: getCurrentUserId(),
+            language: uiLanguage,
           }),
         };
       }
@@ -2172,7 +2226,7 @@
       analyticsEntryId = recordAnalyticsQuery(
         analyticsOwnerKey,
         cleanText || '[Voice query]',
-        'EN',
+        uiLanguage.toUpperCase(),
         selectedVoiceKey,
         audioBlob ? 'voice' : 'text'
       );

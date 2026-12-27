@@ -20,9 +20,10 @@
 <body class="syno-2070-body">
   <header class="syno-2070-nav">
     <a class="syno-2070-brand" href="/" aria-label="A.R.V.E.N. home"><span class="syno-brand-core">A</span><span>A.R.V.E.N. <small>SYNO SYSTEMS</small></span></a>
-    <div class="syno-nav-status"><i></i> SYNO CORE · ONLINE</div>
+    <div class="syno-nav-status"><i></i> <span data-syno-i18n="nav.status">SYNO CORE ? ONLINE</span></div>
     <div class="syno-nav-actions">
-      <button id="synoThemeOpen" type="button" class="syno-nav-button">Theme</button>
+      <label class="syno-language-control"><span class="visually-hidden">Language</span><select id="synoLanguageSelect" data-language-select class="syno-nav-button" aria-label="Language"><option value="en">EN</option><option value="hi">HI</option><option value="hinglish">Hinglish</option><option value="es">ES</option><option value="fr">FR</option><option value="ja">JA</option></select></label>
+      <button id="synoThemeOpen" type="button" class="syno-nav-button" data-syno-i18n="theme">Theme</button>
       <a class="syno-nav-button syno-nav-home" href="/">A.R.V.E.N.</a>
     </div>
   </header>
@@ -30,10 +31,10 @@
   <main class="syno-2070-shell">
     <section class="syno-hero-panel" aria-labelledby="synoDeskTitle">
       <div class="syno-hero-copy">
-        <span class="syno-overline">VOICE INTELLIGENCE · FIELD DESK 2070</span>
-        <h1 id="synoDeskTitle">Think out loud.<br><em>Move with clarity.</em></h1>
-        <p>SYNO listens, reasons through your business context, and turns the conversation into clear next steps.</p>
-        <div class="syno-hero-meta"><span>PRIVATE SESSION</span><span>EN · HI · HINGLISH</span><span id="synoVoiceMeta">SYNO PRO</span></div>
+        <span class="syno-overline" data-syno-i18n="hero.overline">VOICE INTELLIGENCE · FIELD DESK 2070</span>
+        <h1 id="synoDeskTitle"><span data-syno-i18n="hero.line1">Think out loud.</span><br><em data-syno-i18n="hero.line2">Move with clarity.</em></h1>
+        <p data-syno-i18n="hero.copy">SYNO listens, reasons through your business context, and turns the conversation into clear next steps.</p>
+        <div class="syno-hero-meta"><span data-syno-i18n="hero.session">PRIVATE SESSION</span><span data-syno-i18n="hero.languages">EN ? HI ? HINGLISH</span><span id="synoVoiceMeta">SYNO PRO</span></div>
       </div>
       <div class="syno-visualizer" id="synoVisualizer" aria-label="SYNO voice visualizer">
         <div class="syno-visualizer-halo"></div><div class="syno-visualizer-ring syno-ring-one"></div><div class="syno-visualizer-ring syno-ring-two"></div><div class="syno-visualizer-ring syno-ring-three"></div>
@@ -43,17 +44,17 @@
     </section>
 
     <section id="synoGate" class="syno-gate" hidden>
-      <span class="syno-overline">SECURE VOICE WORKSPACE</span>
-      <h2>Sign in to launch SYNO</h2>
-      <p>Your full voice desk unlocks after login. Try up to three quick demo questions first.</p>
-      <a href="/index.html?auth=login" class="syno-primary-button">Sign in to continue</a>
-      <a href="/index.html?auth=signup" class="syno-secondary-button">Create an account</a>
+      <span class="syno-overline" data-syno-i18n="gate.eyebrow">SECURE VOICE WORKSPACE</span>
+      <h2 data-syno-i18n="gate.title">Sign in to launch SYNO</h2>
+      <p data-syno-i18n="gate.copy">Your full voice desk unlocks after login. Try up to three quick demo questions first.</p>
+      <a href="/index.html?auth=login" class="syno-primary-button" data-syno-i18n="gate.login">Sign in to continue</a>
+      <a href="/index.html?auth=signup" class="syno-secondary-button" data-syno-i18n="gate.signup">Create an account</a>
       <div class="syno-guest-demo">
         <p id="synoGuestStatus" class="syno-guest-status" role="status" aria-live="polite">3 demo questions available.</p>
         <div class="syno-guest-questions" aria-label="Quick demo questions">
-          <button type="button" class="syno-secondary-button" data-syno-guest-question="focus">What should I focus on today?</button>
-          <button type="button" class="syno-secondary-button" data-syno-guest-question="sales">How can I follow up on pending sales?</button>
-          <button type="button" class="syno-secondary-button" data-syno-guest-question="orders">How should I organize today's orders?</button>
+          <button type="button" class="syno-secondary-button" data-syno-guest-question="focus" data-syno-i18n="guest.focus">What should I focus on today?</button>
+          <button type="button" class="syno-secondary-button" data-syno-guest-question="sales" data-syno-i18n="guest.sales">How can I follow up on pending sales?</button>
+          <button type="button" class="syno-secondary-button" data-syno-guest-question="orders" data-syno-i18n="guest.orders">How should I organize today's orders?</button>
         </div>
         <div id="synoGuestReplies" class="syno-guest-replies" role="log" aria-live="polite"></div>
       </div>
@@ -61,23 +62,24 @@
 
     <section id="synoDesk" class="syno-desk-grid" aria-label="SYNO chat and voice desk" hidden>
       <div class="syno-chat-panel">
-        <div class="syno-panel-heading"><div><span class="syno-overline">LIVE CONVERSATION</span><h2>Business desk</h2></div><span class="syno-live-pill"><i></i> READY</span></div>
+        <div class="syno-panel-heading"><div><span class="syno-overline" data-syno-i18n="desk.overline">LIVE CONVERSATION</span><h2 data-syno-i18n="desk.title">Business desk</h2></div><span class="syno-live-pill"><i></i> <span data-syno-i18n="desk.ready">READY</span></span></div>
         <div id="synoMessages" class="syno-messages" role="log" aria-live="polite" aria-relevant="additions">
-          <article class="syno-message syno-message-assistant"><span>SYNO · READY</span><p>Tell me what’s happening at your business. I can help you organize the details and decide what to do next.</p></article>
+          <article class="syno-message syno-message-assistant"><span data-syno-i18n="desk.readyMessage">SYNO ? READY</span><p data-syno-i18n="desk.welcome">Tell me what’s happening at your business. I can help you organize the details and decide what to do next.</p></article>
         </div>
         <form id="synoChatForm" class="syno-composer">
-          <label class="visually-hidden" for="synoMessageInput">Message SYNO</label>
-          <textarea id="synoMessageInput" rows="2" maxlength="1200" placeholder="Ask SYNO about your business…"></textarea>
-          <div class="syno-composer-footer"><span id="synoDeskStatus" role="status" aria-live="polite">Private workspace · ready</span><div><button type="button" id="synoMicButton" class="syno-secondary-button">Use voice</button><button type="submit" id="synoSendButton" class="syno-primary-button">Send ↗</button></div></div>
+          <label class="visually-hidden" for="synoMessageInput" data-syno-i18n="chat.label">Message SYNO</label>
+          <textarea id="synoMessageInput" rows="2" maxlength="1200" data-syno-i18n-placeholder="chat.placeholder" placeholder="Ask SYNO about your business…"></textarea>
+          <div class="syno-composer-footer"><span id="synoDeskStatus" role="status" aria-live="polite">Private workspace · ready</span><div><button type="button" id="synoMicButton" class="syno-secondary-button" data-syno-i18n="chat.voice">Use voice</button><button type="submit" id="synoSendButton" class="syno-primary-button" data-syno-i18n="chat.send">Send ↗</button></div></div>
         </form>
       </div>
       <aside class="syno-voice-panel">
-        <div class="syno-panel-heading"><div><span class="syno-overline">VOICE OUTPUT</span><h2>Voice desk</h2></div></div>
-        <label class="syno-voice-select-label" for="synoVoiceSelect">Active SYNO voice</label>
+        <div class="syno-panel-heading"><div><span class="syno-overline" data-syno-i18n="voice.overline">VOICE OUTPUT</span><h2 data-syno-i18n="voice.title">Voice desk</h2></div></div>
+        <label class="syno-voice-select-label" for="synoVoiceSelect" data-syno-i18n="voice.active">Active SYNO voice</label>
+        <p id="synoResponseLanguage" class="syno-voice-caption" aria-live="polite"></p>
         <select id="synoVoiceSelect" class="syno-voice-select"><option value="pro">SYNO Pro</option><option value="tara">SYNO Tara</option><option value="kabir">SYNO Kabir</option><option value="ananya">SYNO Ananya</option></select>
         <div class="syno-voice-wave" id="synoVoiceWave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
         <p class="syno-voice-caption" id="synoVoiceCaption">Replies can play aloud through your selected voice.</p>
-        <p class="syno-disclaimer">Voice playback starts from your interaction and uses the shared device audio player.</p>
+        <p class="syno-disclaimer" data-syno-i18n="voice.disclaimer">Voice playback starts from your interaction and uses the shared device audio player.</p>
       </aside>
     </section>
   </main>
@@ -92,6 +94,7 @@
   </dialog>
   <p id="synoError" class="syno-error-toast" role="alert" aria-live="assertive" hidden></p>
   <audio id="synoSharedAudio" preload="none" playsinline aria-hidden="true"></audio>
-  <script src="/syno.js?v=20261227d"></script>
+  <script src="/locale.js?v=20261227a"></script>
+  <script src="/syno.js?v=20261227f"></script>
 </body>
 </html>

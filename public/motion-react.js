@@ -38247,6 +38247,7 @@ var ArvenMotion = (() => {
       }
       function MotionApp() {
         const [language, setLanguage] = (0, import_react29.useState)(() => {
+          if (window.ArvenLocale) return window.ArvenLocale.get();
           try {
             return localStorage.getItem("arven_lang") || "en";
           } catch {

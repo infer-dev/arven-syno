@@ -113,6 +113,8 @@ async function parseChatPayload(req) {
       history,
       audioBase64,
       mimeType,
+      language: typeof form.get('language') === 'string' ? form.get('language') : '',
+      languageOverride: typeof form.get('language_override') === 'string' ? form.get('language_override') : '',
     };
   }
 
@@ -134,6 +136,8 @@ async function parseChatPayload(req) {
     history: Array.isArray(body.history) ? body.history : [],
     audioBase64,
     mimeType,
+    language: typeof body.language === 'string' ? body.language : '',
+    languageOverride: typeof body.languageOverride === 'string' ? body.languageOverride : '',
   };
 }
 

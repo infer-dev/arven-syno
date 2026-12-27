@@ -235,7 +235,7 @@
         </nav>
 
         <div class="landing-nav-actions">
-          <label class="locale-control"><span class="sr-only">Language</span><select data-language-select aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option><option value="es">ES</option><option value="fr">FR</option><option value="ja">日本語</option></select></label>
+          <label class="locale-control"><span class="sr-only">Language</span><select data-language-select aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option><option value="es">ES</option><option value="fr">FR</option><option value="ja">日本語</option></select></label>
           <label class="locale-control currency-control"><span class="sr-only">Currency</span><select data-currency-select aria-label="Currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label>
           <button type="button" id="themePrefsHeaderBtn" class="landing-nav-pill theme-prefs-trigger">Theme</button>
           <button
@@ -272,7 +272,7 @@
 
       <nav id="landingMobileMenu" class="landing-mobile-menu" aria-label="Mobile landing navigation" hidden>
         <div class="mobile-locale-row">
-          <label class="locale-control"><span>Language</span><select data-language-select aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option><option value="es">ES</option><option value="fr">FR</option><option value="ja">日本語</option></select></label>
+          <label class="locale-control"><span>Language</span><select data-language-select aria-label="Language"><option value="en">EN</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option><option value="es">ES</option><option value="fr">FR</option><option value="ja">日本語</option></select></label>
           <label class="locale-control currency-control"><span>Currency</span><select data-currency-select aria-label="Currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label>
           <button type="button" class="landing-nav-pill theme-prefs-trigger">Theme &amp; contrast</button>
         </div>
@@ -773,7 +773,7 @@
             </p>
             <div class="launch-offer-banner" data-i18n="launch.offer" role="note">Launch Offer: First 50 users get Shop Pro Yearly FREE · First 150 customers get 50% OFF all Monthly &amp; Yearly plans (Lifetime excluded).</div>
             <div class="pricing-locale-controls">
-              <label class="locale-field"><span data-i18n="prefs.language">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
+              <label class="locale-field"><span data-i18n="prefs.language">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
               <label class="locale-field"><span data-i18n="prefs.currency">Display currency</span><select data-currency-select aria-label="Display currency"><option value="INR">INR ₹</option><option value="USD">USD $</option><option value="JPY">JPY ¥</option><option value="EUR">EUR €</option><option value="GBP">GBP £</option></select></label>
             </div>
             <p id="pricingCurrencyNote" class="currency-note" aria-live="polite"></p>
@@ -1004,7 +1004,7 @@
       <p id="authIntro" class="modal-subtitle auth-intro" data-i18n="auth.intro">
         Sign in or create an account to unlock live testing. You can also explore the app in demo preview.
       </p>
-      <label class="locale-field auth-language-field"><span data-i18n="prefs.language">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
+      <label class="locale-field auth-language-field"><span data-i18n="prefs.language">Language</span><select data-language-select aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="hinglish">Hinglish</option><option value="es">Español</option><option value="fr">Français</option><option value="ja">日本語</option></select></label>
       <p id="authGateNotice" class="auth-gate-notice" role="status" hidden></p>
 
       <div class="auth-tabs" role="tablist" aria-label="Authentication mode">
@@ -1376,9 +1376,10 @@
   <audio id="synoSharedAudio" preload="none" playsinline aria-hidden="true"></audio>
 
   <div id="motionRoot"></div>
+  <script src="/locale.js?v=20261227a"></script>
   <script src="/validators.js"></script>
   <script src="/supabase-auth.js?v=20261225d"></script>
-  <script src="/motion-react.js?v=20261227b"></script>
-  <script src="/app.js?v=20261227i"></script>
+  <script src="/motion-react.js?v=20261227c"></script>
+  <script src="/app.js?v=20261227j"></script>
 </body>
 </html>

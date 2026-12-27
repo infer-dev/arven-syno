@@ -17,6 +17,107 @@
   const voiceWave = document.getElementById('synoVoiceWave');
   const visualizer = document.getElementById('synoVisualizer');
   const errorToast = document.getElementById('synoError');
+  const responseLanguage = document.getElementById('synoResponseLanguage');
+  const SYNO_COPY = {
+    en: {
+      'nav.status': 'SYNO CORE · ONLINE', theme: 'Theme',
+      'hero.overline': 'VOICE INTELLIGENCE · FIELD DESK 2070', 'hero.line1': 'Think out loud.', 'hero.line2': 'Move with clarity.',
+      'hero.copy': 'SYNO listens, reasons through your business context, and turns the conversation into clear next steps.',
+      'hero.session': 'PRIVATE SESSION', 'hero.languages': 'EN · HI · HINGLISH',
+      'gate.eyebrow': 'SECURE VOICE WORKSPACE', 'gate.title': 'Sign in to launch SYNO',
+      'gate.copy': 'Your full voice desk unlocks after login. Try up to three quick demo questions first.',
+      'gate.login': 'Sign in to continue', 'gate.signup': 'Create an account',
+      'guest.status': '3 demo questions available.', 'guest.limit': 'Demo limit reached. Sign in to continue with SYNO.',
+      'guest.remaining': '{count} demo questions available. Sign in to continue with full SYNO.', 'guest.focus': 'What should I focus on today?',
+      'guest.sales': 'How can I follow up on pending sales?', 'guest.orders': "How should I organize today's orders?",
+      'guest.reply.focus': 'Review today’s top priority, pending customer follow-ups, and the next action for each.',
+      'guest.reply.sales': 'List pending sales by customer, note the last contact, and schedule one clear follow-up.',
+      'guest.reply.orders': 'Group today’s orders by urgency, confirm each item, and track what still needs attention.',
+      'desk.overline': 'LIVE CONVERSATION', 'desk.title': 'Business desk', 'desk.ready': 'READY',
+      'desk.readyMessage': 'SYNO · READY', 'desk.welcome': 'Tell me what’s happening at your business. I can help you organize the details and decide what to do next.',
+      'chat.label': 'Message SYNO', 'chat.placeholder': 'Ask SYNO about your business…', 'chat.voice': 'Use voice', 'chat.send': 'Send ↗',
+      'voice.overline': 'VOICE OUTPUT', 'voice.title': 'Voice desk', 'voice.active': 'Active SYNO voice',
+      'voice.responseLanguage': 'Response language:',
+      'voice.disclaimer': 'Voice playback starts from your interaction and uses the shared device audio player.',
+    },
+    hi: {
+      'nav.status': 'SYNO CORE · ऑनलाइन', theme: 'थीम',
+      'hero.overline': 'वॉइस इंटेलिजेंस · फील्ड डेस्क 2070', 'hero.line1': 'खुलकर सोचें।', 'hero.line2': 'स्पष्टता से आगे बढ़ें।',
+      'hero.copy': 'SYNO आपके बिज़नेस का संदर्भ समझकर बातचीत को साफ़ अगले कदमों में बदलता है।',
+      'hero.session': 'निजी सेशन', 'hero.languages': 'अंग्रेज़ी · हिंदी · हिंग्लिश',
+      'gate.eyebrow': 'सुरक्षित वॉइस वर्कस्पेस', 'gate.title': 'SYNO शुरू करने के लिए साइन इन करें',
+      'gate.copy': 'लॉगिन के बाद पूरा वॉइस डेस्क खुलेगा। पहले तीन छोटे डेमो सवाल आज़माएँ।',
+      'gate.login': 'जारी रखने के लिए साइन इन करें', 'gate.signup': 'खाता बनाएँ',
+      'guest.status': '3 डेमो सवाल उपलब्ध हैं।', 'guest.limit': 'डेमो सीमा पूरी हुई। SYNO जारी रखने के लिए साइन इन करें।',
+      'guest.remaining': '{count} डेमो सवाल बाकी हैं। पूरा SYNO इस्तेमाल करने के लिए साइन इन करें।', 'guest.focus': 'आज मुझे किस काम पर ध्यान देना चाहिए?',
+      'guest.sales': 'बाकी बिक्री के लिए फॉलो-अप कैसे करूँ?', 'guest.orders': 'आज के ऑर्डर कैसे व्यवस्थित करूँ?',
+      'desk.overline': 'लाइव बातचीत', 'desk.title': 'बिज़नेस डेस्क', 'desk.ready': 'तैयार',
+      'desk.readyMessage': 'SYNO · तैयार', 'desk.welcome': 'अपने बिज़नेस के बारे में बताएँ। मैं जानकारी व्यवस्थित करके अगले कदम तय करने में मदद करूँगा।',
+      'chat.label': 'SYNO को संदेश', 'chat.placeholder': 'SYNO से अपने बिज़नेस के बारे में पूछें…', 'chat.voice': 'आवाज़ इस्तेमाल करें', 'chat.send': 'भेजें ↗',
+      'voice.overline': 'वॉइस आउटपुट', 'voice.title': 'वॉइस डेस्क', 'voice.active': 'सक्रिय SYNO आवाज़',
+      'voice.responseLanguage': 'जवाब की भाषा:',
+      'voice.disclaimer': 'आवाज़ आपके इंटरैक्शन पर शुरू होती है और डिवाइस के ऑडियो प्लेयर का उपयोग करती है।',
+    },
+    hinglish: {
+      'nav.status': 'SYNO CORE · ONLINE', theme: 'Theme',
+      'hero.overline': 'VOICE INTELLIGENCE · FIELD DESK 2070', 'hero.line1': 'Khul ke sochiye.', 'hero.line2': 'Clarity ke saath aage badhein.',
+      'hero.copy': 'SYNO aapke business ka context samajhkar baat ko clear next steps mein badalta hai.',
+      'hero.session': 'PRIVATE SESSION', 'hero.languages': 'ENGLISH · HINDI · HINGLISH',
+      'gate.eyebrow': 'SECURE VOICE WORKSPACE', 'gate.title': 'SYNO launch karne ke liye sign in karein',
+      'gate.copy': 'Login ke baad full voice desk unlock hoga. Pehle teen quick demo questions try karein.',
+      'gate.login': 'Continue karne ke liye sign in karein', 'gate.signup': 'Account banayein',
+      'guest.status': '3 demo questions available.', 'guest.limit': 'Demo limit complete. SYNO continue karne ke liye sign in karein.',
+      'guest.remaining': '{count} demo questions baaki hain. Full SYNO ke liye sign in karein.', 'guest.focus': 'Aaj mujhe kis kaam par focus karna chahiye?',
+      'guest.sales': 'Pending sales ke liye follow-up kaise karun?', 'guest.orders': 'Aaj ke orders ko kaise organize karun?',
+      'guest.reply.focus': 'Aaj ki top priority, pending customer follow-ups, aur har ek ka next action review karein.',
+      'guest.reply.sales': 'Pending sales ko customer-wise list karein, last contact note karein, aur follow-up schedule karein.',
+      'guest.reply.orders': 'Aaj ke orders ko urgency ke hisaab se group karein, items confirm karein, aur pending kaam track karein.',
+      'desk.overline': 'LIVE CONVERSATION', 'desk.title': 'Business desk', 'desk.ready': 'READY',
+      'desk.readyMessage': 'SYNO · READY', 'desk.welcome': 'Aapke business mein kya chal raha hai batayein. Main details organize karke next steps decide karne mein help karunga.',
+      'chat.label': 'SYNO ko message', 'chat.placeholder': 'SYNO se apne business ke baare mein poochhein…', 'chat.voice': 'Voice use karein', 'chat.send': 'Send ↗',
+      'voice.overline': 'VOICE OUTPUT', 'voice.title': 'Voice desk', 'voice.active': 'Active SYNO voice',
+      'voice.responseLanguage': 'Reply language:',
+      'voice.disclaimer': 'Voice playback aapke interaction se start hota hai aur device audio player use karta hai.',
+    },
+  };
+  Object.assign(SYNO_COPY.hi, {
+    'guest.reply.focus': '\u0906\u091c \u0915\u0940 \u0938\u092c\u0938\u0947 \u091c\u0930\u0942\u0930\u0940 \u092a\u094d\u0930\u093e\u0925\u092e\u093f\u0915\u0924\u093e \u0914\u0930 \u0939\u0930 \u0905\u0917\u0932\u0947 \u0915\u0926\u092e \u0915\u0940 \u0938\u092e\u0940\u0915\u094d\u0937\u093e \u0915\u0930\u0947\u0902\u0964',
+    'guest.reply.sales': '\u092c\u093e\u0915\u0940 \u092c\u093f\u0915\u094d\u0930\u0940 \u0915\u094b \u0917\u094d\u0930\u093e\u0939\u0915 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0932\u093f\u0916\u0947\u0902, \u092b\u0949\u0932\u094b-\u0905\u092a \u0924\u092f \u0915\u0930\u0947\u0902\u0964',
+    'guest.reply.orders': '\u0906\u091c \u0915\u0947 \u0911\u0930\u094d\u0921\u0930 \u0915\u094b \u091c\u0930\u0942\u0930\u0940 \u0915\u093e\u092e \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0930\u0916\u0947\u0902, \u0939\u0930 \u091a\u0940\u091c \u0915\u0940 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0930\u0947\u0902 \u0914\u0930 \u092c\u093e\u0915\u0940 \u0915\u093e\u092e \u091f\u094d\u0930\u0948\u0915 \u0915\u0930\u0947\u0902\u0964',
+  });
+  let uiLanguage = window.ArvenLocale?.get() || 'en';
+  let explicitLanguageOverride = '';
+
+  function effectiveLanguage() {
+    return explicitLanguageOverride || uiLanguage;
+  }
+
+  function updateResponseLanguageLabel() {
+    if (!responseLanguage) return;
+    const labels = { en: 'English', hi: 'Hindi', hinglish: 'Hinglish', es: 'Spanish', fr: 'French', ja: 'Japanese' };
+    responseLanguage.textContent = `${SYNO_COPY[uiLanguage]?.['voice.responseLanguage'] || 'Response language:'} ${labels[effectiveLanguage()] || 'English'}`;
+  }
+
+  function translateSynoPage() {
+    const dictionary = SYNO_COPY[uiLanguage] || SYNO_COPY.en;
+    document.documentElement.lang = uiLanguage === 'hinglish' ? 'hi-Latn' : uiLanguage;
+    document.querySelectorAll('[data-syno-i18n]').forEach((element) => {
+      const value = dictionary[element.dataset.synoI18n] || SYNO_COPY.en[element.dataset.synoI18n];
+      if (value && element.textContent !== value) element.textContent = value;
+    });
+    document.querySelectorAll('[data-syno-i18n-placeholder]').forEach((element) => {
+      const key = element.dataset.synoI18nPlaceholder;
+      element.placeholder = dictionary[key] || SYNO_COPY.en[key] || '';
+    });
+    updateResponseLanguageLabel();
+  }
+
+  window.addEventListener('arven:language-change', (event) => {
+    uiLanguage = window.ArvenLocale?.normalize(event.detail?.language || '') || 'en';
+    if (event.detail?.source === 'selector') explicitLanguageOverride = '';
+    if (recognition) recognition.lang = currentSpeechLocale();
+    translateSynoPage();
+  });
   let recognition = null;
   let isBusy = false;
   let audioObjectUrl = '';
@@ -26,21 +127,18 @@
   const isSignedIn = session?.mode === 'user' && Boolean(userId);
   gate.hidden = isSignedIn;
   desk.hidden = !isSignedIn;
+  translateSynoPage();
 
   if (!isSignedIn) {
     const guestQuestionButtons = Array.from(gate.querySelectorAll('[data-syno-guest-question]'));
     const guestStatus = document.getElementById('synoGuestStatus');
     const guestReplies = document.getElementById('synoGuestReplies');
     const guestStorageKey = 'arven_syno_guest_questions';
-    const guestAnswers = {
-      focus: 'Demo reply: Review today’s top priority, pending customer follow-ups, and the next action for each.',
-      sales: 'Demo reply: List pending sales by customer, note the last contact, and schedule one clear follow-up.',
-      orders: 'Demo reply: Group today’s orders by urgency, confirm each item, and track what still needs attention.',
-    };
+    const guestAnswerKeys = { focus: 'guest.reply.focus', sales: 'guest.reply.sales', orders: 'guest.reply.orders' };
     let usedGuestQuestions = [];
     try {
       const saved = JSON.parse(localStorage.getItem(guestStorageKey) || '[]');
-      if (Array.isArray(saved)) usedGuestQuestions = saved.filter((key) => Object.hasOwn(guestAnswers, key)).slice(0, 3);
+      if (Array.isArray(saved)) usedGuestQuestions = saved.filter((key) => Object.hasOwn(guestAnswerKeys, key)).slice(0, 3);
     } catch { /* A fresh in-memory guest allowance remains available. */ }
 
     function updateGuestGate() {
@@ -48,15 +146,16 @@
       guestQuestionButtons.forEach((button) => {
         button.disabled = remaining === 0 || usedGuestQuestions.includes(button.dataset.synoGuestQuestion);
       });
+      const dictionary = SYNO_COPY[uiLanguage] || SYNO_COPY.en;
       guestStatus.textContent = remaining
-        ? `${remaining} demo question${remaining === 1 ? '' : 's'} available. Sign in to continue with full SYNO.`
-        : 'Demo limit reached. Sign in to continue with SYNO.';
+        ? dictionary['guest.remaining'].replace('{count}', String(remaining))
+        : dictionary['guest.limit'];
     }
 
     guestQuestionButtons.forEach((button) => {
       button.addEventListener('click', () => {
         const key = button.dataset.synoGuestQuestion;
-        if (!Object.hasOwn(guestAnswers, key) || usedGuestQuestions.includes(key) || usedGuestQuestions.length >= 3) return;
+        if (!Object.hasOwn(guestAnswerKeys, key) || usedGuestQuestions.includes(key) || usedGuestQuestions.length >= 3) return;
         usedGuestQuestions.push(key);
         try { localStorage.setItem(guestStorageKey, JSON.stringify(usedGuestQuestions)); } catch { /* This tab still enforces the allowance. */ }
         const question = document.createElement('article');
@@ -64,12 +163,14 @@
         question.textContent = button.textContent.trim();
         const answer = document.createElement('article');
         answer.className = 'syno-message syno-message-assistant';
-        answer.textContent = guestAnswers[key];
+        const dictionary = SYNO_COPY[uiLanguage] || SYNO_COPY.en;
+        answer.textContent = dictionary[guestAnswerKeys[key]] || SYNO_COPY.en[guestAnswerKeys[key]];
         guestReplies.append(question, answer);
         updateGuestGate();
       });
     });
     updateGuestGate();
+    window.addEventListener('arven:language-change', updateGuestGate);
   }
 
   function setError(message) {
@@ -141,6 +242,14 @@
     visualizer.classList.remove('is-speaking');
   }
 
+  function currentSpeechLocale() {
+    const responseLanguage = effectiveLanguage();
+    if (responseLanguage === 'hi') return 'hi-IN';
+    if (responseLanguage === 'hinglish') return 'hi-IN';
+    if (responseLanguage === 'en') return 'en-IN';
+    return navigator.language || 'en-IN';
+  }
+
   async function playReply(text) {
     if (!text) return;
     stopAudio();
@@ -171,7 +280,7 @@
           stopAudio();
           window.speechSynthesis.cancel();
           const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = navigator.language || 'en-IN';
+          utterance.lang = currentSpeechLocale();
           utterance.onend = () => {
             voiceWave.classList.remove('is-speaking');
             visualizer.classList.remove('is-speaking');
@@ -217,6 +326,13 @@
 
   async function sendTurn({ message = '' } = {}) {
     if (isBusy || !message.trim()) return;
+    const explicitMatch = message.match(/\b(?:switch\s+to|reply\s+in|answer\s+in|respond\s+in|speak\s+in)\s+(english|hindi|hinglish)\b/i)
+      || message.match(/\b(english|hindi|hinglish)\s+(?:please|from now on)\b/i);
+    if (explicitMatch) {
+      const requested = explicitMatch[1].toLowerCase();
+      explicitLanguageOverride = requested === 'english' ? 'en' : requested === 'hindi' ? 'hi' : 'hinglish';
+      updateResponseLanguageLabel();
+    }
     isBusy = true;
     sendButton.disabled = true;
     micButton.disabled = true;
@@ -230,7 +346,13 @@
       const response = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message: message.trim(), history: history.slice(0, -1), user_id: userId }),
+        body: JSON.stringify({
+          message: message.trim(),
+          history: history.slice(0, -1),
+          user_id: userId,
+          language: uiLanguage,
+          languageOverride: explicitLanguageOverride,
+        }),
       });
       const result = await response.json();
       if (!response.ok || !result.ok) throw new Error(result.error || `SYNO request failed (${response.status}).`);
@@ -267,7 +389,7 @@
     recognition = new SpeechRecognition();
     recognition.continuous = false;
     recognition.interimResults = false;
-    recognition.lang = navigator.language || 'en-IN';
+    recognition.lang = currentSpeechLocale();
     recognition.onstart = () => {
       micButton.textContent = 'Stop listening';
       status.textContent = 'Listening - speak now.';

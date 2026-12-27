@@ -481,6 +481,7 @@ function ScrollProgress({ language }) {
 
 function MotionApp() {
   const [language, setLanguage] = useState(() => {
+    if (window.ArvenLocale) return window.ArvenLocale.get();
     try { return localStorage.getItem('arven_lang') || 'en'; } catch { return 'en'; }
   });
   const [upsellOpen, setUpsellOpen] = useState(false);
