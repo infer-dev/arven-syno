@@ -7488,6 +7488,60 @@ body[data-route="home"] .footer.landing-footer {
   box-shadow: 0 0 10px rgba(0, 113, 227, 0.25);
 }
 
+/* Precision motion and numeric alignment. */
+:is(.price-amount, [data-price-tier], [data-price-tier] *, .analytics-kpi-value,
+  .analytics-kpi-foot, .active-plan-meter-head, .active-plan-renewal,
+  .rail-prompt-count, #checkoutTotalAmount, #confirmedOrderId, .mono-text,
+  .summary-row strong) {
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+body[data-route] .landing-navbar {
+  transition: background-color 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+}
+html[data-arven-theme="light"] body[data-route] .landing-navbar.is-scrolled {
+  background: rgba(255, 255, 255, .96);
+  border-bottom-color: rgba(15, 23, 42, .15);
+  box-shadow: 0 12px 32px rgba(15, 23, 42, .09);
+}
+html[data-arven-theme="dark"] body[data-route] .landing-navbar.is-scrolled,
+html[data-arven-theme="obsidian"] body[data-route] .landing-navbar.is-scrolled {
+  background: rgba(8, 12, 20, .94);
+  border-bottom-color: rgba(203, 213, 225, .17);
+  box-shadow: 0 12px 36px rgba(0, 0, 0, .28);
+}
+
+body[data-route="shop"] .pricing-card.is-popular {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+body[data-route="shop"] .pricing-card.is-popular::after {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: .72;
+  background: linear-gradient(transparent, transparent) padding-box,
+    conic-gradient(from 0deg, transparent 0 54%, #e5b85c 68%, #c7a4ff 79%, #68d8ca 88%, transparent 100%) border-box;
+  border: 1px solid transparent;
+  animation: popularBorderOrbit 8s linear infinite;
+}
+body[data-route="shop"] .pricing-card.is-popular > * { position: relative; z-index: 1; }
+@keyframes popularBorderOrbit { to { transform: rotate(1turn); } }
+
+.order-ref-actions { display: flex; align-items: center; justify-content: flex-end; gap: 8px; flex-wrap: wrap; }
+.copy-feedback { min-height: 1.1em; margin: 6px 0 0; color: var(--text-secondary); font-size: .75rem; }
+.ghost-sm-btn { font-variant-numeric: normal; }
+
+@media (prefers-reduced-motion: reduce) {
+  body[data-route] .landing-navbar { transition: none; }
+  body[data-route="shop"] .pricing-card.is-popular::after { animation: none; }
+}
+
 body[data-route="home"] .hero-section.landing-hero {
   position: relative;
   isolation: isolate;

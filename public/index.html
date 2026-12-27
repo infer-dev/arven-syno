@@ -10,7 +10,7 @@
     href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="/styles.css?v=20261227g" />
+  <link rel="stylesheet" href="/styles.css?v=20261227h" />
   <script>
     try {
       document.documentElement.dataset.arvenTheme = localStorage.getItem('arven_theme') || 'dark';
@@ -1279,9 +1279,12 @@
           <span id="checkoutResultBadge" class="popular-badge">PENDING VERIFICATION · PLAN NOT ACTIVE</span>
           <div class="order-ref-row">
             <span>Order Reference ID</span>
-            <strong id="confirmedOrderId" class="mono-text">ARV-SYNO-000000</strong>
+            <div class="order-ref-actions"><strong id="confirmedOrderId" class="mono-text">ARV-SYNO-000000</strong><button type="button" id="copyCheckoutOrderIdBtn" class="ghost-sm-btn" data-i18n="checkout.copyOrderId">Copy order ID</button></div>
           </div>
+          <button type="button" id="copyCheckoutUtrBtn" class="ghost-sm-btn" data-i18n="checkout.copyUtr">Copy UTR</button>
           <p id="confirmedOrderSummary" class="order-summary-copy"></p>
+          <button type="button" id="copyCheckoutWhatsAppSummaryBtn" class="submit-btn full-width" data-i18n="checkout.copyWhatsappSummary">Copy WhatsApp summary</button>
+          <p id="checkoutCopyFeedback" class="copy-feedback" role="status" aria-live="polite"></p>
         </div>
 
         <div id="checkoutNotifyStatus" class="notify-status-card" hidden></div>
@@ -1380,6 +1383,6 @@
   <script src="/validators.js"></script>
   <script src="/supabase-auth.js?v=20261225d"></script>
   <script src="/motion-react.js?v=20261227c"></script>
-  <script src="/app.js?v=20261227j"></script>
+  <script src="/app.js?v=20261227k"></script>
 </body>
 </html>

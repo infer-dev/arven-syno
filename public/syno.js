@@ -85,6 +85,31 @@
     'guest.reply.sales': '\u092c\u093e\u0915\u0940 \u092c\u093f\u0915\u094d\u0930\u0940 \u0915\u094b \u0917\u094d\u0930\u093e\u0939\u0915 \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0932\u093f\u0916\u0947\u0902, \u092b\u0949\u0932\u094b-\u0905\u092a \u0924\u092f \u0915\u0930\u0947\u0902\u0964',
     'guest.reply.orders': '\u0906\u091c \u0915\u0947 \u0911\u0930\u094d\u0921\u0930 \u0915\u094b \u091c\u0930\u0942\u0930\u0940 \u0915\u093e\u092e \u0915\u0947 \u0905\u0928\u0941\u0938\u093e\u0930 \u0930\u0916\u0947\u0902, \u0939\u0930 \u091a\u0940\u091c \u0915\u0940 \u092a\u0941\u0937\u094d\u091f\u093f \u0915\u0930\u0947\u0902 \u0914\u0930 \u092c\u093e\u0915\u0940 \u0915\u093e\u092e \u091f\u094d\u0930\u0948\u0915 \u0915\u0930\u0947\u0902\u0964',
   });
+  Object.assign(SYNO_COPY.en, {
+    'starter.hisab': 'Prepare today’s daily hisab', 'starter.udhaar': 'Draft overdue udhaar reminders',
+    'starter.promo': 'Create a festive WhatsApp promo',
+    'starter.message.hisab': 'Prepare today’s daily hisab. Help me summarize sales, expenses, cash, and outstanding udhaar.',
+    'starter.message.udhaar': 'Draft polite WhatsApp reminders for overdue udhaar. Keep the message respectful and easy to personalize.',
+    'starter.message.promo': 'Create a festive WhatsApp promotion for my shop with a clear offer, dates, and call to action.',
+    'chat.copyReply': 'Copy reply', 'chat.copied': 'Copied',
+  });
+  Object.assign(SYNO_COPY.hi, {
+    'starter.hisab': '\u0906\u091c \u0915\u093e \u0926\u0948\u0928\u093f\u0915 \u0939\u093f\u0938\u093e\u092c \u0924\u0948\u092f\u093e\u0930 \u0915\u0930\u0947\u0902',
+    'starter.udhaar': '\u092c\u093e\u0915\u0940 \u0909\u0927\u093e\u0930 \u0915\u0947 \u0932\u093f\u090f \u092f\u093e\u0926 \u092e\u0948\u0938\u0947\u091c \u092c\u0928\u093e\u090f\u0902',
+    'starter.promo': '\u0924\u094d\u092f\u094b\u0939\u093e\u0930 \u0915\u093e WhatsApp \u092a\u094d\u0930\u094b\u092e\u094b \u092c\u0928\u093e\u090f\u0902',
+    'starter.message.hisab': '\u0906\u091c \u0915\u093e \u0926\u0948\u0928\u093f\u0915 \u0939\u093f\u0938\u093e\u092c \u0924\u0948\u092f\u093e\u0930 \u0915\u0930\u0947\u0902: \u092c\u093f\u0915\u094d\u0930\u0940, \u0916\u0930\u094d\u091a, \u0928\u0915\u0926 \u0914\u0930 \u092c\u093e\u0915\u0940 \u0909\u0927\u093e\u0930 \u0915\u093e \u0938\u093e\u0930 \u092c\u0924\u093e\u090f\u0902\u0964',
+    'starter.message.udhaar': '\u092c\u093e\u0915\u0940 \u0909\u0927\u093e\u0930 \u0915\u0947 \u0932\u093f\u090f \u0935\u093f\u0928\u092e\u094d\u0930 WhatsApp \u092f\u093e\u0926 \u092e\u0948\u0938\u0947\u091c \u0932\u093f\u0916\u0947\u0902, \u091c\u093f\u0938\u0947 \u0906\u0938\u093e\u0928\u0940 \u0938\u0947 \u092c\u0926\u0932\u093e \u091c\u093e \u0938\u0915\u0947\u0964',
+    'starter.message.promo': '\u092e\u0947\u0930\u0940 \u0926\u0941\u0915\u093e\u0928 \u0915\u0947 \u0932\u093f\u090f \u0938\u093e\u092b \u0911\u092b\u0930, \u0924\u093e\u0930\u0940\u0916 \u0914\u0930 \u0915\u0949\u0932-\u091f\u0942-\u090f\u0915\u094d\u0936\u0928 \u0915\u0947 \u0938\u093e\u0925 \u0924\u094d\u092f\u094b\u0939\u093e\u0930 \u0915\u093e WhatsApp \u092a\u094d\u0930\u094b\u092e\u094b \u092c\u0928\u093e\u090f\u0902\u0964',
+    'chat.copyReply': '\u091c\u0935\u093e\u092c \u0915\u0949\u092a\u0940 \u0915\u0930\u0947\u0902', 'chat.copied': '\u0915\u0949\u092a\u0940 \u0939\u0941\u0906',
+  });
+  Object.assign(SYNO_COPY.hinglish, {
+    'starter.hisab': 'Aaj ka daily hisab banayein', 'starter.udhaar': 'Overdue udhaar reminders draft karein',
+    'starter.promo': 'Festive WhatsApp promo banayein',
+    'starter.message.hisab': 'Aaj ka daily hisab banayein: sales, expenses, cash aur pending udhaar ka summary dein.',
+    'starter.message.udhaar': 'Overdue udhaar ke liye polite WhatsApp reminders likhein, jise main aasani se personalize kar sakun.',
+    'starter.message.promo': 'Meri shop ke liye clear offer, dates aur call to action ke saath festive WhatsApp promo banayein.',
+    'chat.copyReply': 'Reply copy karein', 'chat.copied': 'Copied',
+  });
   let uiLanguage = window.ArvenLocale?.get() || 'en';
   let explicitLanguageOverride = '';
 
@@ -109,6 +134,11 @@
       const key = element.dataset.synoI18nPlaceholder;
       element.placeholder = dictionary[key] || SYNO_COPY.en[key] || '';
     });
+    document.querySelectorAll('[data-syno-copy-reply]').forEach((button) => {
+      button.textContent = button.dataset.copied === 'true'
+        ? (dictionary['chat.copied'] || SYNO_COPY.en['chat.copied'])
+        : (dictionary['chat.copyReply'] || SYNO_COPY.en['chat.copyReply']);
+    });
     updateResponseLanguageLabel();
   }
 
@@ -122,12 +152,22 @@
   let isBusy = false;
   let audioObjectUrl = '';
   let silentAudioUrl = '';
+  let waveformContext = null;
+  let waveformSource = null;
+  let waveformAnalyser = null;
+  let waveformFrame = 0;
 
   const userId = String(session?.userId || session?.phone || session?.email || '').trim();
   const isSignedIn = session?.mode === 'user' && Boolean(userId);
   gate.hidden = isSignedIn;
   desk.hidden = !isSignedIn;
   translateSynoPage();
+  const synoNav = document.querySelector('.syno-2070-nav');
+  if (synoNav) {
+    const updateSynoNavScrollState = () => synoNav.classList.toggle('is-scrolled', window.scrollY > 12);
+    updateSynoNavScrollState();
+    window.addEventListener('scroll', updateSynoNavScrollState, { passive: true });
+  }
 
   if (!isSignedIn) {
     const guestQuestionButtons = Array.from(gate.querySelectorAll('[data-syno-guest-question]'));
@@ -164,7 +204,10 @@
         const answer = document.createElement('article');
         answer.className = 'syno-message syno-message-assistant';
         const dictionary = SYNO_COPY[uiLanguage] || SYNO_COPY.en;
-        answer.textContent = dictionary[guestAnswerKeys[key]] || SYNO_COPY.en[guestAnswerKeys[key]];
+        const reply = dictionary[guestAnswerKeys[key]] || SYNO_COPY.en[guestAnswerKeys[key]];
+        const replyText = document.createElement('p');
+        replyText.textContent = reply;
+        answer.append(replyText, createCopyReplyButton(reply));
         guestReplies.append(question, answer);
         updateGuestGate();
       });
@@ -187,8 +230,70 @@
     const copy = document.createElement('p');
     copy.textContent = String(text || '');
     item.append(tag, copy);
+    if (role !== 'user') item.append(createCopyReplyButton(copy.textContent));
     messages.append(item);
     messages.scrollTop = messages.scrollHeight;
+  }
+
+  function createCopyReplyButton(text) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'syno-copy-reply';
+    button.dataset.synoCopyReply = 'true';
+    button.dataset.synoCopyText = String(text || '');
+    button.textContent = (SYNO_COPY[uiLanguage] || SYNO_COPY.en)['chat.copyReply'] || SYNO_COPY.en['chat.copyReply'];
+    button.addEventListener('click', async () => {
+      try {
+        if (!navigator.clipboard?.writeText) throw new Error('Clipboard access is unavailable.');
+        await navigator.clipboard.writeText(button.dataset.synoCopyText || '');
+        button.dataset.copied = 'true';
+        button.textContent = (SYNO_COPY[uiLanguage] || SYNO_COPY.en)['chat.copied'] || SYNO_COPY.en['chat.copied'];
+        window.setTimeout(() => {
+          delete button.dataset.copied;
+          button.textContent = (SYNO_COPY[uiLanguage] || SYNO_COPY.en)['chat.copyReply'] || SYNO_COPY.en['chat.copyReply'];
+        }, 1700);
+      } catch (error) {
+        setError(error?.message || 'Could not copy this reply.');
+      }
+    });
+    return button;
+  }
+
+  function startWaveformAnalysis() {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    try {
+      waveformContext ||= new AudioContextClass();
+      waveformSource ||= waveformContext.createMediaElementSource(audio);
+      waveformAnalyser ||= waveformContext.createAnalyser();
+      waveformAnalyser.fftSize = 64;
+      waveformSource.connect(waveformAnalyser);
+      waveformAnalyser.connect(waveformContext.destination);
+      waveformContext.resume?.();
+      const values = new Uint8Array(waveformAnalyser.frequencyBinCount);
+      voiceWave.classList.add('audio-reactive');
+      const bars = Array.from(voiceWave.querySelectorAll('i'));
+      const draw = () => {
+        if (audio.paused || audio.ended) return stopWaveformAnalysis();
+        waveformAnalyser.getByteFrequencyData(values);
+        bars.forEach((bar, index) => {
+          const sample = values[(index * 2) % values.length] / 255;
+          bar.style.setProperty('--wave-scale', String(0.42 + sample * 1.25));
+        });
+        waveformFrame = requestAnimationFrame(draw);
+      };
+      cancelAnimationFrame(waveformFrame);
+      waveformFrame = requestAnimationFrame(draw);
+    } catch {
+      voiceWave.classList.remove('audio-reactive');
+    }
+  }
+
+  function stopWaveformAnalysis() {
+    cancelAnimationFrame(waveformFrame);
+    waveformFrame = 0;
+    voiceWave.classList.remove('audio-reactive');
+    voiceWave.querySelectorAll('i').forEach((bar) => bar.style.removeProperty('--wave-scale'));
   }
 
   function unlockAudioFromGesture() {
@@ -233,6 +338,7 @@
 
   function stopAudio() {
     if (!audio) return;
+    stopWaveformAnalysis();
     audio.pause();
     audio.removeAttribute('src');
     audio.load();
@@ -273,6 +379,7 @@
       audio.src = audioObjectUrl;
       audio.volume = 1;
       await audio.play();
+      startWaveformAnalysis();
       voiceCaption.textContent = 'SYNO is speaking.';
     } catch (error) {
       if (window.speechSynthesis && typeof window.SpeechSynthesisUtterance === 'function') {
@@ -311,6 +418,7 @@
   }
 
   audio.addEventListener('ended', () => {
+    stopWaveformAnalysis();
     voiceWave.classList.remove('is-speaking');
     visualizer.classList.remove('is-speaking');
     voiceCaption.textContent = 'Voice reply complete.';
@@ -318,6 +426,7 @@
     audioObjectUrl = '';
   });
   audio.addEventListener('error', () => {
+    stopWaveformAnalysis();
     voiceWave.classList.remove('is-speaking');
     visualizer.classList.remove('is-speaking');
     voiceCaption.textContent = 'Audio could not be decoded or played on this device.';
@@ -376,6 +485,21 @@
     unlockAudioFromGesture();
     input.value = '';
     sendTurn({ message: text });
+  });
+  const starterMessages = {
+    hisab: 'starter.message.hisab',
+    udhaar: 'starter.message.udhaar',
+    promo: 'starter.message.promo',
+  };
+  document.querySelectorAll('[data-syno-starter]').forEach((button) => {
+    button.addEventListener('click', () => {
+      if (isBusy) return;
+      const dictionary = SYNO_COPY[uiLanguage] || SYNO_COPY.en;
+      const prompt = dictionary[starterMessages[button.dataset.synoStarter]];
+      if (!prompt) return;
+      unlockAudioFromGesture();
+      sendTurn({ message: prompt });
+    });
   });
   input.addEventListener('keydown', (event) => {
     if (event.key === 'Enter' && !event.shiftKey) {

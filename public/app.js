@@ -245,6 +245,18 @@
     'launch.offer': 'Launch Offer: Pehle 50 users ko Shop Pro Yearly FREE · Pehle 150 customers ko Monthly aur Yearly plans par 50% OFF (Lifetime excluded).',
     'launch.discount': '50% Launch Off (First 150)',
   };
+  Object.assign(UI_TRANSLATIONS.en, {
+    'checkout.copyOrderId': 'Copy order ID', 'checkout.copyUtr': 'Copy UTR',
+    'checkout.copyWhatsappSummary': 'Copy WhatsApp summary', 'checkout.copied': 'Copied',
+  });
+  Object.assign(UI_TRANSLATIONS.hi, {
+    'checkout.copyOrderId': 'ऑर्डर आईडी कॉपी करें', 'checkout.copyUtr': 'UTR कॉपी करें',
+    'checkout.copyWhatsappSummary': 'WhatsApp सारांश कॉपी करें', 'checkout.copied': 'कॉपी हुआ',
+  });
+  Object.assign(UI_TRANSLATIONS.hinglish, {
+    'checkout.copyOrderId': 'Order ID copy karein', 'checkout.copyUtr': 'UTR copy karein',
+    'checkout.copyWhatsappSummary': 'WhatsApp summary copy karein', 'checkout.copied': 'Copied',
+  });
 
   const LANGUAGE_STORAGE_KEY = window.ArvenLocale?.key || 'arven_lang';
   const CURRENCY_STORAGE_KEY = 'arven_currency';
@@ -4312,6 +4324,41 @@
     }
   });
 
+  const checkoutCopyFeedback = document.getElementById('checkoutCopyFeedback');
+  async function copyCheckoutText(text) {
+    const dictionary = UI_TRANSLATIONS[uiLanguage] || UI_TRANSLATIONS.en;
+    if (!text || !navigator.clipboard?.writeText) {
+      if (checkoutCopyFeedback) checkoutCopyFeedback.textContent = 'Clipboard access is unavailable in this browser.';
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(text);
+      if (checkoutCopyFeedback) checkoutCopyFeedback.textContent = dictionary['checkout.copied'] || 'Copied';
+    } catch {
+      if (checkoutCopyFeedback) checkoutCopyFeedback.textContent = 'Could not copy. Select the text and copy it manually.';
+    }
+    if (checkoutCopyFeedback) window.setTimeout(() => { checkoutCopyFeedback.textContent = ''; }, 2200);
+  }
+  document.getElementById('copyCheckoutOrderIdBtn')?.addEventListener('click', () => {
+    copyCheckoutText(confirmedOrderId.textContent.trim());
+  });
+  document.getElementById('copyCheckoutUtrBtn')?.addEventListener('click', () => {
+    copyCheckoutText(paymentUtrInput.value.trim());
+  });
+  document.getElementById('copyCheckoutWhatsAppSummaryBtn')?.addEventListener('click', () => {
+    const details = verifiedOnboardingDraft || {};
+    const total = checkoutTotalAmount.textContent.trim();
+    const summary = [
+      'A.R.V.E.N. order summary',
+      `Order ID: ${confirmedOrderId.textContent.trim()}`,
+      `Shop: ${details.shopName || 'Shop'}`,
+      `Plan: ${details.plan || 'Selected plan'} (${checkoutBillingSelect.value || currentBilling})`,
+      `Total: ${total}`,
+      'Payment status: Pending UTR verification. Plan is not active until admin approval.',
+    ].join('\n');
+    copyCheckoutText(summary);
+  });
+
   // =========================================================
   // Upcoming Hardware Waitlist
   // =========================================================
@@ -4430,6 +4477,12 @@
   refreshExchangeRates();
   updateMicVisuals();
   initScrollReveals();
+  const landingNav = document.querySelector('.landing-navbar');
+  if (landingNav) {
+    const updateLandingNavScrollState = () => landingNav.classList.toggle('is-scrolled', window.scrollY > 18);
+    updateLandingNavScrollState();
+    window.addEventListener('scroll', updateLandingNavScrollState, { passive: true });
+  }
   if (document.body.dataset.route === 'home') {
     bootSplash.hidden = true;
     document.body.classList.remove('is-booting');
